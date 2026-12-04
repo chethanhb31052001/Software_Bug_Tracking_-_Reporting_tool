@@ -110,19 +110,5 @@ Relevant test methods identified:
 
 
 
-## 3. Evidence and attribution
-
-
-
-The tests listed above were identified in the shared project test file `test_main.py`.
-
-
-
-The full project test suite was executed successfully in the repository working copy on 4 December 2026.
-
-
-
-This document records test coverage and execution evidence. It does not claim that every listed test or shared implementation was individually authored by me.
-
 
 
