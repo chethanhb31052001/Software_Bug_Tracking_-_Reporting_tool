@@ -80,17 +80,3 @@ Relevant tests were mapped to UR01, UR04 and UR05 in the Sprint 1 test case docu
 
 
 
-## 4. Attribution and Verification
-
-
-
-The implementation and tests were inspected in the shared project files, main.py and test_main.py.
-
-
-
-The documentation records the relevant implementation and test evidence without claiming individual authorship of shared code.
-
-
-
-No Sprint 1-specific Git commits for UR01, UR04 or UR05 were identified in the available Git history.
-
