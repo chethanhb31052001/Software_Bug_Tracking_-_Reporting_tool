@@ -64,9 +64,3 @@
 
 
 
-## Scope
-
-
-
-This document records only my three assigned Sprint 2 requirements. The master USER_REQUIREMENTS.md remains unchanged and retains all 40 team requirements.
-
