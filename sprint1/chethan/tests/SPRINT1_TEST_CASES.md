@@ -76,7 +76,7 @@
 
 - The project-wide test execution result is recorded separately in `results/SPRINT1_TEST_RESULTS.md`.
 
-- These test cases document coverage; they do not imply that each test was individually authored by me.
+
 
 
 
