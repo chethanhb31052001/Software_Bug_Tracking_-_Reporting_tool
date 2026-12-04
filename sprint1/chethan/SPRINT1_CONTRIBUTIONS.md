@@ -1,18 +1,18 @@
-\# Sprint 1 — Individual Contribution Evidence
+# Sprint 1 — Individual Contribution Evidence
 
 
 
-\*\*Contributor:\*\* Chethan  
+**Contributor:** Chethan  
 
-\*\*Sprint:\*\* Sprint 1  
+**Sprint:** Sprint 1  
 
-\*\*Period:\*\* 2–23 November 2026  
+**Period:** 2–23 November 2026  
 
-\*\*Verification date:\*\* 4 December 2026
+**Verification date:** 4 December 2026
 
 
 
-\## 1. Assigned User Stories
+## 1. Assigned User Stories
 
 
 
@@ -20,15 +20,15 @@ My assigned Sprint 1 requirements were:
 
 
 
-\- UR01 — Register an account
+- UR01 — Register an account
 
-\- UR04 — View my profile
+- UR04 — View my profile
 
-\- UR05 — Update my profile name
+- UR05 — Update my profile name
 
 
 
-\## 2. Documentation Prepared
+## 2. Documentation Prepared
 
 
 
@@ -36,21 +36,21 @@ I prepared individual evidence documents for my assigned requirements:
 
 
 
-\- Sprint 1 user stories and acceptance criteria.
+- Sprint 1 user stories and acceptance criteria.
 
-\- UR01 account registration implementation overview.
+- UR01 account registration implementation overview.
 
-\- UR04 profile viewing implementation overview.
+- UR04 profile viewing implementation overview.
 
-\- UR05 profile updating implementation overview.
+- UR05 profile updating implementation overview.
 
-\- Sprint 1 test cases and expected outcomes.
+- Sprint 1 test cases and expected outcomes.
 
-\- Sprint 1 test execution results.
+- Sprint 1 test execution results.
 
 
 
-\## 3. Testing Evidence
+## 3. Testing Evidence
 
 
 
@@ -58,7 +58,7 @@ The shared project test suite was executed using:
 
 
 
-`python -m unittest test\_main -v`
+`python -m unittest test_main -v`
 
 
 
@@ -66,13 +66,13 @@ Result:
 
 
 
-\- Tests run: 50
+- Tests run: 50
 
-\- Passed: 50
+- Passed: 50
 
-\- Failed: 0
+- Failed: 0
 
-\- Errors: 0
+- Errors: 0
 
 
 
@@ -80,11 +80,11 @@ Relevant tests were mapped to UR01, UR04 and UR05 in the Sprint 1 test case docu
 
 
 
-\## 4. Attribution and Verification
+## 4. Attribution and Verification
 
 
 
-The implementation and tests were inspected in the shared project files, main.py and test\_main.py.
+The implementation and tests were inspected in the shared project files, main.py and test_main.py.
 
 
 

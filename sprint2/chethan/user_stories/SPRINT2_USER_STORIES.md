@@ -1,72 +1,72 @@
-\# Sprint 2 — Assigned User Stories
+# Sprint 2 — Assigned User Stories
 
 
 
-\*\*Contributor:\*\* Chethan  
+**Contributor:** Chethan  
 
-\*\*Sprint:\*\* Sprint 2  
+**Sprint:** Sprint 2  
 
-\*\*Period:\*\* 24 November – 14 December 2026
-
-
-
-\## UR06 — Protect Account Passwords
+**Period:** 24 November – 14 December 2026
 
 
 
-\*\*Description:\*\* Passwords must be stored securely rather than as plain text.
+## UR06 — Protect Account Passwords
 
 
 
-\*\*Acceptance criteria:\*\*
-
-\- Passwords are stored using a secure hash.
-
-\- Correct passwords can be verified.
-
-\- Incorrect passwords fail verification.
+**Description:** Passwords must be stored securely rather than as plain text.
 
 
 
-\## UR09 — List My Projects
+**Acceptance criteria:**
+
+- Passwords are stored using a secure hash.
+
+- Correct passwords can be verified.
+
+- Incorrect passwords fail verification.
 
 
 
-\*\*Description:\*\* An authenticated user can view projects they belong to.
+## UR09 — List My Projects
 
 
 
-\*\*Acceptance criteria:\*\*
-
-\- Signed-in users can retrieve their project list.
-
-\- Users only see projects they belong to.
-
-\- An empty list is returned when the user has no projects.
+**Description:** An authenticated user can view projects they belong to.
 
 
 
-\## UR10 — Update a Project
+**Acceptance criteria:**
+
+- Signed-in users can retrieve their project list.
+
+- Users only see projects they belong to.
+
+- An empty list is returned when the user has no projects.
 
 
 
-\*\*Description:\*\* A project creator can update project details.
+## UR10 — Update a Project
 
 
 
-\*\*Acceptance criteria:\*\*
-
-\- The creator can update valid project information.
-
-\- Invalid input is rejected.
-
-\- Duplicate project names are rejected.
+**Description:** A project creator can update project details.
 
 
 
-\## Scope
+**Acceptance criteria:**
+
+- The creator can update valid project information.
+
+- Invalid input is rejected.
+
+- Duplicate project names are rejected.
 
 
 
-This document records only my three assigned Sprint 2 requirements. The master USER\_REQUIREMENTS.md remains unchanged and retains all 40 team requirements.
+## Scope
+
+
+
+This document records only my three assigned Sprint 2 requirements. The master USER_REQUIREMENTS.md remains unchanged and retains all 40 team requirements.
 

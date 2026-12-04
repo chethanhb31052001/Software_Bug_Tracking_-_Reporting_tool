@@ -1,20 +1,20 @@
 
 
-\# UR05 — Update My Profile Name Implementation
+# UR05 — Update My Profile Name Implementation
 
 
 
-\*\*User story:\*\* UR05 — Update my profile name  
+**User story:** UR05 — Update my profile name  
 
-\*\*Endpoint:\*\* `PATCH /users/me`  
+**Endpoint:** `PATCH /users/me`  
 
-\*\*Source file inspected:\*\* Shared project `main.py`  
+**Source file inspected:** Shared project `main.py`  
 
-\*\*Verification date:\*\* 4 December 2026
+**Verification date:** 4 December 2026
 
 
 
-\## Implementation overview
+## Implementation overview
 
 
 
@@ -26,29 +26,29 @@ The implementation:
 
 
 
-1\. Reads the submitted JSON request.
+1. Reads the submitted JSON request.
 
-2\. Checks that the request contains a JSON object.
+2. Checks that the request contains a JSON object.
 
-3\. Validates that the name is a non-empty text value.
+3. Validates that the name is a non-empty text value.
 
-4\. Rejects blank or whitespace-only names.
+4. Rejects blank or whitespace-only names.
 
-5\. Requires a Bearer authentication token.
+5. Requires a Bearer authentication token.
 
-6\. Hashes the token and checks the stored session.
+6. Hashes the token and checks the stored session.
 
-7\. Rejects invalid or expired sessions.
+7. Rejects invalid or expired sessions.
 
-8\. Updates the name for the authenticated user's account.
+8. Updates the name for the authenticated user's account.
 
-9\. Commits the database change.
+9. Commits the database change.
 
-10\. Returns the updated name and a confirmation message with HTTP 200.
+10. Returns the updated name and a confirmation message with HTTP 200.
 
 
 
-\## Validation and security
+## Validation and security
 
 
 
@@ -56,19 +56,19 @@ The endpoint uses the authenticated session's user ID when updating the account.
 
 
 
-\## Verification
+## Verification
 
 
 
-Relevant tests identified in the shared `test\_main.py`:
+Relevant tests identified in the shared `test_main.py`:
 
 
 
-\- `test\_user\_can\_view\_and\_update\_own\_profile`
+- `test_user_can_view_and_update_own_profile`
 
-\- `test\_search\_filters\_and\_profile\_validation`
+- `test_search_filters_and_profile_validation`
 
-\- `test\_protected\_routes\_reject\_requests\_without\_login`
+- `test_protected_routes_reject_requests_without_login`
 
 
 
@@ -76,7 +76,7 @@ The full project test suite passed with 50 tests and no failures or errors on 4 
 
 
 
-\## Attribution note
+## Attribution note
 
 
 

@@ -1,20 +1,20 @@
 
 
-\# UR04 — View My Profile Implementation
+# UR04 — View My Profile Implementation
 
 
 
-\*\*User story:\*\* UR04 — View my profile  
+**User story:** UR04 — View my profile  
 
-\*\*Endpoint:\*\* `GET /users/me`  
+**Endpoint:** `GET /users/me`  
 
-\*\*Source file inspected:\*\* Shared project `main.py`  
+**Source file inspected:** Shared project `main.py`  
 
-\*\*Verification date:\*\* 4 December 2026
+**Verification date:** 4 December 2026
 
 
 
-\## Implementation overview
+## Implementation overview
 
 
 
@@ -26,19 +26,19 @@ The implementation:
 
 
 
-1\. Reads the Authorization header.
+1. Reads the Authorization header.
 
-2\. Requires a Bearer token.
+2. Requires a Bearer token.
 
-3\. Hashes the supplied token using SHA-256.
+3. Hashes the supplied token using SHA-256.
 
-4\. Looks up the token hash in the authentication sessions table.
+4. Looks up the token hash in the authentication sessions table.
 
-5\. Rejects invalid or expired sessions.
+5. Rejects invalid or expired sessions.
 
-6\. Retrieves the user record associated with the authenticated session.
+6. Retrieves the user record associated with the authenticated session.
 
-7\. Returns the profile details as JSON with HTTP 200.
+7. Returns the profile details as JSON with HTTP 200.
 
 
 
@@ -46,21 +46,21 @@ If authentication is missing, invalid or expired, the endpoint returns HTTP 401.
 
 
 
-\## Verification
+## Verification
 
 
 
-Relevant tests identified in the shared `test\_main.py`:
+Relevant tests identified in the shared `test_main.py`:
 
 
 
-\- `test\_user\_can\_view\_and\_update\_own\_profile`
+- `test_user_can_view_and_update_own_profile`
 
-\- `test\_protected\_routes\_reject\_requests\_without\_login`
+- `test_protected_routes_reject_requests_without_login`
 
-\- `test\_protected\_routes\_reject\_invalid\_bearer\_token`
+- `test_protected_routes_reject_invalid_bearer_token`
 
-\- `test\_protected\_routes\_reject\_expired\_token`
+- `test_protected_routes_reject_expired_token`
 
 
 
@@ -68,7 +68,7 @@ The full project test suite passed with 50 tests and no failures or errors on 4 
 
 
 
-\## Attribution note
+## Attribution note
 
 
 

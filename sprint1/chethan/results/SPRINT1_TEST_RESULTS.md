@@ -1,20 +1,20 @@
 
 
-\# Sprint 1 Test Results — Chethan
+# Sprint 1 Test Results — Chethan
 
 
 
-\*\*Module:\*\* CO7095 Software Measurement and QA  
+**Module:** CO7095 Software Measurement and QA  
 
-\*\*Project:\*\* Software Bug Tracking and Reporting Tool  
+**Project:** Software Bug Tracking and Reporting Tool  
 
-\*\*Sprint:\*\* Sprint 1 (2–23 November 2026)  
+**Sprint:** Sprint 1 (2–23 November 2026)  
 
-\*\*Evidence verification date:\*\* 4 December 2026
+**Evidence verification date:** 4 December 2026
 
 
 
-\## 1. Test execution summary
+## 1. Test execution summary
 
 
 
@@ -24,7 +24,7 @@ The project test suite was executed from the repository root using:
 
 ```powershell
 
-python -m unittest test\_main -v
+python -m unittest test_main -v
 
 ```
 
@@ -56,33 +56,15 @@ The complete test suite finished successfully with the output `OK`.
 
 
 
-\*\*Scope note:\*\* This is the project-wide test-suite result. It is not a claim that all 50 tests belong to my assigned Sprint 1 user stories.
+**Scope note:** This is the project-wide test-suite result. It is not a claim that all 50 tests belong to my assigned Sprint 1 user stories.
 
 
 
-\## 2. Relevant Sprint 1 test evidence
+## 2. Relevant Sprint 1 test evidence
 
 
 
-\### UR01 — Register an account
-
-
-
-Relevant test methods identified:
-
-
-
-\- `test\_member\_can\_view\_project\_and\_project\_list` — registers a second user and verifies HTTP 201, followed by a successful login.
-
-\- `test\_duplicate\_email\_is\_rejected` — verifies HTTP 409 for an existing email.
-
-\- `test\_user\_registration\_rejects\_invalid\_input` — verifies HTTP 400 for invalid email and a short password.
-
-\- `test\_registration\_and\_login\_reject\_invalid\_inputs` — checks malformed JSON and incorrect data types.
-
-
-
-\### UR04 — View my profile
+### UR01 — Register an account
 
 
 
@@ -90,13 +72,17 @@ Relevant test methods identified:
 
 
 
-\- `test\_user\_can\_view\_and\_update\_own\_profile` — retrieves the authenticated user's profile and verifies HTTP 200.
+- `test_member_can_view_project_and_project_list` — registers a second user and verifies HTTP 201, followed by a successful login.
 
-\- `test\_protected\_routes\_reject\_requests\_without\_login` — checks that protected routes reject unauthenticated requests.
+- `test_duplicate_email_is_rejected` — verifies HTTP 409 for an existing email.
+
+- `test_user_registration_rejects_invalid_input` — verifies HTTP 400 for invalid email and a short password.
+
+- `test_registration_and_login_reject_invalid_inputs` — checks malformed JSON and incorrect data types.
 
 
 
-\### UR05 — Update my profile name
+### UR04 — View my profile
 
 
 
@@ -104,17 +90,31 @@ Relevant test methods identified:
 
 
 
-\- `test\_user\_can\_view\_and\_update\_own\_profile` — updates the profile name and verifies that the updated name is returned.
+- `test_user_can_view_and_update_own_profile` — retrieves the authenticated user's profile and verifies HTTP 200.
 
-\- `test\_search\_filters\_and\_profile\_validation` — checks rejection of malformed JSON and a blank profile name.
-
-
-
-\## 3. Evidence and attribution
+- `test_protected_routes_reject_requests_without_login` — checks that protected routes reject unauthenticated requests.
 
 
 
-The tests listed above were identified in the shared project test file `test\_main.py`.
+### UR05 — Update my profile name
+
+
+
+Relevant test methods identified:
+
+
+
+- `test_user_can_view_and_update_own_profile` — updates the profile name and verifies that the updated name is returned.
+
+- `test_search_filters_and_profile_validation` — checks rejection of malformed JSON and a blank profile name.
+
+
+
+## 3. Evidence and attribution
+
+
+
+The tests listed above were identified in the shared project test file `test_main.py`.
 
 
 
