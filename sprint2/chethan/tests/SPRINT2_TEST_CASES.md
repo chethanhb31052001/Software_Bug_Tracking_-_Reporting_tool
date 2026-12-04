@@ -44,6 +44,3 @@
 - UR10 positive update, duplicate-name rejection and invalid-input scenarios are covered by the identified tests.
 - The full shared project test suite completed with 50 passed, 0 failed and 0 errors on 4 December 2026.
 
-## Attribution Note
-
-This document maps test scenarios to the shared project test suite. It records verified test coverage and improvements without independently claiming individual authorship of all shared tests.
