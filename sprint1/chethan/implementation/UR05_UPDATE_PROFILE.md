@@ -76,11 +76,4 @@ The full project test suite passed with 50 tests and no failures or errors on 4 
 
 
 
-## Attribution note
-
-
-
-This document describes the shared project implementation inspected for UR05. It does not independently establish individual code authorship.
-
-
 
