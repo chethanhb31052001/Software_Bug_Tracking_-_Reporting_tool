@@ -44,7 +44,4 @@ python -m unittest test_main -v
 ## Evidence Limitation
 
 The reported results represent the complete shared project test suite, not 50 tests written exclusively for my assigned requirements.
-
-## Attribution Note
-
-The test results demonstrate successful execution of the shared project test suite. They do not independently establish individual authorship of the implementation or tests.
+tests.
