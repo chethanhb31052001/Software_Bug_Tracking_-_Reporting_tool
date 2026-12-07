@@ -97,10 +97,3 @@ Full shared project test suite:
 - Sprint 2 test execution results.
 
 
-
-## 5. Attribution Note
-
-
-
-The application and test suite are shared project files. This document records the requirements reviewed, test improvement and verification work completed. It does not claim sole authorship of shared application code.
-
