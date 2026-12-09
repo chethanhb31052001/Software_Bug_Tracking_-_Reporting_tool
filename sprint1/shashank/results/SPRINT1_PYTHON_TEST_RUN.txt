@@ -1,0 +1,18 @@
+test_ur02_malformed_email_rejected (test_sprint1.Sprint1Tests.test_ur02_malformed_email_rejected) ... ok
+test_ur02_unknown_email_rejected (test_sprint1.Sprint1Tests.test_ur02_unknown_email_rejected) ... ok
+test_ur02_valid_credentials_return_token (test_sprint1.Sprint1Tests.test_ur02_valid_credentials_return_token) ... ok
+test_ur02_wrong_password_rejected (test_sprint1.Sprint1Tests.test_ur02_wrong_password_rejected) ... ok
+test_ur08_invalid_token_rejected (test_sprint1.Sprint1Tests.test_ur08_invalid_token_rejected) ... ok
+test_ur08_member_can_view_project (test_sprint1.Sprint1Tests.test_ur08_member_can_view_project) ... ok
+test_ur08_non_member_cannot_view_project (test_sprint1.Sprint1Tests.test_ur08_non_member_cannot_view_project) ... ok
+test_ur08_unknown_project_rejected (test_sprint1.Sprint1Tests.test_ur08_unknown_project_rejected) ... ok
+test_ur11_creator_can_add_existing_non_member (test_sprint1.Sprint1Tests.test_ur11_creator_can_add_existing_non_member) ... ok
+test_ur11_duplicate_membership_rejected (test_sprint1.Sprint1Tests.test_ur11_duplicate_membership_rejected) ... ok
+test_ur11_non_creator_cannot_add_member (test_sprint1.Sprint1Tests.test_ur11_non_creator_cannot_add_member) ... ok
+test_ur11_unknown_project_rejected (test_sprint1.Sprint1Tests.test_ur11_unknown_project_rejected) ... ok
+test_ur11_unknown_user_rejected (test_sprint1.Sprint1Tests.test_ur11_unknown_user_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 2.383s
+
+OK
