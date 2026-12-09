@@ -1,85 +1,85 @@
+# UR01 - Account Registration Implementation
 
+**Module:** CO7095 Software Measurement and QA  
+**User Story:** UR01 - Register an Account  
+**Individual implementation file:** `registration.py`  
+**Implementation location:** `sprint1/chethan/implementation/`  
+**Verification date:** 9 December 2026
 
-# UR01 — Account Registration Implementation
+## 1. User Story and Requirement
 
+UR01 requires a user to register an account by providing a name, email address and password.
 
+The implementation validates the supplied details, prevents duplicate email addresses and securely stores the password hash in an SQLite database.
 
-**User story:** UR01 — Register an account  
+## 2. Individual Implementation
 
-**Endpoint:** `POST /users`  
+The individual implementation is provided in `registration.py` through the `Registration` class.
 
-**Source file inspected:** Shared project `main.py`  
+The `register()` method performs the following operations:
 
-**Verification date:** 4 December 2026
+1. Checks that the name, email and password are text values.
+2. Removes surrounding whitespace from the name and email.
+3. Converts the email address to lowercase.
+4. Rejects an empty name.
+5. Checks that the email address contains `@`.
+6. Requires a password of at least eight characters.
+7. Hashes the password before database storage.
+8. Inserts the account into the SQLite users table.
+9. Returns status 201 when registration succeeds.
+10. Returns status 409 when the email address already exists.
+11. Returns status 400 when the supplied registration details are invalid.
 
+## 3. Password Security
 
+The implementation uses PBKDF2-HMAC-SHA256 for password hashing.
 
-## Implementation overview
+The password security implementation includes:
 
+- A randomly generated 16-byte salt using `os.urandom(16)`.
+- 200,000 PBKDF2 iterations.
+- SHA-256 as the hashing algorithm.
+- Storage of the salt and password hash in hexadecimal format, separated by `$`.
+- Password verification using `hmac.compare_digest()`.
 
+Plain-text passwords are not stored in the database.
 
-The account registration endpoint accepts user details through a JSON request.
+## 4. Database Handling
 
+The implementation creates an SQLite `users` table containing:
 
+- `id`
+- `name`
+- `email`
+- `password_hash`
 
-The implementation:
+The email column has a UNIQUE constraint to prevent duplicate accounts.
 
+A parameterised SQL INSERT statement is used when storing account details. Database connections are closed in `finally` blocks.
 
+The `get_user()` method retrieves a registered account using its email address.
 
-1. Checks that the request contains a valid JSON object.
+## 5. Individual Test Verification
 
-2. Validates that the name, email and password are text values.
+The individual implementation was tested using the command:
 
-3. Removes surrounding whitespace from the name and email.
+`python -m unittest sprint1.chethan.tests.test_sprint1 -v`
 
-4. Converts the email address to lowercase.
+The following six tests cover UR01:
 
-5. Checks that the name is not empty, the email contains `@`, and the password contains at least eight characters.
+| Test method | Purpose |
+|---|---|
+| `test_valid_registration_creates_account` | Verifies successful account creation |
+| `test_registration_rejects_invalid_details` | Verifies rejection of invalid registration details |
+| `test_registration_rejects_non_text_fields` | Verifies rejection of non-text fields |
+| `test_duplicate_email_is_rejected` | Verifies duplicate email prevention |
+| `test_email_is_normalised` | Verifies email trimming and lowercase conversion |
+| `test_password_is_stored_as_hash` | Verifies password hashing and verification |
 
-6. Hashes the password using `hash_password()` before storing it.
+**UR01 test result: 6 passed, 0 failed.**
 
-7. Inserts the new account into the users table.
+## 6. Conclusion
 
-8. Returns HTTP 201 when registration succeeds.
+The individual UR01 implementation provides account registration with input validation, duplicate email prevention, SQLite database storage and secure password hashing.
 
-9. Returns HTTP 409 if the email address is already registered.
-
-10. Returns HTTP 400 when input validation fails.
-
-
-
-## Database handling
-
-
-
-The implementation uses a parameterised SQL INSERT statement to store the user's name, email and password hash.
-
-
-
-The database connection is closed in a `finally` block.
-
-
-
-## Verification
-
-
-
-Relevant tests were identified in the shared `test_main.py`:
-
-
-
-- `test_member_can_view_project_and_project_list`
-
-- `test_duplicate_email_is_rejected`
-
-- `test_user_registration_rejects_invalid_input`
-
-- `test_registration_and_login_reject_invalid_inputs`
-
-
-
-The full project test suite passed with 50 tests and no failures or errors on 4 December 2026.
-
-
-
-
+All six individual UR01 tests passed successfully.

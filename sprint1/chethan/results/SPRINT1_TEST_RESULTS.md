@@ -1,114 +1,98 @@
-
-
-# Sprint 1 Test Results — Chethan
-
-
+﻿
+# Sprint 1 Test Results - Chethan
 
 **Module:** CO7095 Software Measurement and QA  
+**Sprint:** Sprint 1 (2-23 November 2026)
+**Sprint 1 evidence completion date:** 4 December 2026  
+**Individual test execution date:** 9 December 2026
 
-**Project:** Software Bug Tracking and Reporting Tool  
+## 1. Individual Sprint 1 Test Execution
 
-**Sprint:** Sprint 1 (2–23 November 2026)  
+The individual Python implementations and automated tests were executed from the repository root using:
 
-**Evidence verification date:** 4 December 2026
-
-
-
-## 1. Test execution summary
-
-
-
-The project test suite was executed from the repository root using:
-
-
-
-```powershell
-
-python -m unittest test_main -v
-
-```
-
-
+    python -m unittest sprint1.chethan.tests.test_sprint1 -v
 
 Execution result:
 
-
-
 | Metric | Result |
-
 |---|---:|
-
-| Total tests executed | 50 |
-
-| Passed | 50 |
-
+| Total tests executed | 15 |
+| Passed | 15 |
 | Failed | 0 |
-
 | Errors | 0 |
-
-| Execution time | 11.661 seconds |
-
+| Execution time | 0.941 seconds |
 | Overall result | PASS |
 
+All 15 individual tests completed successfully with the output `OK`.
 
+## 2. Individual Test Results by User Story
 
-The complete test suite finished successfully with the output `OK`.
+### UR01 - Register an Account
 
+| Test method | Purpose | Result |
+|---|---|---|
+| `test_valid_registration_creates_account` | Checks successful account registration | PASS |
+| `test_registration_rejects_invalid_details` | Checks rejection of invalid registration details | PASS |
+| `test_registration_rejects_non_text_fields` | Checks rejection of non-text registration fields | PASS |
+| `test_duplicate_email_is_rejected` | Checks duplicate email rejection | PASS |
+| `test_email_is_normalised` | Checks email whitespace removal and lowercase conversion | PASS |
+| `test_password_is_stored_as_hash` | Checks password hashing and verification | PASS |
 
+**UR01 result: 6 passed, 0 failed.**
 
-**Scope note:** This is the project-wide test-suite result. It is not a claim that all 50 tests belong to my assigned Sprint 1 user stories.
+### UR04 - View My Profile
 
+| Test method | Purpose | Result |
+|---|---|---|
+| `test_authenticated_user_can_view_own_profile` | Checks authenticated profile retrieval | PASS |
+| `test_unauthenticated_user_cannot_view_profile` | Checks rejection without authentication | PASS |
+| `test_invalid_token_cannot_view_profile` | Checks rejection of an invalid token | PASS |
+| `test_expired_token_cannot_view_profile` | Checks rejection of an expired token | PASS |
 
+**UR04 result: 4 passed, 0 failed.**
 
-## 2. Relevant Sprint 1 test evidence
+### UR05 - Update My Profile Name
 
+| Test method | Purpose | Result |
+|---|---|---|
+| `test_authenticated_user_can_update_profile_name` | Checks successful profile name update and persistence | PASS |
+| `test_profile_name_is_trimmed` | Checks removal of surrounding whitespace | PASS |
+| `test_blank_profile_name_is_rejected` | Checks rejection of a blank name | PASS |
+| `test_non_text_profile_name_is_rejected` | Checks rejection of a non-text name | PASS |
+| `test_non_json_profile_data_is_rejected` | Checks rejection of profile data that is not a dictionary | PASS |
 
+**UR05 result: 5 passed, 0 failed.**
 
-### UR01 — Register an account
+## 3. Individual Evidence Files
 
+The following files provide the individual Sprint 1 implementation and test evidence:
 
+- `implementation/registration.py`
+- `implementation/profile_management.py`
+- `tests/test_sprint1.py`
+- `results/SPRINT1_PYTHON_TEST_RUN.txt`
 
-Relevant test methods identified:
+## 4. Conclusion
 
+The individual implementations and automated tests for UR01, UR04 and UR05 were executed successfully, with all 15 tests passing.
 
+## 5. Additional Shared Project Test Results
 
-- `test_member_can_view_project_and_project_list` — registers a second user and verifies HTTP 201, followed by a successful login.
+The shared project test suite was executed separately on 4 December 2026 using:
 
-- `test_duplicate_email_is_rejected` — verifies HTTP 409 for an existing email.
+    python -m unittest test_main -v
 
-- `test_user_registration_rejects_invalid_input` — verifies HTTP 400 for invalid email and a short password.
+Execution result:
 
-- `test_registration_and_login_reject_invalid_inputs` — checks malformed JSON and incorrect data types.
+| Metric | Result |
+|---|---:|
+| Total tests executed | 50 |
+| Passed | 50 |
+| Failed | 0 |
+| Errors | 0 |
+| Execution time | 11.661 seconds |
+| Overall result | PASS |
 
+The shared project test suite completed successfully with the output `OK`.
 
-
-### UR04 — View my profile
-
-
-
-Relevant test methods identified:
-
-
-
-- `test_user_can_view_and_update_own_profile` — retrieves the authenticated user's profile and verifies HTTP 200.
-
-- `test_protected_routes_reject_requests_without_login` — checks that protected routes reject unauthenticated requests.
-
-
-
-### UR05 — Update my profile name
-
-
-
-Relevant test methods identified:
-
-
-
-- `test_user_can_view_and_update_own_profile` — updates the profile name and verifies that the updated name is returned.
-
-- `test_search_filters_and_profile_validation` — checks rejection of malformed JSON and a blank profile name.
-
-
-
-
-
+**Scope clarification:** These 50 tests are project-wide tests executed against the shared Flask application. They are separate from the 15 individual tests documented above for UR01, UR04 and UR05.
