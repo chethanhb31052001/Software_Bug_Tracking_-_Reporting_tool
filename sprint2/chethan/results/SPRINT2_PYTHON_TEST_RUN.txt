@@ -1,0 +1,18 @@
+test_each_password_receives_a_unique_salt (sprint2.chethan.tests.test_sprint2.TestPasswordSecurity.test_each_password_receives_a_unique_salt) ... ok
+test_password_is_stored_as_hash_not_plain_text (sprint2.chethan.tests.test_sprint2.TestPasswordSecurity.test_password_is_stored_as_hash_not_plain_text) ... ok
+test_password_verification_rejects_wrong_password (sprint2.chethan.tests.test_sprint2.TestPasswordSecurity.test_password_verification_rejects_wrong_password) ... ok
+test_projects_are_isolated_between_users (sprint2.chethan.tests.test_sprint2.TestProjectAccess.test_projects_are_isolated_between_users) ... ok
+test_user_receives_only_their_associated_projects (sprint2.chethan.tests.test_sprint2.TestProjectAccess.test_user_receives_only_their_associated_projects) ... ok
+test_user_with_no_projects_receives_empty_list (sprint2.chethan.tests.test_sprint2.TestProjectAccess.test_user_with_no_projects_receives_empty_list) ... ok
+test_blank_project_name_is_rejected (sprint2.chethan.tests.test_sprint2.TestProjectManagement.test_blank_project_name_is_rejected) ... ok
+test_creator_can_update_project_name_and_description (sprint2.chethan.tests.test_sprint2.TestProjectManagement.test_creator_can_update_project_name_and_description) ... ok
+test_duplicate_project_name_is_rejected (sprint2.chethan.tests.test_sprint2.TestProjectManagement.test_duplicate_project_name_is_rejected) ... ok
+test_empty_update_is_rejected (sprint2.chethan.tests.test_sprint2.TestProjectManagement.test_empty_update_is_rejected) ... ok
+test_invalid_description_type_is_rejected (sprint2.chethan.tests.test_sprint2.TestProjectManagement.test_invalid_description_type_is_rejected) ... ok
+test_non_creator_cannot_update_project (sprint2.chethan.tests.test_sprint2.TestProjectManagement.test_non_creator_cannot_update_project) ... ok
+test_nonexistent_project_is_rejected (sprint2.chethan.tests.test_sprint2.TestProjectManagement.test_nonexistent_project_is_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.337s
+
+OK

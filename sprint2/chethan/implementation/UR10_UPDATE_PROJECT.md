@@ -1,70 +1,101 @@
-# UR10 — Update a Project Implementation
 
+# UR10 – Update a Project
 
+**Module:** CO7095 Software Measurement and QA
+**Contributor:** Chethan
+**Sprint:** Sprint 2 (24 November – 14 December 2026)
 
-**User story:** UR10 — Update a project  
+## 1. User Story
 
-**Endpoint:** `PATCH /projects/<project_id>`  
+As a project creator, I want to update my project's name or description so that its information remains accurate.
 
-**Source file inspected:** Shared project `main.py`  
+## 2. Objective
 
-**Verification date:** 4 December 2026
+The objective of UR10 is to allow a project creator to update project information while preventing unauthorised users from modifying projects they do not own.
 
+## 3. Implementation Details
 
+**Implementation file:** `sprint2/chethan/implementation/project_management.py`
 
-## Implementation overview
+The module implements the function:
 
+`update_project(connection, project_id, user_id, data)`
 
+The function performs the following operations:
 
-The application allows an authenticated project creator to update project information.
+1. Checks that the supplied update data is a dictionary.
+2. Validates the project name when provided.
+3. Rejects a blank project name.
+4. Validates that the project description is text when provided.
+5. Rejects a request that contains no fields to update.
+6. Checks whether the specified project exists.
+7. Checks whether the supplied user ID matches the project's creator ID.
+8. Builds an SQL update statement using parameterized values.
+9. Commits the update when successful.
+10. Rolls back the transaction if a duplicate project name causes an SQLite integrity error.
 
+## 4. Validation and Response Handling
 
+| Condition | Response status |
+|---|---:|
+| Invalid request data | 400 |
+| Blank project name | 400 |
+| Invalid description type | 400 |
+| No fields supplied for update | 400 |
+| Project does not exist | 404 |
+| User is not the project creator | 403 |
+| Duplicate project name | 409 |
+| Successful update | 200 |
 
-The implementation:
+The function returns a response dictionary together with the corresponding HTTP status code.
 
+## 5. Shared Application Integration
 
+The shared Flask application provides the `PATCH /projects/<project_id>` endpoint.
 
-1. Accepts project update requests through the PATCH endpoint.
+The shared route handles Bearer-token authentication and token validation before processing the update request. It also checks project existence and creator permissions, validates the supplied fields, and handles the database update.
 
-2. Validates the submitted JSON data.
+The individual `project_management.py` module contains the project update business logic, while the shared Flask route handles HTTP request processing and authentication.
 
-3. Checks that the user has a valid authenticated session.
+## 6. Individual Test Cases
 
-4. Identifies the project being updated.
+The following tests are implemented in `sprint2/chethan/tests/test_sprint2.py`:
 
-5. Checks that the authenticated user is the project creator.
+| Test method | Purpose |
+|---|---|
+| `test_creator_can_update_project_name_and_description` | Checks that the project creator can update project information. |
+| `test_non_creator_cannot_update_project` | Checks that a non-creator cannot update the project. |
+| `test_duplicate_project_name_is_rejected` | Checks that duplicate project names are rejected. |
+| `test_blank_project_name_is_rejected` | Checks that blank project names are rejected. |
+| `test_invalid_description_type_is_rejected` | Checks that invalid description data types are rejected. |
+| `test_empty_update_is_rejected` | Checks that an update request without fields is rejected. |
+| `test_nonexistent_project_is_rejected` | Checks that updates to nonexistent projects are rejected. |
 
-6. Updates the permitted project details.
+### 6.1 Test Results
 
-7. Commits the changes to the database.
+All seven individual UR10 tests passed during execution on 9 December 2026.
 
-8. Returns the updated project information with HTTP 200.
+| Result | Count |
+|---|---:|
+| Tests executed | 7 |
+| Passed | 7 |
+| Failed | 0 |
+| Errors | 0 |
 
-9. Rejects invalid input and duplicate project names.
+**Overall result:** PASS
 
+## 7. Shared Application Test Evidence
 
+The relevant shared application tests are:
 
-## Testing and verification
+- `test_creator_can_update_project_name_and_description`
+- `test_project_update_rejects_duplicate_name`
+- `test_project_update_validation_cases`
 
+The shared Flask application test suite completed with 50 passed tests, 0 failures and 0 errors on 4 December 2026.
 
+## 8. Conclusion
 
-Relevant test:
+UR10 provides project update functionality with input validation, project existence checks, creator authorisation and duplicate-name handling.
 
-
-
-`test_creator_can_update_project_name_and_description`
-
-
-
-The test verifies that the project creator can update the project name and description successfully.
-
-
-
-**Result:** Passed individually.
-
-
-
-The full shared project test suite also passed with 50 tests, 0 failures and 0 errors.
-
-
-
+All seven individual UR10 unit tests passed, covering successful updates and the main validation and permission scenarios.

@@ -1,45 +1,80 @@
 
-# Sprint 2 — Test Cases
+# Sprint 2 – Individual Test Cases
 
-**Contributor:** Chethan  
-**Sprint:** Sprint 2  
-**Verification date:** 4 December 2026
+**Module:** CO7095 Software Measurement and QA
+**Contributor:** Chethan
+**Sprint:** Sprint 2 (24 November – 14 December 2026)
+**Test execution date:** 9 December 2026
+**Test framework:** Python `unittest`
 
-## UR06 — Protect Account Passwords
+## 1. Introduction
 
-| **Test ID** | **Test scenario** | **Expected result** | **Test method** |
+This document describes the individual unit test cases prepared for the three assigned Sprint 2 user stories:
+
+- UR06 – Protect Account Passwords
+- UR09 – List My Projects
+- UR10 – Update a Project
+
+The tests are implemented in `sprint2/chethan/tests/test_sprint2.py` and use Python's `unittest` framework.
+
+## 2. UR06 – Protect Account Passwords
+
+**Implementation module:** `sprint2/chethan/implementation/password_security.py`
+
+| Test ID | Test method | Test objective | Expected result |
 |---|---|---|---|
-| UR06-TC01 | Store a user's password | Password is stored as a hash, not plain text | `test_password_is_stored_as_hash_not_plain_text` |
-| UR06-TC02 | Verify the correct password | Password verification succeeds | `verify_password()` |
-| UR06-TC03 | Verify an incorrect password | Password verification fails | `verify_password()` |
+| UR06-TC01 | `test_password_is_stored_as_hash_not_plain_text` | Verify that a password is stored as a salted hash rather than plain text and that the correct password can be verified. | The stored value differs from the original password and verification succeeds. |
+| UR06-TC02 | `test_password_verification_rejects_wrong_password` | Verify password validation using an incorrect password. | Verification returns `False`. |
+| UR06-TC03 | `test_each_password_receives_a_unique_salt` | Verify that separate password hashing operations generate different salts. | The generated stored hash values are different. |
 
-## UR09 — List My Projects
+## 3. UR09 – List My Projects
 
-| **Test ID** | **Test scenario** | **Expected result** | **Test method** |
+**Implementation module:** `sprint2/chethan/implementation/project_access.py`
+
+| Test ID | Test method | Test objective | Expected result |
 |---|---|---|---|
-| UR09-TC01 | Authenticated user retrieves their projects | User's project list is returned | `test_member_can_view_project_and_project_list` |
-| UR09-TC02 | Two users retrieve their project lists | Each user sees their own projects | `test_member_can_view_project_and_project_list` |
-| UR09-TC03 | User attempts to view another user's project | Other user's project is excluded | `test_member_can_view_project_and_project_list` |
+| UR09-TC01 | `test_user_receives_only_their_associated_projects` | Verify that a user receives projects linked to their membership. | Only projects associated with the specified user are returned. |
+| UR09-TC02 | `test_projects_are_isolated_between_users` | Verify that two users cannot see each other's projects through the project retrieval function. | Each user receives only their own associated projects. |
+| UR09-TC03 | `test_user_with_no_projects_receives_empty_list` | Verify the result when a user has no project memberships. | An empty list is returned. |
 
-**Improvement:** The project-list test was strengthened to check project visibility isolation between two users. The strengthened test passed individually.
+## 4. UR10 – Update a Project
 
-## UR10 — Update a Project
+**Implementation module:** `sprint2/chethan/implementation/project_management.py`
 
-| **Test ID** | **Test scenario** | **Expected result** | **Test method** |
+| Test ID | Test method | Test objective | Expected result |
 |---|---|---|---|
-| UR10-TC01 | Project creator updates project name and description | HTTP 200; updated information is returned and persisted | `test_creator_can_update_project_name_and_description` |
-| UR10-TC02 | Update using a duplicate project name | HTTP 409; duplicate name is rejected | `test_project_update_rejects_duplicate_name` |
-| UR10-TC03 | Submit malformed JSON | HTTP 400; request is rejected | `test_project_update_validation_cases` |
-| UR10-TC04 | Submit a blank project name | HTTP 400; request is rejected | `test_project_update_validation_cases` |
-| UR10-TC05 | Submit a description with an invalid data type | HTTP 400; request is rejected | `test_project_update_validation_cases` |
-| UR10-TC06 | Submit an empty update request | HTTP 400; request is rejected | `test_project_update_validation_cases` |
+| UR10-TC01 | `test_creator_can_update_project_name_and_description` | Verify that the project creator can update the project name and description. | The update succeeds and the new values are stored. |
+| UR10-TC02 | `test_non_creator_cannot_update_project` | Verify that a user who did not create the project cannot update it. | The operation returns status code `403`. |
+| UR10-TC03 | `test_duplicate_project_name_is_rejected` | Verify that an update using an existing project name is rejected. | The operation returns status code `409`. |
+| UR10-TC04 | `test_blank_project_name_is_rejected` | Verify that a blank project name is not accepted. | The operation returns status code `400`. |
+| UR10-TC05 | `test_invalid_description_type_is_rejected` | Verify that a description with an invalid data type is rejected. | The operation returns status code `400`. |
+| UR10-TC06 | `test_empty_update_is_rejected` | Verify that an update request without any fields is rejected. | The operation returns status code `400`. |
+| UR10-TC07 | `test_nonexistent_project_is_rejected` | Verify that an update for a project that does not exist is rejected. | The operation returns status code `404`. |
 
-**Additional coverage note:** A dedicated test verifying that a non-creator cannot update another user's project was not identified in the inspected test methods.
+## 5. Test Execution Summary
 
-## Test Evidence Notes
+The individual test module was executed using:
 
-- Test names refer to the shared project test suite.
-- Individual tests for UR06, UR09 and UR10 were executed and passed.
-- The UR09 test was strengthened to check project visibility isolation between two users.
-- UR10 positive update, duplicate-name rejection and invalid-input scenarios are covered by the identified tests.
-- The full shared project test suite completed with 50 passed, 0 failed and 0 errors on 4 December 2026.
+```powershell
+python -m unittest sprint2.chethan.tests.test_sprint2 -v
+```
+
+| User story | Test cases | Passed | Failed |
+|---|---:|---:|---:|
+| UR06 – Password Security | 3 | 3 | 0 |
+| UR09 – List My Projects | 3 | 3 | 0 |
+| UR10 – Update a Project | 7 | 7 | 0 |
+| **Total** | **13** | **13** | **0** |
+
+**Execution date:** 9 December 2026
+**Overall result:** PASS
+
+## 6. Test Evidence
+
+The individual test implementation is available in:
+
+`sprint2/chethan/tests/test_sprint2.py`
+
+The recorded execution output is available in:
+
+`sprint2/chethan/results/SPRINT2_PYTHON_TEST_RUN.txt`
