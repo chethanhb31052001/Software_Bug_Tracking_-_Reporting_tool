@@ -1,0 +1,35 @@
+test_blank_description_is_rejected (sprint1.kalyan.tests.test_sprint1.TestBugEditing.test_blank_description_is_rejected) ... ok
+test_blank_title_is_rejected (sprint1.kalyan.tests.test_sprint1.TestBugEditing.test_blank_title_is_rejected) ... ok
+test_invalid_priority_is_rejected (sprint1.kalyan.tests.test_sprint1.TestBugEditing.test_invalid_priority_is_rejected) ... ok
+test_member_can_edit_bug_details (sprint1.kalyan.tests.test_sprint1.TestBugEditing.test_member_can_edit_bug_details) ... ok
+test_missing_bug_returns_not_found (sprint1.kalyan.tests.test_sprint1.TestBugEditing.test_missing_bug_returns_not_found) ... ok
+test_non_dictionary_data_is_rejected (sprint1.kalyan.tests.test_sprint1.TestBugEditing.test_non_dictionary_data_is_rejected) ... ok
+test_non_member_cannot_edit_bug (sprint1.kalyan.tests.test_sprint1.TestBugEditing.test_non_member_cannot_edit_bug) ... ok
+test_non_text_value_is_rejected (sprint1.kalyan.tests.test_sprint1.TestBugEditing.test_non_text_value_is_rejected) ... ok
+test_unsupported_fields_only_are_rejected (sprint1.kalyan.tests.test_sprint1.TestBugEditing.test_unsupported_fields_only_are_rejected) ... ok
+test_blank_title_or_description_is_rejected (sprint1.kalyan.tests.test_sprint1.TestBugReporting.test_blank_title_or_description_is_rejected) ... ok
+test_full_bug_report_details_are_stored (sprint1.kalyan.tests.test_sprint1.TestBugReporting.test_full_bug_report_details_are_stored) ... ok
+test_member_can_submit_bug_report (sprint1.kalyan.tests.test_sprint1.TestBugReporting.test_member_can_submit_bug_report) ... ok
+test_non_dictionary_data_is_rejected (sprint1.kalyan.tests.test_sprint1.TestBugReporting.test_non_dictionary_data_is_rejected) ... ok
+test_non_member_cannot_submit_bug_report (sprint1.kalyan.tests.test_sprint1.TestBugReporting.test_non_member_cannot_submit_bug_report) ... ok
+test_non_text_optional_fields_are_rejected (sprint1.kalyan.tests.test_sprint1.TestBugReporting.test_non_text_optional_fields_are_rejected) ... ok
+test_non_text_title_is_rejected (sprint1.kalyan.tests.test_sprint1.TestBugReporting.test_non_text_title_is_rejected) ... ok
+test_unsupported_priority_is_rejected (sprint1.kalyan.tests.test_sprint1.TestBugReporting.test_unsupported_priority_is_rejected) ... ok
+test_every_supported_severity_is_accepted (sprint1.kalyan.tests.test_sprint1.TestBugSeverity.test_every_supported_severity_is_accepted) ... ok
+test_severity_can_be_changed_to_supported_value (sprint1.kalyan.tests.test_sprint1.TestBugSeverity.test_severity_can_be_changed_to_supported_value) ... ok
+test_severity_cannot_be_changed_to_unsupported_value (sprint1.kalyan.tests.test_sprint1.TestBugSeverity.test_severity_cannot_be_changed_to_unsupported_value) ... ok
+test_severity_defaults_to_medium (sprint1.kalyan.tests.test_sprint1.TestBugSeverity.test_severity_defaults_to_medium) ... ok
+test_unsupported_severity_is_rejected (sprint1.kalyan.tests.test_sprint1.TestBugSeverity.test_unsupported_severity_is_rejected) ... ok
+test_bug_from_another_project_returns_not_found (sprint1.kalyan.tests.test_sprint1.TestBugViewing.test_bug_from_another_project_returns_not_found) ... ok
+test_bug_list_excludes_other_projects (sprint1.kalyan.tests.test_sprint1.TestBugViewing.test_bug_list_excludes_other_projects) ... ok
+test_member_can_list_project_bugs (sprint1.kalyan.tests.test_sprint1.TestBugViewing.test_member_can_list_project_bugs) ... ok
+test_member_can_view_bug_details (sprint1.kalyan.tests.test_sprint1.TestBugViewing.test_member_can_view_bug_details) ... ok
+test_missing_bug_returns_not_found (sprint1.kalyan.tests.test_sprint1.TestBugViewing.test_missing_bug_returns_not_found) ... ok
+test_non_member_cannot_list_project_bugs (sprint1.kalyan.tests.test_sprint1.TestBugViewing.test_non_member_cannot_list_project_bugs) ... ok
+test_non_member_cannot_view_bug_details (sprint1.kalyan.tests.test_sprint1.TestBugViewing.test_non_member_cannot_view_bug_details) ... ok
+test_project_without_bugs_returns_empty_list (sprint1.kalyan.tests.test_sprint1.TestBugViewing.test_project_without_bugs_returns_empty_list) ... ok
+
+----------------------------------------------------------------------
+Ran 30 tests in 0.005s
+
+OK
