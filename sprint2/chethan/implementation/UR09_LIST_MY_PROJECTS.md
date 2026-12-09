@@ -86,9 +86,3 @@ This was a test-coverage improvement, not a confirmed production-code bug fix.
 
 
 
-## Attribution note
-
-
-
-This document describes the shared project implementation and the test improvement verified for UR09. It does not independently establish individual code authorship.
-

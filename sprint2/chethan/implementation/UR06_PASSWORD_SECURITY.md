@@ -56,9 +56,3 @@ The full shared project test suite also passed with 50 tests, 0 failures and 0 e
 
 
 
-## Attribution note
-
-
-
-This document describes the shared project implementation inspected for UR06 and records the test verification. It does not independently establish individual code authorship.
-

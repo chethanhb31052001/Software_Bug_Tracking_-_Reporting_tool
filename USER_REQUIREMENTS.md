@@ -222,4 +222,4 @@ As an Administrator, I want to manage user accounts and roles so that access can
 Acceptance: Only an authorised administrator can perform account or role-management actions, and changes are persisted.  
 Suggested points: 8
 
-## Status: Planned-not Implemented 
+## Status: Implementation is in Progress
