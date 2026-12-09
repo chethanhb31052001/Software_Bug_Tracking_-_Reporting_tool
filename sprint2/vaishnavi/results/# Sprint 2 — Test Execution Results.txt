@@ -1,0 +1,51 @@
+# Sprint 2 — Test Execution Results
+
+**Contributor:** Vaishnavi Morsu
+
+**Sprint:** Sprint 2
+
+**Shared test execution date:** 4 December 2026
+
+## Test Execution
+
+**Test framework:** Python `unittest`
+
+**Reported command executed:**
+
+    python -m unittest test_main -v
+
+## Results
+
+Shared project test results reported by Chethan:
+
+- Total tests executed: 50
+- Passed: 50
+- Failed: 0
+- Errors: 0
+- Execution time: 8.062 seconds
+- Reported overall result: PASS
+
+## Relevant Sprint 2 Evidence
+
+### UR17 — Include Environment Details
+
+- `test_member_can_view_and_edit_bug_details`
+- The test verifies that bug environment information can be updated and retrieved correctly.
+
+### UR33 — Filter Bugs by Severity and Priority
+
+- `test_search_filters_and_profile_validation`
+- `test_bug_search_rejects_invalid_severity`
+- These tests verify that valid filters return matching bug reports and unsupported severity values are rejected.
+
+### UR35 — Export Bugs to CSV
+
+- `test_member_can_export_bugs_as_csv`
+- `test_empty_project_csv_contains_headers`
+- These tests verify CSV export functionality, including column headings and available bug records.
+
+## Evidence Limitation
+
+The reported results represent the complete shared project test suite, not 50 tests written exclusively for my assigned requirements.
+
+Individual test execution results remain to be independently confirmed.
