@@ -12,6 +12,7 @@ This document applies Earned Value Management to **all 27 user requirements** pl
 ## 2. Method
 
 - **Value unit:** story points from `USER_REQUIREMENTS.md`.
+- **Points basis:** the team's agreed per-story Planning Poker points are not recorded in the repository (only the per-member three-sprint totals are: Chethan 26, Shashank 24, Vaishnavi 26, Kalyan 33). The suggested points in `USER_REQUIREMENTS.md` are therefore used for every story. For Kalyan the suggested points equal the agreed total (33). For the other members the suggested totals are slightly higher (29, 28 and 28), so PV and EV may change by a few points once agreed per-story values are recorded; SPI is affected much less because PV and EV move together.
 - **Allocation:** `docs/cmmi_level_2/01_requirements_management/requirements_management.md`.
 - **Whole-project budget (all 40 stories, 3 sprints):** 109 points (`docs/cmmi_level_2/03_project_planning/planning_evidence.md`).
 - **Planned Value (PV):** points of the stories planned to be finished by each reporting point.
