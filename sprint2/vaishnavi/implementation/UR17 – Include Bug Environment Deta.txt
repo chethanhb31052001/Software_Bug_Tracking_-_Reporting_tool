@@ -1,0 +1,30 @@
+UR17 – Include Bug Environment Details
+
+Objective
+
+To record the environment in which a software bug occurred, helping developers understand and reproduce the reported issue.
+
+Implementation
+
+- Included an environment field in the bug reporting functionality.
+
+- Supported recording operating system, browser and device information.
+
+- Integrated environment information with the SQLite database.
+
+- Supported updating environment details in existing bug reports.
+
+Technologies Used
+
+Python, Flask and SQLite.
+
+Implementation Evidence
+
+- `create_bug()` — Stores the environment information supplied during bug creation.
+- `edit_bug()` — Allows existing environment details to be updated.
+- `get_bug()` — Retrieves the stored environment information.
+
+Testing Evidence
+
+- `test_member_can_view_and_edit_bug_details()` — Checks that environment information can be updated and retrieved correctly.
+
