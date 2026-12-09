@@ -1,0 +1,16 @@
+test_ur15_non_text_steps_rejected (test_sprint2.Sprint2Tests.test_ur15_non_text_steps_rejected) ... ok
+test_ur15_reproduction_steps_are_stored (test_sprint2.Sprint2Tests.test_ur15_reproduction_steps_are_stored) ... ok
+test_ur15_steps_can_be_updated (test_sprint2.Sprint2Tests.test_ur15_steps_can_be_updated) ... ok
+test_ur16_both_results_are_stored (test_sprint2.Sprint2Tests.test_ur16_both_results_are_stored) ... ok
+test_ur16_non_text_result_rejected (test_sprint2.Sprint2Tests.test_ur16_non_text_result_rejected) ... ok
+test_ur16_results_can_be_updated_independently (test_sprint2.Sprint2Tests.test_ur16_results_can_be_updated_independently) ... ok
+test_ur19_all_supported_priorities_accepted (test_sprint2.Sprint2Tests.test_ur19_all_supported_priorities_accepted) ... ok
+test_ur19_non_manager_cannot_set_priority (test_sprint2.Sprint2Tests.test_ur19_non_manager_cannot_set_priority) ... ok
+test_ur19_project_manager_can_set_supported_priority (test_sprint2.Sprint2Tests.test_ur19_project_manager_can_set_supported_priority) ... ok
+test_ur19_unknown_bug_rejected (test_sprint2.Sprint2Tests.test_ur19_unknown_bug_rejected) ... ok
+test_ur19_unsupported_priority_rejected (test_sprint2.Sprint2Tests.test_ur19_unsupported_priority_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.000s
+
+OK
