@@ -1,153 +1,67 @@
-# UR09 – List My Projects Implementation
+
+# UR09 – List My Projects
 
 **Module:** CO7095 Software Measurement and QA
+**Contributor:** Chethan
 **Sprint:** Sprint 2 (24 November – 14 December 2026)
-**User Story:** UR09 – List My Projects
-**Shared application endpoint:** `GET /projects`
-**Individual implementation file:** `project_access.py`
-**Individual verification date:** 9 December 2026
-**Shared application inspection date:** 4 December 2026
 
-## 1. Requirement Overview
+## 1. User Story
 
-UR09 allows an authenticated user to retrieve the projects associated with their account.
+As a registered user, I want to view the projects associated with my account so that I can access the projects I belong to.
 
-The application must restrict the returned project list to projects in which the authenticated user is a member. A user must not receive projects belonging exclusively to other users.
+## 2. Objective
 
-If the user has no project memberships, the application must return an empty project list.
+The objective of UR09 is to retrieve the projects associated with a particular user while ensuring that projects belonging only to other users are not included.
 
-## 2. Implementation Files
+## 3. Implementation Details
 
-The individual implementation is contained in:
+**Implementation file:** `sprint2/chethan/implementation/project_access.py`
 
-`sprint2/chethan/implementation/project_access.py`
-
-The module provides the function:
+The module implements the function:
 
 `get_user_projects(connection, user_id)`
 
-The corresponding application functionality was inspected in the shared project `main.py`, where the `GET /projects` endpoint performs authentication and retrieves the authenticated user's projects.
+The function retrieves project information using a SQL query that:
 
-## 3. Database Structure
-
-The project retrieval functionality uses two database tables:
-
-| Table | Purpose |
-|---|---|
-| `projects` | Stores project details, including ID, name, description, creator and creation date. |
-| `project_members` | Associates users with projects through project and user IDs. |
-
-The `project_members` table provides the relationship used to determine which projects are accessible to a user.
-
-## 4. Individual Implementation
-
-### 4.1 Function Definition
-
-```python
-def get_user_projects(connection, user_id):
-```
-
-The function accepts:
-
-- A database connection.
-- The ID of the user whose project list must be retrieved.
-
-### 4.2 SQL Query
-
-The function retrieves project information by joining the `projects` and `project_members` tables.
-
-The query is:
-
-```sql
-SELECT projects.id, projects.name, projects.description,
-       projects.created_by, projects.created_at
-FROM projects
-JOIN project_members
-  ON project_members.project_id = projects.id
-WHERE project_members.user_id = ?
-ORDER BY projects.id
-```
-
-### 4.3 Implementation Logic
-
-The function performs the following operations:
-
-1. Receives the database connection and user ID.
-2. Executes a parameterised SQL query.
-3. Joins the projects table with the project-membership table.
-4. Filters project records using the supplied user ID.
-5. Orders the results by project ID.
+1. Selects the project ID, name, description, creator ID and creation date.
+2. Joins the `projects` table with the `project_members` table using the project ID.
+3. Filters the membership records using the supplied user ID.
+4. Orders the returned projects by project ID.
+5. Uses a parameterized SQL query to supply the user ID.
 6. Converts the returned database rows into dictionaries.
-7. Returns the resulting project list.
+7. Returns an empty list when the user has no associated projects.
 
-The parameterised query uses a placeholder for the user ID rather than directly inserting it into the SQL statement.
+### 3.1 Data Retrieval
 
-### 4.4 Return Value
+The query uses the following relationship:
 
-The function returns a list of dictionaries containing:
+- `projects.id` identifies each project.
+- `project_members.project_id` links a membership to a project.
+- `project_members.user_id` identifies the user associated with that membership.
 
-- Project ID.
-- Project name.
-- Project description.
-- Project creator ID.
-- Project creation date.
+The user ID filter ensures that the function returns only projects associated with the specified user's memberships.
 
-If no matching project records exist, the function returns an empty list.
+## 4. Shared Application Integration
 
-## 5. Shared Application Functionality
+The shared Flask application provides the `GET /projects` endpoint for listing a user's projects.
 
-The shared Flask application implements the `GET /projects` endpoint.
+The shared route handles authentication using the supplied Bearer token, validates the token and retrieves the authenticated user's project memberships.
 
-The endpoint:
+The individual `project_access.py` module contains the project retrieval logic. The shared Flask route is responsible for HTTP request handling and authentication.
 
-1. Checks the request's Bearer token.
-2. Validates the associated authentication token and its expiry.
-3. Identifies the authenticated user.
-4. Retrieves projects associated with that user through the `project_members` table.
-5. Returns the matching project records.
+## 5. Individual Test Cases
 
-The individual `project_access.py` module implements the core project-retrieval query. Authentication and HTTP request handling remain part of the shared Flask route.
-
-## 6. User Data Isolation
-
-Project visibility is determined through the user's membership records.
-
-For example:
-
-| User | Associated projects |
-|---|---|
-| User 1 | Project 1 and Project 3 |
-| User 2 | Project 2 |
-
-When the function is called for User 1, it returns Projects 1 and 3. When called for User 2, it returns Project 2.
-
-This ensures that the query returns only the projects associated with the supplied user ID.
-
-## 7. Individual Unit Testing
-
-The individual tests are located in:
-
-`sprint2/chethan/tests/test_sprint2.py`
-
-The following tests verify the project-access module:
+The following tests are implemented in `sprint2/chethan/tests/test_sprint2.py`:
 
 | Test method | Purpose |
 |---|---|
-| `test_user_receives_only_their_associated_projects` | Verifies that a user receives only their associated projects. |
-| `test_projects_are_isolated_between_users` | Verifies that two users receive separate project lists. |
-| `test_user_with_no_projects_receives_empty_list` | Verifies that a user without project memberships receives an empty list. |
+| `test_user_receives_only_their_associated_projects` | Checks that a user receives projects linked to their membership. |
+| `test_projects_are_isolated_between_users` | Checks that two users receive only their own associated projects. |
+| `test_user_with_no_projects_receives_empty_list` | Checks that a user without project memberships receives an empty list. |
 
-### 7.1 Test Execution
+### 5.1 Test Results
 
-Command:
-
-```powershell
-python -m unittest sprint2.chethan.tests.test_sprint2 -v
-```
-
-### 7.2 Results
-
-All three UR09 individual unit tests passed.
+All three individual UR09 tests passed during execution on 9 December 2026.
 
 | Result | Count |
 |---|---:|
@@ -156,35 +70,20 @@ All three UR09 individual unit tests passed.
 | Failed | 0 |
 | Errors | 0 |
 
-The complete individual Sprint 2 test execution output is saved in:
+**Overall result:** PASS
 
-`sprint2/chethan/results/SPRINT2_PYTHON_TEST_RUN.txt`
+## 6. Shared Application Test Evidence
 
-## 8. Shared Application Test Improvement
-
-The shared application test:
+The relevant shared application test is:
 
 `test_member_can_view_project_and_project_list`
 
-was strengthened to verify project visibility isolation between two users.
+This test was strengthened to check project-list isolation between two users. The strengthened test passed individually.
 
-The test:
+The shared Flask application test suite completed with 50 passed tests, 0 failures and 0 errors on 4 December 2026.
 
-- Creates two users.
-- Creates projects associated with the respective users.
-- Checks that each user can retrieve their own project.
-- Checks that each user cannot retrieve the other user's project.
+## 7. Conclusion
 
-The strengthened test passed individually.
+UR09 retrieves projects associated with a specified user through the project membership relationship. The query uses a parameterized user ID filter and orders the results by project ID.
 
-This improvement strengthens verification of project membership filtering and user data isolation.
-
-## 9. Conclusion
-
-The UR09 implementation retrieves projects using the relationship between the `projects` and `project_members` tables.
-
-The individual module uses a parameterised SQL query, filters results by user ID and returns project records as dictionaries.
-
-The shared Flask endpoint handles authentication and integrates the retrieval functionality into the application.
-
-All three individual UR09 unit tests passed, and the strengthened shared application project-isolation test also passed.
+All three individual UR09 unit tests passed, including tests for user isolation and users with no project memberships.

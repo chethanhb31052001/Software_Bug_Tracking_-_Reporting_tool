@@ -1,38 +1,50 @@
-# UR06 – Password Security Implementation
+
+# UR06 – Protect Account Passwords
 
 **Module:** CO7095 Software Measurement and QA
+**Contributor:** Chethan
 **Sprint:** Sprint 2 (24 November – 14 December 2026)
-**User Story:** UR06 – Protect Account Passwords
-**Individual implementation file:** `password_security.py`
-**Individual verification date:** 9 December 2026
-**Shared application inspection date:** 4 December 2026
 
-## 1. Requirement Overview
+## 1. User Story
 
-UR06 requires the application to protect user account passwords by storing secure password hashes instead of plaintext passwords.
+As a registered user, I want my password to be stored securely so that my account credentials are protected.
 
-The system must also verify submitted passwords during authentication, allowing users with correct credentials to log in while rejecting incorrect passwords.
+## 2. Objective
 
-## 2. Implementation Files
+The objective of UR06 is to protect user passwords by storing salted password hashes rather than plain-text passwords and verifying submitted passwords against their stored hashes.
 
-The individual implementation is contained in:
+## 3. Implementation Details
 
-`sprint2/chethan/implementation/password_security.py`
+**Implementation file:** `sprint2/chethan/implementation/password_security.py`
 
-The module provides two functions:
+The module contains two functions:
 
 - `hash_password(password)`
 - `verify_password(password, stored_hash)`
 
-The corresponding password-security functionality was also inspected in the shared application `main.py`.
+### 3.1 Password Hashing
 
-## 3. Password Hashing
+The `hash_password()` function:
 
-### 3.1 Hashing Algorithm
+1. Generates a random 16-byte salt using `os.urandom(16)`.
+2. Encodes the password using UTF-8.
+3. Derives a password hash using PBKDF2-HMAC-SHA256.
+4. Uses 200,000 iterations.
+5. Converts the salt and derived hash into hexadecimal strings.
+6. Returns them together in the format `salt_hex$hash_hex`.
 
-The implementation uses PBKDF2-HMAC-SHA256 to derive a password hash.
+### 3.2 Password Verification
 
-The following parameters are used:
+The `verify_password()` function:
+
+1. Splits the stored value into the salt and expected hash.
+2. Converts the salt from hexadecimal into bytes.
+3. Derives a hash from the submitted password using the same algorithm and iteration count.
+4. Compares the calculated hash with the stored hash using `hmac.compare_digest()`.
+5. Returns `True` when the hashes match and `False` when they do not.
+6. Returns `False` if the stored hash has an invalid format.
+
+## 4. Technical Details
 
 | Parameter | Implementation |
 |---|---|
@@ -41,105 +53,22 @@ The following parameters are used:
 | Salt length | 16 bytes |
 | Iteration count | 200,000 |
 | Password encoding | UTF-8 |
-| Salt representation | Hexadecimal |
-| Hash representation | Hexadecimal |
+| Stored format | `salt_hex$hash_hex` |
+| Hash comparison | `hmac.compare_digest()` |
 
-### 3.2 Hashing Process
+## 5. Individual Test Cases
 
-The `hash_password(password)` function performs these operations:
-
-1. Generates a random 16-byte salt.
-2. Encodes the supplied password using UTF-8.
-3. Derives a password hash using `hashlib.pbkdf2_hmac()`.
-4. Uses SHA-256 with 200,000 iterations.
-5. Converts the salt and derived hash into hexadecimal strings.
-6. Returns the salt and hash separated by a `$` character.
-
-The stored value follows this structure:
-
-```text
-salt_hex$password_hash_hex
-```
-
-The original plaintext password is not returned or stored by this function.
-
-### 3.3 Individual Implementation
-
-The implementation uses:
-
-```python
-salt = os.urandom(16)
-
-password_hash = hashlib.pbkdf2_hmac(
-    "sha256",
-    password.encode("utf-8"),
-    salt,
-    200_000
-)
-
-return f"{salt.hex()}${password_hash.hex()}"
-```
-
-A new random salt is generated each time the function hashes a password. Consequently, hashing the same password on separate occasions produces different stored values.
-
-## 4. Password Verification
-
-The `verify_password(password, stored_hash)` function checks whether a submitted password matches the stored password hash.
-
-The verification process:
-
-1. Splits the stored value into its salt and expected hash.
-2. Converts the stored hexadecimal salt into bytes.
-3. Derives a new hash from the submitted password using PBKDF2-HMAC-SHA256.
-4. Uses the same 200,000 iteration count.
-5. Compares the calculated hash with the stored hash using `hmac.compare_digest()`.
-
-The function returns:
-
-- `True` when the calculated hash matches the stored hash.
-- `False` when the password does not match or the stored hash format is invalid.
-
-Using `hmac.compare_digest()` provides a timing-resistant comparison for the hash values.
-
-## 5. Shared Application Functionality
-
-The corresponding password-security functionality was inspected in the shared project `main.py`.
-
-The shared application uses the same password-hashing approach:
-
-- PBKDF2-HMAC-SHA256.
-- Random 16-byte salt.
-- 200,000 iterations.
-- Salt and hash stored in hexadecimal format.
-- Password verification using `hmac.compare_digest()`.
-
-The shared application uses these functions as part of its account registration and login functionality.
-
-## 6. Individual Unit Testing
-
-The individual tests are located in:
-
-`sprint2/chethan/tests/test_sprint2.py`
-
-The following tests verify the password-security module:
+The following tests are implemented in `sprint2/chethan/tests/test_sprint2.py`:
 
 | Test method | Purpose |
 |---|---|
-| `test_password_is_stored_as_hash_not_plain_text` | Checks that the stored value is not the plaintext password and verifies the correct password. |
-| `test_password_verification_rejects_wrong_password` | Checks that an incorrect password is rejected. |
-| `test_each_password_receives_a_unique_salt` | Checks that separate hashing operations generate different stored values for the same password. |
+| `test_password_is_stored_as_hash_not_plain_text` | Checks that the password is not stored as plain text and that the correct password can be verified. |
+| `test_password_verification_rejects_wrong_password` | Checks that an incorrect password fails verification. |
+| `test_each_password_receives_a_unique_salt` | Checks that separate hashing operations generate different salts. |
 
-### 6.1 Test Execution
+### 5.1 Test Results
 
-Command:
-
-```powershell
-python -m unittest sprint2.chethan.tests.test_sprint2 -v
-```
-
-### 6.2 Results
-
-All three UR06 individual unit tests passed.
+All three individual UR06 tests passed during execution on 9 December 2026.
 
 | Result | Count |
 |---|---:|
@@ -148,14 +77,22 @@ All three UR06 individual unit tests passed.
 | Failed | 0 |
 | Errors | 0 |
 
-The complete individual Sprint 2 test execution output is saved in:
+**Overall result:** PASS
 
-`sprint2/chethan/results/SPRINT2_PYTHON_TEST_RUN.txt`
+## 6. Shared Application Test Evidence
+
+The shared Flask application includes password hashing and password verification functionality.
+
+Relevant tests in `test_main.py` include:
+
+- `test_user_can_log_in_with_correct_password`
+- `test_login_rejects_wrong_password`
+- `test_password_is_stored_as_hash_not_plain_text`
+
+The shared application test suite completed with 50 passed tests, 0 failures and 0 errors on 4 December 2026.
 
 ## 7. Conclusion
 
-The UR06 implementation provides password hashing and verification using PBKDF2-HMAC-SHA256, random salt generation and secure hash comparison.
+UR06 implements salted password hashing using PBKDF2-HMAC-SHA256 with 200,000 iterations and a random 16-byte salt. Password verification uses `hmac.compare_digest()` to compare the calculated and stored hashes.
 
-The individual module implements the password-security functionality and is supported by three passing unit tests.
-
-The implementation and verification evidence are maintained under the Chethan Sprint 2 directory.
+All three individual UR06 unit tests passed.

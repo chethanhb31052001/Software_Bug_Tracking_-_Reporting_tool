@@ -1,3 +1,4 @@
+
 # Sprint 2 – Test Execution Results
 
 **Module:** CO7095 Software Measurement and QA
@@ -6,29 +7,25 @@
 
 ## 1. Introduction
 
-This document records the test execution results for the three assigned Sprint 2 user stories:
+This document records the testing evidence for the three user stories assigned during Sprint 2:
 
 - UR06 – Protect Account Passwords
 - UR09 – List My Projects
 - UR10 – Update a Project
 
-Testing evidence is recorded separately for the individual Python modules and the shared Flask application.
+The results are recorded separately for the individual Python implementation modules and the shared Flask application.
 
 ## 2. Individual Unit Test Execution
 
 **Test file:** `sprint2/chethan/tests/test_sprint2.py`
-
 **Test framework:** Python `unittest`
-
 **Execution date:** 9 December 2026
 
-**Command executed:**
+**Command:**
 
-```powershell
-python -m unittest sprint2.chethan.tests.test_sprint2 -v
-```
+`python -m unittest sprint2.chethan.tests.test_sprint2 -v`
 
-### 2.1 Individual Test Results
+### 2.1 Results by User Story
 
 | User story | Tests executed | Passed | Failed | Errors |
 |---|---:|---:|---:|---:|
@@ -37,26 +34,22 @@ python -m unittest sprint2.chethan.tests.test_sprint2 -v
 | UR10 – Update a Project | 7 | 7 | 0 | 0 |
 | **Total** | **13** | **13** | **0** | **0** |
 
-- Total tests executed: 13
-- Passed: 13
-- Failed: 0
-- Errors: 0
-- Execution time: 0.337 seconds
-- Overall result: PASS
+**Execution time:** 0.337 seconds
+**Overall result:** PASS
 
 ### 2.2 Individual Test Coverage
 
 **UR06 – Password Security**
 
-- Password hashing and correct password verification.
+- Password hashing and correct-password verification.
 - Rejection of an incorrect password.
-- Generation of a unique salt for each password hash.
+- Generation of a unique salt for each hashing operation.
 
 **UR09 – List My Projects**
 
 - Retrieval of projects associated with a user.
 - Isolation of project lists between two users.
-- Empty result when a user has no associated projects.
+- Empty result when a user has no project memberships.
 
 **UR10 – Update a Project**
 
@@ -68,25 +61,23 @@ python -m unittest sprint2.chethan.tests.test_sprint2 -v
 - Rejection of empty update requests.
 - Rejection of updates for nonexistent projects.
 
-### 2.3 Execution Evidence
+### 2.3 Execution Output
 
-The complete individual test execution output is saved in:
+The recorded individual test execution output is saved in:
 
 `sprint2/chethan/results/SPRINT2_PYTHON_TEST_RUN.txt`
 
 ## 3. Shared Flask Application Test Execution
 
+**Test file:** `test_main.py`
 **Test framework:** Python `unittest`
-
 **Execution date:** 4 December 2026
 
-**Command executed:**
+**Command:**
 
-```powershell
-python -m unittest test_main -v
-```
+`python -m unittest test_main -v`
 
-### 3.1 Shared Application Test Results
+### 3.1 Results
 
 | Result | Count |
 |---|---:|
@@ -96,29 +87,27 @@ python -m unittest test_main -v
 | Errors | 0 |
 | Execution time | 8.062 seconds |
 
-**Overall result:** PASS.
+**Overall result:** PASS
 
-### 3.2 Relevant Shared Application Evidence
+### 3.2 Relevant Shared Application Tests
 
 **UR06 – Password Security**
 
-- `test_user_can_log_in_with_correct_password` – Passed.
-- `test_login_rejects_wrong_password` – Passed.
-- `test_password_is_stored_as_hash_not_plain_text` – Passed.
+- `test_user_can_log_in_with_correct_password`
+- `test_login_rejects_wrong_password`
+- `test_password_is_stored_as_hash_not_plain_text`
 
 **UR09 – List My Projects**
 
-- `test_member_can_view_project_and_project_list` – Passed.
-- The test verifies that two users see their own associated projects and not each other's projects.
-- The project-list test was strengthened to verify membership isolation between users.
+- `test_member_can_view_project_and_project_list`
+
+The project-list test was strengthened to verify that two users receive only their own associated projects. The strengthened test passed individually.
 
 **UR10 – Update a Project**
 
-- `test_creator_can_update_project_name_and_description` – Passed.
-- `test_project_update_rejects_duplicate_name` – Passed.
-- `test_project_update_validation_cases` – Passed.
-
-The shared Flask application test suite verifies the relevant application-level behaviour, including authentication, project retrieval and project updates.
+- `test_creator_can_update_project_name_and_description`
+- `test_project_update_rejects_duplicate_name`
+- `test_project_update_validation_cases`
 
 ## 4. Overall Test Summary
 
@@ -126,14 +115,13 @@ The shared Flask application test suite verifies the relevant application-level 
 |---|---:|---:|---:|---:|
 | Individual Python modules | 13 | 13 | 0 | 0 |
 | Shared Flask application | 50 | 50 | 0 | 0 |
-| **Combined executions** | **63** | **63** | **0** | **0** |
 
-The two executions are separate test runs and are reported independently.
+These are two separate test executions conducted on different dates. Their results are reported independently.
 
 ## 5. Conclusion
 
-All 13 individual unit tests for UR06, UR09 and UR10 passed successfully on 9 December 2026.
+All 13 individual unit tests for UR06, UR09 and UR10 passed on 9 December 2026.
 
 The shared Flask application test suite also completed successfully on 4 December 2026, with 50 passed tests, 0 failures and 0 errors.
 
-The results demonstrate successful verification of the individual Python modules and the relevant shared application functionality for the assigned Sprint 2 requirements.
+The recorded evidence documents the individual module tests and the relevant shared application test results for the assigned Sprint 2 user stories.

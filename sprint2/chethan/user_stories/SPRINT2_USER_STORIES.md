@@ -1,80 +1,128 @@
+
 # Sprint 2 – Assigned User Stories
 
 **Module:** CO7095 Software Measurement and QA
 **Contributor:** Chethan
 **Sprint:** Sprint 2 (24 November – 14 December 2026)
 
-## 1. UR06 – Protect Account Passwords
+## 1. Introduction
 
-**User story:**
+This document records the three user stories assigned for my individual Sprint 2 work:
 
-As a user, I want my password to be stored securely so that my account credentials are protected.
+- UR06 – Protect Account Passwords
+- UR09 – List My Projects
+- UR10 – Update a Project
 
-**Description:**
+Each user story includes its description, acceptance criteria and corresponding implementation and test evidence.
 
-Passwords must be stored using secure salted password hashing rather than as plain text.
+## 2. UR06 – Protect Account Passwords
 
-**Acceptance criteria:**
+**User Story ID:** UR06
+**Title:** Protect Account Passwords
 
-- Passwords are hashed using PBKDF2-HMAC-SHA256.
-- A random salt is generated for each password.
-- The salt and password hash are stored together.
-- A correct password can be verified against its stored hash.
-- An incorrect password fails verification.
-- Password verification uses a constant-time comparison.
+**User Story:**
 
-## 2. UR09 – List My Projects
+As a registered user, I want my password to be stored securely so that my account credentials are protected.
 
-**User story:**
+### Acceptance Criteria
 
-As an authenticated user, I want to view the projects I belong to so that I can access my associated project information.
+1. Passwords must not be stored as plain text.
+2. Passwords must be hashed using PBKDF2-HMAC-SHA256.
+3. A randomly generated salt must be used for each password.
+4. The salt and password hash must be stored together.
+5. The system must verify a submitted password against the stored hash.
+6. An incorrect password must fail verification.
 
-**Description:**
+**Implementation Evidence:**
 
-An authenticated user can retrieve a list of projects associated with their account.
+`sprint2/chethan/implementation/password_security.py`
 
-**Acceptance criteria:**
+**Test Evidence:**
 
-- Authenticated users can retrieve their project list.
-- Project retrieval is based on the user's membership records.
-- Users only see projects they belong to.
-- One user's project list does not expose another user's projects.
-- An empty list is returned when the user has no associated projects.
-- Project results are returned in project ID order.
+- `test_password_is_stored_as_hash_not_plain_text`
+- `test_password_verification_rejects_wrong_password`
+- `test_each_password_receives_a_unique_salt`
 
-## 3. UR10 – Update a Project
+## 3. UR09 – List My Projects
 
-**User story:**
+**User Story ID:** UR09
+**Title:** List My Projects
+
+**User Story:**
+
+As a registered user, I want to view the projects associated with my account so that I can access the projects I belong to.
+
+### Acceptance Criteria
+
+1. An authenticated user must be able to retrieve their associated projects.
+2. The returned project list must contain only projects linked to that user's membership.
+3. Projects belonging only to other users must not appear in the returned list.
+4. A user with no project memberships must receive an empty list.
+5. The returned projects must be ordered by project ID.
+
+**Implementation Evidence:**
+
+`sprint2/chethan/implementation/project_access.py`
+
+**Test Evidence:**
+
+- `test_user_receives_only_their_associated_projects`
+- `test_projects_are_isolated_between_users`
+- `test_user_with_no_projects_receives_empty_list`
+
+## 4. UR10 – Update a Project
+
+**User Story ID:** UR10
+**Title:** Update a Project
+
+**User Story:**
 
 As a project creator, I want to update my project's name or description so that its information remains accurate.
 
-**Description:**
+### Acceptance Criteria
 
-A project creator can update valid project details while unauthorised updates and invalid data are rejected.
+1. The project creator must be able to update the project name.
+2. The project creator must be able to update the project description.
+3. A user who is not the project creator must not be permitted to update the project.
+4. The project name must not be blank.
+5. The project description must be text.
+6. An update request must contain at least one field to update.
+7. A duplicate project name must be rejected.
+8. An update request for a nonexistent project must be rejected.
+9. Successful changes must be saved to the database.
 
-**Acceptance criteria:**
+**Implementation Evidence:**
 
-- The project creator can update the project name.
-- The project creator can update the project description.
-- Both fields can be updated in the same request.
-- Only the project creator can update the project.
-- An update request must contain a valid name or description.
-- Blank project names are rejected.
-- Descriptions must contain text.
-- Duplicate project names are rejected.
-- An update to a nonexistent project is rejected.
-- Successful updates are saved to the database.
+`sprint2/chethan/implementation/project_management.py`
 
-## 4. Implementation and Testing References
+**Test Evidence:**
 
-The individual implementation modules are:
+- `test_creator_can_update_project_name_and_description`
+- `test_non_creator_cannot_update_project`
+- `test_duplicate_project_name_is_rejected`
+- `test_blank_project_name_is_rejected`
+- `test_invalid_description_type_is_rejected`
+- `test_empty_update_is_rejected`
+- `test_nonexistent_project_is_rejected`
 
-- UR06: `implementation/password_security.py`
-- UR09: `implementation/project_access.py`
-- UR10: `implementation/project_management.py`
+## 5. Sprint 2 Test Summary
 
-Individual unit tests are maintained in:
+The three assigned user stories are covered by 13 individual unit tests.
 
-`tests/test_sprint2.py`
+| User story | Test cases | Passed | Failed |
+|---|---:|---:|---:|
+| UR06 – Protect Account Passwords | 3 | 3 | 0 |
+| UR09 – List My Projects | 3 | 3 | 0 |
+| UR10 – Update a Project | 7 | 7 | 0 |
+| **Total** | **13** | **13** | **0** |
 
-All 13 individual unit tests passed during verification on 9 December 2026.
+**Test execution date:** 9 December 2026
+**Overall result:** PASS
+
+## 6. Related Evidence
+
+- Individual implementation: `sprint2/chethan/implementation/`
+- Individual test cases: `sprint2/chethan/tests/SPRINT2_TEST_CASES.md`
+- Individual test results: `sprint2/chethan/results/SPRINT2_TEST_RESULTS.md`
+- Recorded test output: `sprint2/chethan/results/SPRINT2_PYTHON_TEST_RUN.txt`
+- Individual contributions: `sprint2/chethan/contributions/SPRINT2_CONTRIBUTIONS.md`
