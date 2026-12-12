@@ -1,0 +1,118 @@
+Team test run - 2026-12-12 - Python 3.13.18
+
+===== Chethan Sprint 1: python -m unittest sprint1.chethan.tests.test_sprint1
+Ran 15 tests in 0.253s
+
+OK
+
+===== Chethan Sprint 2: python -m unittest sprint2.chethan.tests.test_sprint2
+Ran 13 tests in 0.155s
+
+OK
+
+===== Shashank Sprint 1: python -m unittest discover -s sprint1/shashank/tests -t .
+Ran 13 tests in 2.355s
+
+OK
+
+===== Shashank Sprint 2: python -m unittest discover -s sprint2/shashank/tests -t .
+Ran 11 tests in 0.001s
+
+OK
+
+===== Vaishnavi Sprint 1: python -m unittest sprint1/vaishnavi/tests/test_sprint1.py
+Ran 19 tests in 0.112s
+
+OK
+
+===== Vaishnavi Sprint 2: python -m unittest sprint2/vaishnavi/tests/test_sprint2.py
+Ran 21 tests in 0.101s
+
+OK
+
+===== Kalyan Sprint 1: python -m unittest sprint1.kalyan.tests.test_sprint1
+Ran 30 tests in 0.005s
+
+OK
+
+===== Kalyan Sprint 2: python -m unittest sprint2.kalyan.tests.test_sprint2
+Ran 23 tests in 0.005s
+
+OK
+
+===== Shared app + team acceptance: python -m coverage run --branch --source=main -m unittest test_main test_team_acceptance
+Ran 109 tests in 8.344s
+
+OK
+Name      Stmts   Miss Branch BrPart  Cover   Missing
+-----------------------------------------------------
+main.py     735     26    300     25    95%   438, 470, 510, 515, 541, 547, 580, 608, 614, 657, 663, 702, 777, 783, 891, 950, 1002, 1061, 1131, 1194, 1196, 1209, 1220, 1276, 1397-1398
+-----------------------------------------------------
+TOTAL       735     26    300     25    95%
+
+===== Team acceptance tests (verbose)
+test_invalid_input_is_rejected (test_team_acceptance.UR01RegisterAccount.test_invalid_input_is_rejected) ... ok
+test_used_email_is_rejected_case_insensitively (test_team_acceptance.UR01RegisterAccount.test_used_email_is_rejected_case_insensitively) ... ok
+test_valid_registration_creates_account (test_team_acceptance.UR01RegisterAccount.test_valid_registration_creates_account) ... ok
+test_invalid_credentials_are_rejected (test_team_acceptance.UR02SignIn.test_invalid_credentials_are_rejected) ... ok
+test_valid_credentials_return_token (test_team_acceptance.UR02SignIn.test_valid_credentials_return_token) ... ok
+test_already_revoked_token_is_rejected (test_team_acceptance.UR03SignOut.test_already_revoked_token_is_rejected) ... ok
+test_unknown_token_is_rejected (test_team_acceptance.UR03SignOut.test_unknown_token_is_rejected) ... ok
+test_valid_token_is_revoked (test_team_acceptance.UR03SignOut.test_valid_token_is_revoked) ... ok
+test_profile_is_returned (test_team_acceptance.UR04ViewProfile.test_profile_is_returned) ... ok
+test_unauthenticated_request_is_rejected (test_team_acceptance.UR04ViewProfile.test_unauthenticated_request_is_rejected) ... ok
+test_blank_or_non_text_name_is_rejected (test_team_acceptance.UR05UpdateProfileName.test_blank_or_non_text_name_is_rejected) ... ok
+test_non_empty_name_is_saved (test_team_acceptance.UR05UpdateProfileName.test_non_empty_name_is_saved) ... ok
+test_correct_password_verifies_and_incorrect_does_not (test_team_acceptance.UR06ProtectPasswords.test_correct_password_verifies_and_incorrect_does_not) ... ok
+test_password_is_stored_as_salted_hash (test_team_acceptance.UR06ProtectPasswords.test_password_is_stored_as_salted_hash) ... ok
+test_same_password_gives_different_hashes (test_team_acceptance.UR06ProtectPasswords.test_same_password_gives_different_hashes) ... ok
+test_creator_becomes_member (test_team_acceptance.UR07CreateProject.test_creator_becomes_member) ... ok
+test_duplicate_name_is_rejected (test_team_acceptance.UR07CreateProject.test_duplicate_name_is_rejected) ... ok
+test_member_can_view_project (test_team_acceptance.UR08ViewProject.test_member_can_view_project) ... ok
+test_non_member_is_rejected (test_team_acceptance.UR08ViewProject.test_non_member_is_rejected) ... ok
+test_unknown_project_is_rejected (test_team_acceptance.UR08ViewProject.test_unknown_project_is_rejected) ... ok
+test_empty_list_when_in_no_projects (test_team_acceptance.UR09ListMyProjects.test_empty_list_when_in_no_projects) ... ok
+test_lists_only_my_projects (test_team_acceptance.UR09ListMyProjects.test_lists_only_my_projects) ... ok
+test_creator_can_update_name (test_team_acceptance.UR10UpdateProject.test_creator_can_update_name) ... ok
+test_invalid_input_and_duplicate_name_are_rejected (test_team_acceptance.UR10UpdateProject.test_invalid_input_and_duplicate_name_are_rejected) ... ok
+test_non_creator_cannot_update (test_team_acceptance.UR10UpdateProject.test_non_creator_cannot_update) ... ok
+test_creator_can_add_existing_non_member (test_team_acceptance.UR11AddProjectMember.test_creator_can_add_existing_non_member) ... ok
+test_unknown_user_and_duplicate_membership_are_rejected (test_team_acceptance.UR11AddProjectMember.test_unknown_user_and_duplicate_membership_are_rejected) ... ok
+test_member_can_list_members (test_team_acceptance.UR12ListProjectMembers.test_member_can_list_members) ... ok
+test_non_member_cannot_list_members (test_team_acceptance.UR12ListProjectMembers.test_non_member_cannot_list_members) ... ok
+test_empty_title_or_description_is_rejected (test_team_acceptance.UR14SubmitBugReport.test_empty_title_or_description_is_rejected) ... ok
+test_member_can_submit_report (test_team_acceptance.UR14SubmitBugReport.test_member_can_submit_report) ... ok
+test_non_member_cannot_submit (test_team_acceptance.UR14SubmitBugReport.test_non_member_cannot_submit) ... ok
+test_steps_are_stored (test_team_acceptance.UR15ReproductionSteps.test_steps_are_stored) ... ok
+test_both_values_are_stored (test_team_acceptance.UR16ExpectedAndActualResults.test_both_values_are_stored) ... ok
+test_environment_is_stored_on_submission (test_team_acceptance.UR17Environment.test_environment_is_stored_on_submission) ... ok
+test_default_severity_is_medium (test_team_acceptance.UR18SetBugSeverity.test_default_severity_is_medium) ... ok
+test_supported_severities_are_accepted (test_team_acceptance.UR18SetBugSeverity.test_supported_severities_are_accepted) ... ok
+test_unsupported_severity_is_rejected (test_team_acceptance.UR18SetBugSeverity.test_unsupported_severity_is_rejected) ... ok
+test_default_priority_is_normal (test_team_acceptance.UR19SetBugPriority.test_default_priority_is_normal) ... ok
+test_supported_priorities_are_accepted (test_team_acceptance.UR19SetBugPriority.test_supported_priorities_are_accepted) ... ok
+test_unsupported_priority_is_rejected (test_team_acceptance.UR19SetBugPriority.test_unsupported_priority_is_rejected) ... ok
+test_member_sees_only_this_projects_bugs (test_team_acceptance.UR20ViewProjectBugs.test_member_sees_only_this_projects_bugs) ... ok
+test_non_member_cannot_list_bugs (test_team_acceptance.UR20ViewProjectBugs.test_non_member_cannot_list_bugs) ... ok
+test_member_can_view_existing_bug (test_team_acceptance.UR21ViewBugReport.test_member_can_view_existing_bug) ... ok
+test_missing_bug_returns_not_found (test_team_acceptance.UR21ViewBugReport.test_missing_bug_returns_not_found) ... ok
+test_invalid_fields_and_values_are_rejected (test_team_acceptance.UR22EditBugReport.test_invalid_fields_and_values_are_rejected) ... ok
+test_supported_fields_are_updated (test_team_acceptance.UR22EditBugReport.test_supported_fields_are_updated) ... ok
+test_open_duplicate_is_rejected_ignoring_case (test_team_acceptance.UR23PreventDuplicates.test_open_duplicate_is_rejected_ignoring_case) ... ok
+test_resolved_or_closed_title_can_be_reused (test_team_acceptance.UR23PreventDuplicates.test_resolved_or_closed_title_can_be_reused) ... ok
+test_same_title_allowed_in_another_project (test_team_acceptance.UR23PreventDuplicates.test_same_title_allowed_in_another_project) ... ok
+test_supported_statuses_update_the_bug (test_team_acceptance.UR24ChangeStatus.test_supported_statuses_update_the_bug) ... ok
+test_unsupported_status_is_rejected (test_team_acceptance.UR24ChangeStatus.test_unsupported_status_is_rejected) ... ok
+test_genuine_change_records_old_and_new_status (test_team_acceptance.UR25StatusHistory.test_genuine_change_records_old_and_new_status) ... ok
+test_same_status_adds_no_history_entry (test_team_acceptance.UR25StatusHistory.test_same_status_adds_no_history_entry) ... ok
+test_bug_can_be_assigned_to_member (test_team_acceptance.UR26AssignBug.test_bug_can_be_assigned_to_member) ... ok
+test_non_member_cannot_be_assigned (test_team_acceptance.UR26AssignBug.test_non_member_cannot_be_assigned) ... ok
+test_unsupported_filter_values_are_rejected (test_team_acceptance.UR33FilterBySeverityAndPriority.test_unsupported_filter_values_are_rejected) ... ok
+test_valid_filters_return_only_matching_bugs (test_team_acceptance.UR33FilterBySeverityAndPriority.test_valid_filters_return_only_matching_bugs) ... ok
+test_csv_has_content_type_headings_and_rows (test_team_acceptance.UR35ExportCsv.test_csv_has_content_type_headings_and_rows) ... ok
+test_non_member_cannot_export (test_team_acceptance.UR35ExportCsv.test_non_member_cannot_export) ... ok
+
+----------------------------------------------------------------------
+Ran 60 tests in 4.718s
+
+OK
