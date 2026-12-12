@@ -4,7 +4,7 @@
 **Contributor:** Kalyan
 **Sprint:** Sprint 2 (24 November – 14 December 2026)
 **Related issue:** S2-16 Prepare Earned Value Management (EVM)
-**Reporting date:** 9 December 2026
+**Reporting date:** 12 December 2026
 
 ## 1. Purpose
 
@@ -60,6 +60,25 @@ This document compares the work I planned with the work I completed for my Sprin
 | Documentation and evidence | User stories, test cases, results, COCOMO II, EVM, coverage and review files | 14 |
 | Team meetings and GitHub work | Sprint planning, issues and pull request | 8 |
 | **Total (AC)** | | **66** |
+
+### Actual hours by user story
+
+The same 66 hours, split by user story and sprint (estimated; no timesheet was kept):
+
+| Sprint | Story | Points | Planned hours (PV = EV) | Estimated actual hours (AC) | CV | CPI |
+|---|---|---:|---:|---:|---:|---:|
+| 1 | UR14 – Submit a bug report | 3 | 9 | 9 | 0 | 1.00 |
+| 1 | UR18 – Set bug severity | 2 | 6 | 5 | +1 | 1.20 |
+| 1 | UR20 – View project bugs | 2 | 6 | 6 | 0 | 1.00 |
+| 1 | UR21 – View a bug report | 2 | 6 | 5 | +1 | 1.20 |
+| 1 | UR22 – Edit a bug report | 3 | 9 | 9 | 0 | 1.00 |
+| | **Sprint 1 total** | **12** | **36** | **34** | **+2** | **1.06** |
+| 2 | UR23 – Prevent duplicate open bug reports | 3 | 9 | 9 | 0 | 1.00 |
+| 2 | UR24 – Change a bug's status | 3 | 9 | 8 | +1 | 1.13 |
+| 2 | UR25 – Record status history | 3 | 9 | 6 | +3 | 1.50 |
+| 2 | UR26 – Assign a bug to a project member | 3 | 9 | 9 | 0 | 1.00 |
+| | **Sprint 2 total** | **12** | **36** | **32** | **+4** | **1.13** |
+| | **Overall** | **24** | **72** | **66** | **+6** | **1.09** |
 
 | Measure | Calculation | Value |
 |---|---|---:|
