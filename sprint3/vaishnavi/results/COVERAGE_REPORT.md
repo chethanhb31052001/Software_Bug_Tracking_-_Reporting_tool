@@ -1,55 +1,64 @@
 # Sprint 3 – Code Coverage Report
 
-**Contributor:** Vaishnavi Morsu
+**Contributor:** Vaishnavi Morsu  
+**Project:** Software Bug Tracking and Reporting Tool  
+**Testing Framework:** Python unittest  
+**Coverage Tool:** Coverage.py  
+**Execution Date:** 13 December 2026
 
-**Module:** CO7095 – Software Measurement and QA
+## 1. Objective
 
-**Sprint:** Sprint 3
+The objective of code coverage testing is to measure the proportion of implementation statements executed during automated testing of the assigned Sprint 3 user stories.
 
-**Assigned User Stories:** UR36, UR38, UR39
+## 2. Assigned User Stories
 
-## 1. Coverage Measurement
+- UR36 – Require Authentication for Protected Actions
+- UR38 – Validate API Input
+- UR39 – Keep Project Records Separate
 
-Code coverage was measured using Python Coverage.py with statement and branch coverage enabled.
+## 3. Code Coverage Results
 
-Additional automated tests were introduced to improve coverage of previously untested execution paths.
+| User Story | Statements | Missed | Coverage |
+|---|---:|---:|---:|
+| UR36 | 30 | 0 | 100% |
+| UR38 | 35 | 0 | 100% |
+| UR39 | 52 | 2 | 96% |
+| **Total** | **117** | **2** | **98%** |
 
-## 2. Updated Coverage Results
+## 4. Testing Results
 
-| User Story | Statements | Missing Statements | Branches | Partial Branches | Coverage |
-|---|---:|---:|---:|---:|---:|
-| UR36 | 30 | 0 | 8 | 0 | 100% |
-| UR38 | 35 | 2 | 18 | 2 | 92% |
-| UR39 | 52 | 2 | 10 | 2 | 94% |
-| **Total** | **117** | **4** | **36** | **4** | **95%** |
+- Random-based testing: 7 tests passed.
+- Shared application testing: 50 tests passed.
+- Shared application execution time: 18.155 seconds.
+- Overall individual statement coverage: 98%.
+- Total covered statements: 115 out of 117.
+- Uncovered lines: 84 and 91 in UR39_Implementation.py.
 
-## 3. Coverage Improvement
+## 5. Coverage Improvement
 
-| User Story | Previous Coverage | Updated Coverage |
-|---|---:|---:|
-| UR36 | 76% | 100% |
-| UR38 | 74% | 92% |
-| UR39 | 68% | 94% |
-| Overall | 72% | 95% |
+The overall statement coverage improved from 95% to 98% following additional and random-based testing.
 
-Overall coverage improved by 23 percentage points.
+## 6. Testing Limitations
 
-## 4. Remaining Uncovered Lines
+Coverage measurements were accumulated through separate test-suite executions using the coverage append option.
 
-- UR36: None.
-- UR38: Lines 13 and 19.
-- UR39: Lines 84 and 91.
+An earlier single-process execution encountered a closed SQLite database connection error. This issue remains unresolved and requires further investigation.
 
-## 5. Supporting Evidence
+The coverage percentage applies to the individual implementation modules rather than the entire application.
 
-- [Python Coverage Results](SPRINT3_COVERAGE_RESULTS.txt)
-- [Additional Automated Tests](../tests/test_additional_sprint3.py)
-- [Individual Automated Tests](../tests/test_sprint3.py)
+## 7. Supporting Evidence
 
-## 6. Conclusion
+- [Coverage Execution Results](SPRINT3_COVERAGE_RESULTS.txt)
+- [Random-Based Testing Results](SPRINT3_RANDOM_TEST_RESULTS.txt)
+- [Integration Testing Results](SPRINT3_INTEGRATION_RESULTS.txt)
+- [Individual Python Tests](../tests/test_sprint3.py)
+- [Additional Python Tests](../tests/test_additional_sprint3.py)
+- [Random-Based Python Tests](../tests/test_random_sprint3.py)
+- [White-Box Testing](../tests/WHITE_BOX_TESTING.md)
+- [Black-Box Testing](../tests/BLACK_BOX_TESTING.md)
+- [Symbolic Execution](../tests/SYMBOLIC_EXECUTION.md)
+- [Concolic Testing](../tests/CONCOLIC_TESTING.md)
 
-The additional automated tests improved overall standalone implementation coverage from 72% to 95%.
+## 8. Conclusion
 
-UR36 achieved 100% coverage, while UR38 and UR39 achieved 92% and 94% respectively.
-
-Further testing is required to cover the remaining four statements and partial branches. Full application integration verification remains separate from these results.
+The individual Sprint 3 implementation modules achieved 98% statement coverage. UR36 and UR38 achieved 100% coverage, while UR39 achieved 96% coverage. The results demonstrate extensive execution of the implementation statements, with two statements remaining uncovered. Further investigation is required to resolve the shared database connection issue.
