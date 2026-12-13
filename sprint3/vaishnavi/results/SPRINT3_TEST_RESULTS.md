@@ -105,7 +105,7 @@ unsupported severity and priority values.
 
 **Supporting Evidence:**
 
-- [UR38 Implementation Documentation](../implementation/UR38_Implementation.md)
+- [UR38 Implementation Documentation](../implementation/UR38_implementation.md)
 - [UR38 Python Implementation](../implementation/UR38_Implementation.py)
 
 ---
@@ -145,7 +145,7 @@ unrelated project records remained unchanged.
 
 **Supporting Evidence:**
 
-- [UR39 Implementation Documentation](../implementation/UR39_Implementation.md)
+- [UR39 Implementation Documentation](../implementation/UR39_implementation.md)
 - [UR39 Python Implementation](../implementation/UR39_Implementation.py)
 
 ---
