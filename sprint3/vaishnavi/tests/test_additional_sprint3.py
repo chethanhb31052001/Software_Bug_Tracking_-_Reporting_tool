@@ -6,7 +6,7 @@ from pathlib import Path
 from contextlib import redirect_stdout
 
 
-IMPLEMENTATION = Path(__file__).parent / "implementation"
+IMPLEMENTATION = Path(__file__).parent.parent / "implementation"
 
 
 class AdditionalSprint3Tests(unittest.TestCase):
