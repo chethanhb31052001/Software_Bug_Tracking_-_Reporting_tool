@@ -9,13 +9,11 @@ routes used by Kalyan's Sprint 3 user stories:
     POST  /projects/<id>/bugs/<id>/comments        (UR29)
     GET   /projects/<id>/bugs/<id>/comments        (UR30)
 
-The shared main.py is not committed to the repository (finding T-01), so
-its folder is taken from the BUG_TRACKER_APP_DIR environment variable, or
-the repository root if main.py is placed there. When main.py cannot be
+The shared main.py is in src/bug_tracker/. Another folder can be given
+with the BUG_TRACKER_APP_DIR environment variable. When main.py cannot be
 found, every test is skipped with that reason.
 
 Run from the repository root:
-    BUG_TRACKER_APP_DIR=path/to/folder/with/main.py \
     python -m unittest sprint3.kalyan.integration.test_shared_app_ur27_ur30 -v
 """
 
@@ -25,7 +23,9 @@ import tempfile
 import unittest
 from pathlib import Path
 
-APP_DIR = os.environ.get("BUG_TRACKER_APP_DIR", os.getcwd())
+APP_DIR = os.environ.get(
+    "BUG_TRACKER_APP_DIR",
+    str(Path(__file__).resolve().parents[3] / "src" / "bug_tracker"))
 if APP_DIR not in sys.path:
     sys.path.insert(0, APP_DIR)
 
@@ -103,14 +103,13 @@ class TestSharedUR27ClearAssignment(SharedAppTestCase):
             self.assign({"assignee_id": None},
                         headers=self.outsider).status_code, 403)
 
-    @unittest.expectedFailure
     def test_SA27_04_empty_request_must_not_clear_assignment(self):
         """
-        Known defect INT-01 (reported, not fixed here: main.py is a team
-        file). The shared app reads a missing assignee_id as null, so an
-        empty request body clears the assignment and returns 200. UR27
-        requires the assignee to be set to null explicitly; Kalyan's
-        module returns 400 for this request (test IT07).
+        Regression test for defect INT-01, now fixed in main.py. The shared
+        app used to read a missing assignee_id as null, so an empty request
+        body cleared the assignment and returned 200. UR27 requires the
+        assignee to be set to null explicitly; the app now returns 400, as
+        Kalyan's module does (test IT07).
         """
         self.assign({"assignee_id": self.developer_id()})
 
