@@ -50,18 +50,20 @@ Expected result: every command ends with `OK` (120 tests in total).
 
 ## 5. Shared application integration tests (UR27–UR30)
 
-These 13 tests call the shared Flask `main.py`. `main.py` is not in the repository (`src/bug_tracker/main.py` is an empty file), so the tests are **skipped** unless you give the folder that contains `main.py`:
+These tests call the shared Flask application in `src/bug_tracker/main.py`, which they find automatically (needs `flask`):
 
 ```bash
-# macOS / Linux
-BUG_TRACKER_APP_DIR=/path/to/folder/with/main.py python -m unittest sprint3.kalyan.integration.test_shared_app_ur27_ur30
-
-# Windows (Command Prompt)
-set BUG_TRACKER_APP_DIR=C:\path\to\folder\with\main.py
+# UR27-UR30 through the shared app - 13 tests
 python -m unittest sprint3.kalyan.integration.test_shared_app_ur27_ur30
+
+# Shared application tests, including the defect regression tests - 56 tests
+python -m unittest discover -s tests -t .
+
+# Sprint 2 team acceptance tests (all Sprint 1-2 requirements) - 60 tests
+python -m unittest sprint2.kalyan.team_testing.test_team_acceptance
 ```
 
-Expected result: `OK (expected failures=1)`. The expected failure is defect INT-01 in the shared `main.py` (`sprint3/kalyan/integration/INTEGRATION_AND_REGRESSION_TESTING.md`).
+Expected result: `OK` for each. To test another copy of `main.py`, set `BUG_TRACKER_APP_DIR` to its folder for the first command.
 
 ## 6. Coverage
 
@@ -81,8 +83,8 @@ python -m sprint3.kalyan.tests.concolic_sprint3
 # Replay the 16 generated inputs (used for the coverage-by-technique figures)
 python -m sprint3.kalyan.tests.concolic_sprint3 --replay
 
-# SLOC measurement for COCOMO II (needs the path to the shared main.py)
-python sprint3/kalyan/cocomo/measure_size.py path/to/main.py
+# SLOC measurement for COCOMO II (measures src/bug_tracker/main.py and all implementation modules)
+python sprint3/kalyan/cocomo/measure_size.py
 ```
 
 ## 8. ZIP check (my part)
@@ -93,4 +95,4 @@ A ZIP built from `main` (commit `01868b7`) was tested on 14 December 2026:
 - extracted cleanly; all 82 of my files are present;
 - every command in Sections 4–7 gave the expected result from the extracted folder.
 
-Full output: `ZIP_PACKAGE_CHECK.txt`. Note for the team: the final ZIP has no runnable shared application until the real `main.py` (and its tests) are committed in place of the empty files in `src/bug_tracker/` and `tests/`.
+Full output: `ZIP_PACKAGE_CHECK.txt`. That check was made before `main.py` was committed, so the shared-app tests were run with a separate copy of `main.py`. The shared application and its tests are now in `src/bug_tracker/` and `tests/`, and all of them pass from the repository (`integration/DEFECT_FIX_REGRESSION_RUN.txt`).
