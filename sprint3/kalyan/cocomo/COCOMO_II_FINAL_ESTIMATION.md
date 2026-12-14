@@ -16,27 +16,27 @@ This document updates my Sprint 2 COCOMO II Post-Architecture estimate so that i
 | Input | Sprint 2 estimate | Final estimate | Reason |
 |---|---|---|---|
 | Code counted | Shared `main.py` only | Shared `main.py` + all individual implementation modules (Sprints 1–3) | The final product includes the individual modules, which are separate source code with their own tests |
-| Size | 1.392 KSLOC | **2.933 KSLOC** | Measured on 14 December 2026 (Section 3) |
+| Size | 1.392 KSLOC | **2.948 KSLOC** | Measured on 14 December 2026 (Section 3) |
 | Scale factors | All Nominal (ΣSF = 18.97) | Unchanged | No evidence that the team, process or architecture changed (Section 5) |
 | Effort multipliers | All Nominal (ΠEM = 1.00) | Unchanged | As above |
 
 ## 3. Size Measurement
 
-**Method:** physical source lines that contain code. Blank lines and comment-only lines are not counted; docstrings are counted. This is the same rule as the Sprint 2 estimate, and it reproduces the Sprint 2 count of 1,392 SLOC for `main.py` exactly.
+**Method:** physical source lines that contain code. Blank lines and comment-only lines are not counted; docstrings are counted. This is the same rule as the Sprint 2 estimate, and it reproduces the Sprint 2 count of 1,392 SLOC for `main.py` exactly. The committed `main.py`, which includes the fixes for defects INT-01 and DEF-01, is 1,407 SLOC.
 
 **Counted:** the shared Flask application (`main.py`) and every Python module in `sprint*/<member>/implementation/` and `src/`. **Not counted:** tests, documentation and generated files.
 
-**Tool:** `sprint3/kalyan/cocomo/measure_size.py`, run on repository `main` at commit `f1d89ab` (output in `SIZE_MEASUREMENT.txt`).
+**Tool:** `sprint3/kalyan/cocomo/measure_size.py`, run on repository `main` at commit `9c61c5e` with the shared application committed as `src/bug_tracker/main.py` (output in `SIZE_MEASUREMENT.txt`). The first measurement, on commit `f1d89ab` with a separate copy of `main.py` before the defect fixes, gave 2,933 SLOC.
 
 | Source | Files | SLOC |
 |---|---:|---:|
-| Shared application `main.py` | 1 | 1,392 |
+| Shared application `src/bug_tracker/main.py` | 1 | 1,407 |
 | Sprint 1 individual modules (Chethan 225, Kalyan 198, Shashank 124, Vaishnavi 153) | 12 | 700 |
 | Sprint 2 individual modules (Chethan 110, Kalyan 151, Shashank 79, Vaishnavi 158) | 13 | 498 |
 | Sprint 3 individual modules (Kalyan 122, Vaishnavi 221) | 6 | 343 |
-| `src/bug_tracker/` (placeholder files, all empty) | 5 | 0 |
-| **Total** | **37** | **2,933** |
-| **Size used** | | **2.933 KSLOC** |
+| Other files in `src/bug_tracker/` (placeholder files, all empty) | 4 | 0 |
+| **Total** | **36** | **2,948** |
+| **Size used** | | **2.948 KSLOC** |
 
 **Scope note:** on 14 December 2026, Sprint 3 code from Chethan and Shashank was not yet in the repository. Section 8 shows how the estimate changes if the final size grows; the script can be re-run on the final repository to update the figure.
 
@@ -71,27 +71,28 @@ All 17 effort multipliers remain **Nominal = 1.00** (ΠEM = 1.00). Changing a ra
 | Step | Calculation | Result |
 |---|---|---:|
 | Exponent E | 0.91 + 0.01 × 18.97 | **1.0997** |
-| Effort PM | 2.94 × 2.933^1.0997 × 1.00 | **9.60 person-months** |
-| Effort in hours | 9.60 × 152 | **≈ 1,459 person-hours** |
+| Effort PM | 2.94 × 2.948^1.0997 × 1.00 | **9.65 person-months** |
+| Effort in hours | 9.65 × 152 | **≈ 1,467 person-hours** |
 | Exponent F | 0.28 + 0.2 × (1.0997 − 0.91) | **0.3179** |
-| Schedule TDEV | 3.67 × 9.60^0.3179 | **7.53 months** |
-| Average staffing | 9.60 / 7.53 | **1.27 people** |
+| Schedule TDEV | 3.67 × 9.65^0.3179 | **7.55 months** |
+| Average staffing | 9.65 / 7.55 | **1.28 people** |
 
 ## 7. Comparison with the Sprint 2 Estimate
 
 | Estimate | Size (KSLOC) | Effort (PM) | Effort (hours) | Schedule (months) | Average staff |
 |---|---:|---:|---:|---:|---:|
 | Sprint 2 (shared app only) | 1.392 | 4.23 | 643 | 5.80 | 0.73 |
-| **Final scope** | **2.933** | **9.60** | **1,459** | **7.53** | **1.27** |
+| **Final scope** | **2.948** | **9.65** | **1,467** | **7.55** | **1.28** |
 
-Size grew by a factor of 2.11, but effort grew by 2.27, because the exponent E (1.0997) is greater than 1: COCOMO II models a small diseconomy of scale.
+Size grew by a factor of 2.12, but effort grew by 2.28, because the exponent E (1.0997) is greater than 1: COCOMO II models a small diseconomy of scale.
 
 ## 8. Sensitivity to Final Size
 
 | Size (KSLOC) | Effort (PM) | Effort (hours) | Schedule (months) | Average staff |
 |---:|---:|---:|---:|---:|
 | 1.392 (Sprint 2) | 4.23 | 643 | 5.80 | 0.73 |
-| **2.933 (measured, 14 December)** | **9.60** | **1,459** | **7.53** | **1.27** |
+| 2.933 (first measurement, before the defect fixes) | 9.60 | 1,459 | 7.53 | 1.27 |
+| **2.948 (measured, 14 December, `main.py` committed)** | **9.65** | **1,467** | **7.55** | **1.28** |
 | 3.000 | 9.84 | 1,496 | 7.59 | 1.30 |
 | 3.500 | 11.66 | 1,772 | 8.01 | 1.45 |
 
@@ -101,7 +102,7 @@ My own delivered code (Sprint 1: 198, Sprint 2: 151, Sprint 3: 122 = 471 SLOC, 0
 
 ## 10. Cost
 
-No cost rate was provided, so no monetary cost is calculated. If a rate is agreed: cost = 9.60 × cost per person-month.
+No cost rate was provided, so no monetary cost is calculated. If a rate is agreed: cost = 9.65 × cost per person-month.
 
 ## 11. Limitations
 
@@ -110,4 +111,4 @@ No cost rate was provided, so no monetary cost is calculated. If a rate is agree
 3. The individual modules re-implement user stories that also exist in the shared `main.py`, so part of the counted size is parallel implementation rather than new functionality. Counting only `main.py` gives the lower bound shown in the first row of Section 8.
 4. These are model estimates, not actual effort or calendar time.
 
-**Status: final-scope COCOMO II estimate completed using a measured size of 2.933 KSLOC (9.60 PM, 7.53 months).**
+**Status: final-scope COCOMO II estimate completed using a measured size of 2.948 KSLOC (9.65 PM, 7.55 months).**
