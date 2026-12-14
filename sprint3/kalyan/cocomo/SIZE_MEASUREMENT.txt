@@ -1,0 +1,18 @@
+Kalyan - final project size measurement (14 December 2026, repository main at f1d89ab)
+Command: python sprint3/kalyan/cocomo/measure_size.py main.py
+
+Shared application: main.py                   1392
+sprint1/chethan/implementation (3 files)       225
+sprint1/kalyan/implementation (4 files)        198
+sprint1/shashank/implementation (2 files)      124
+sprint1/vaishnavi/implementation (3 files)     153
+sprint2/chethan/implementation (4 files)       110
+sprint2/kalyan/implementation (4 files)        151
+sprint2/shashank/implementation (2 files)       79
+sprint2/vaishnavi/implementation (3 files)     158
+sprint3/kalyan/implementation (3 files)        122
+sprint3/vaishnavi/implementation (3 files)     221
+src (5 files)                                    0
+--------------------------------------------------
+Total SLOC                                    2933
+Size (KSLOC)                                 2.933
