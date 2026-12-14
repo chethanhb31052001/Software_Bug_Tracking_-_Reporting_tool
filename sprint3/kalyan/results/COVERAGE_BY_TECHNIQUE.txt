@@ -1,0 +1,60 @@
+Kalyan - Sprint 3 coverage by testing technique (2026-12-14, Python 3.13.18, Coverage.py, version 7.18.0 with C extension)
+Measured on sprint3/kalyan/implementation with statement and branch coverage.
+
+===== Black-box specification-based
+python -m coverage run --branch --source=sprint3.kalyan.implementation -m unittest sprint3.kalyan.tests.test_sprint3
+Ran 31 tests in 0.010s
+OK
+Name                                                   Stmts   Miss Branch BrPart  Cover   Missing
+--------------------------------------------------------------------------------------------------
+sprint3/kalyan/implementation/__init__.py                  0      0      0      0   100%
+sprint3/kalyan/implementation/assignment_tracking.py      21      0     12      0   100%
+sprint3/kalyan/implementation/bug_comments.py             24      0     12      0   100%
+--------------------------------------------------------------------------------------------------
+TOTAL                                                     45      0     24      0   100%
+
+===== Black-box random-based
+python -m coverage run --branch --source=sprint3.kalyan.implementation -m unittest sprint3.kalyan.tests.test_random_sprint3
+OK
+Name                                                   Stmts   Miss Branch BrPart  Cover   Missing
+--------------------------------------------------------------------------------------------------
+sprint3/kalyan/implementation/__init__.py                  0      0      0      0   100%
+sprint3/kalyan/implementation/assignment_tracking.py      21      0     12      0   100%
+sprint3/kalyan/implementation/bug_comments.py             24      3     12      3    83%   25, 66, 69
+--------------------------------------------------------------------------------------------------
+TOTAL                                                     45      3     24      3    91%
+
+===== White-box path-based
+python -m coverage run --branch --source=sprint3.kalyan.implementation -m unittest sprint3.kalyan.tests.test_white_box_sprint3
+Ran 23 tests in 0.006s
+OK
+Name                                                   Stmts   Miss Branch BrPart  Cover   Missing
+--------------------------------------------------------------------------------------------------
+sprint3/kalyan/implementation/__init__.py                  0      0      0      0   100%
+sprint3/kalyan/implementation/assignment_tracking.py      21      0     12      0   100%
+sprint3/kalyan/implementation/bug_comments.py             24      0     12      0   100%
+--------------------------------------------------------------------------------------------------
+TOTAL                                                     45      0     24      0   100%
+
+===== Concolic (16 generated inputs replayed)
+python -m coverage run --branch --source=sprint3.kalyan.implementation -m sprint3.kalyan.tests.concolic_sprint3 --replay
+16 concolic inputs replayed
+Name                                                   Stmts   Miss Branch BrPart  Cover   Missing
+--------------------------------------------------------------------------------------------------
+sprint3/kalyan/implementation/__init__.py                  0      0      0      0   100%
+sprint3/kalyan/implementation/assignment_tracking.py      21      0     12      0   100%
+sprint3/kalyan/implementation/bug_comments.py             24      0     12      0   100%
+--------------------------------------------------------------------------------------------------
+TOTAL                                                     45      0     24      0   100%
+
+===== All Sprint 3 tests combined
+python -m coverage run --branch --source=sprint3.kalyan.implementation -m unittest sprint3.kalyan.tests.test_sprint3 sprint3.kalyan.tests.test_random_sprint3 sprint3.kalyan.tests.test_white_box_sprint3 sprint3.kalyan.tests.test_concolic_sprint3
+Ran 60 tests in 0.119s
+OK
+Name                                                   Stmts   Miss Branch BrPart  Cover   Missing
+--------------------------------------------------------------------------------------------------
+sprint3/kalyan/implementation/__init__.py                  0      0      0      0   100%
+sprint3/kalyan/implementation/assignment_tracking.py      21      0     12      0   100%
+sprint3/kalyan/implementation/bug_comments.py             24      0     12      0   100%
+--------------------------------------------------------------------------------------------------
+TOTAL                                                     45      0     24      0   100%
