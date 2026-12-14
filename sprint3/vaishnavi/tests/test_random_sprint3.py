@@ -1,3 +1,4 @@
+import importlib
 import unittest
 import random
 import string
@@ -11,6 +12,11 @@ class RandomSprint3Tests(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
+        # Start each test class with fresh in-memory databases, so that this
+        # class and the other Sprint 3 test class can run in the same process
+        # (defect INT-03: duplicate "valid-token" and a closed connection).
+        importlib.reload(ur36)
+        importlib.reload(ur39)
         ur36.create_token("valid-token", 1)
         ur36.create_token("expired-token", 2, -1)
 

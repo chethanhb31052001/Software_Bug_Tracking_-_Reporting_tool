@@ -4,16 +4,21 @@ Issue S2-19 (#37): consolidate testing evidence for all four members.
 Each test class checks the acceptance criteria of one user requirement
 (USER_REQUIREMENTS.md) against the shared Flask application in main.py.
 
-Run from the folder that contains main.py:
-    python -m unittest test_team_acceptance -v
+Run from the repository root (main.py is in src/bug_tracker/):
+    python -m unittest sprint2.kalyan.team_testing.test_team_acceptance -v
 """
 import hashlib
 import sqlite3
+import sys
 import tempfile
 import unittest
 from pathlib import Path
 
-import main
+APP_DIR = str(Path(__file__).resolve().parents[3] / "src" / "bug_tracker")
+if APP_DIR not in sys.path:
+    sys.path.insert(0, APP_DIR)
+
+import main  # noqa: E402
 
 
 class ApiTestCase(unittest.TestCase):

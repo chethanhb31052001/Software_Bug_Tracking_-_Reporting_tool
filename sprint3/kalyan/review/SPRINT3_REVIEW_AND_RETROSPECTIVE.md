@@ -35,8 +35,9 @@ All 60 Sprint 3 tests pass, with 45/45 statements and 24/24 branches covered (`s
 **Incomplete work (team level, outside my own tasks):**
 - The group report still has to be consolidated (#66).
 - The final ZIP has to be built and submitted (#67).
-- The real `main.py` and `test_main.py` have to be committed: `src/bug_tracker/main.py` and the files in `tests/` are still empty.
-- The defects reported in #64 have to be fixed by their owners: INT-01 and DEF-01 in the shared `main.py`, and INT-02 and INT-03 in another member's Sprint 3 test files.
+- T-03 from #64 is still open: Shashank's priority values (`low/medium/high/critical`) differ from the shared app's (`low/normal/high/urgent`).
+
+**Completed after the first review (14 December):** I committed the shared application (`src/bug_tracker/main.py`) and its tests (`tests/`), and fixed defects INT-01 and DEF-01 in `main.py` and INT-02 and INT-03 in Vaishnavi's Sprint 3 test files. All 371 tests in the repository now pass (`sprint3/kalyan/integration/DEFECT_FIX_REGRESSION_RUN.txt`).
 
 ## 3. Planned versus Completed
 
@@ -62,8 +63,8 @@ Final EVM (`sprint3/kalyan/evm/EARNED_VALUE_MANAGEMENT_FINAL.md`): BAC 99 h, EV 
 
 1. **No timesheets.** Actual hours were estimated after the work was done, so CPI is only indicative.
 2. **Evidence committed late.** My Sprint 1 implementation and test evidence was merged on 9 December (PR #44, #45), after Sprint 1 ended on 23 November.
-3. **The shared `main.py` is not in the repository.** Shared-app tests need a local copy, the final ZIP cannot run the shared app yet, and the COCOMO II size of `main.py` was measured from a copy outside the repository.
-4. **Defects in the shared app were not fixed in the shared code.** DEF-01 was found in Sprint 1 and is still present in the shared `main.py`. My module handles it, but the shared route does not.
+3. **The shared `main.py` was committed only at the end of Sprint 3.** Until then, shared-app tests needed a local copy and the first COCOMO II size of `main.py` was measured from a copy outside the repository.
+4. **Defects in the shared app stayed open for a long time.** DEF-01 was found in Sprint 1 but fixed in the shared `main.py` only at the end of Sprint 3, together with INT-01.
 5. **Faults in my own test tool.** The concolic explorer had two faults: it misread multi-line `return` statements, and it switched off coverage measurement. Both were found and fixed, but they cost time and are why Sprint 3 went slightly over budget.
 
 ### 4.3 Lessons learned and improvements
