@@ -28,10 +28,10 @@ This is my contribution to #65: one place that brings together all my testing ev
 | `sprint3/kalyan/tests/test_concolic_sprint3.py` | Symbolic execution and concolic testing | 2 | 2 | 0 |
 | `sprint3/kalyan/integration/test_integration_sprint1_to_3.py` | Integration across my Sprint 1–3 modules | 7 | 7 | 0 |
 | **Subtotal (my modules)** | | **120** | **120** | **0** |
-| `sprint3/kalyan/integration/test_shared_app_ur27_ur30.py` | Integration through the shared Flask app | 13 | 12 | 0 (+1 expected failure: defect INT-01 in the shared app) |
-| **Total** | | **133** | **132** | **0** |
+| `sprint3/kalyan/integration/test_shared_app_ur27_ur30.py` | Integration through the shared Flask app | 13 | 13 | 0 |
+| **Total** | | **133** | **133** | **0** |
 
-The one expected failure is a known defect in the shared `main.py` (INT-01, reported in #64), not in my code. All tests in my individual test packages pass.
+In the run of 14 December recorded in `FINAL_TEST_AND_COVERAGE_RUN.txt`, one shared-app test was an expected failure because of defect INT-01 in the shared `main.py`. INT-01 has since been fixed, and all 13 now pass (`sprint3/kalyan/integration/DEFECT_FIX_REGRESSION_RUN.txt`).
 
 ## 3. Evidence by Testing Technique
 
@@ -58,7 +58,7 @@ The one expected failure is a known defect in the shared `main.py` (INT-01, repo
 ### 3.5 Integration and regression
 
 - 7 workflow tests across my Sprint 1–3 modules, and 13 tests of UR27–UR30 through the shared Flask routes.
-- Regression of every suite in the repository: 344 run, 341 pass; the 3 errors are a path problem in another member's test file (INT-02).
+- Regression of every suite in the repository: 344 run, 341 pass before the defect fixes (the 3 errors were INT-02); after the fixes, 371 run and 371 pass.
 - Details: `sprint3/kalyan/integration/INTEGRATION_AND_REGRESSION_TESTING.md`.
 
 ## 4. Coverage
@@ -97,9 +97,9 @@ Sources: `sprint2/kalyan/coverage/TEST_COVERAGE_EVIDENCE.md`, `sprint3/kalyan/re
 
 | ID | Found by | Where | Status |
 |---|---|---|---|
-| DEF-01 | Sprint 1 unit testing (UR14) | Shared `create_bug()` route: non-text optional fields (list, object, `null`) cause HTTP 500 | Handled in my Sprint 1 module (400, test `test_non_text_optional_fields_are_rejected`); still present in the shared `main.py` (T-02) |
-| INT-01 | Sprint 3 integration testing | Shared `main.py`: an empty request clears a bug's assignee | Open – reported in #64 |
-| INT-02, INT-03 | Sprint 3 regression testing | Another member's Sprint 3 test files | Open – reported in #64 |
+| DEF-01 | Sprint 1 unit testing (UR14) | Shared `create_bug()` route: non-text optional fields (list, object, `null`) cause HTTP 500 | Handled in my Sprint 1 module (400, test `test_non_text_optional_fields_are_rejected`); now also fixed in the shared `main.py` |
+| INT-01 | Sprint 3 integration testing | Shared `main.py`: an empty request clears a bug's assignee | Fixed in `main.py`; regression tests in `tests/test_defect_fixes.py` |
+| INT-02, INT-03 | Sprint 3 regression testing | Another member's Sprint 3 test files | Fixed; all 30 of her Sprint 3 tests pass together |
 | Explorer issues | Building the concolic explorer | My test tool (branch detection for a multi-line `return`; tracer not restored) | Fixed before submission (`sprint3/kalyan/tests/CONCOLIC_TESTING.md`, Section 5) |
 
 No defects remain open in my implementation modules.
