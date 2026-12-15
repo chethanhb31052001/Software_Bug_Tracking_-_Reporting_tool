@@ -1,0 +1,80 @@
+SPRINT 3 – CHETHAN INDIVIDUAL TEST EXECUTION
+Project: Software Bug Tracking and Reporting Tool
+Test date: 15 December 2026
+Framework: Python unittest
+Database: SQLite in-memory databases
+
+============================================================
+COMBINED TEST COMMAND
+============================================================
+
+python -m unittest `
+sprint3.chethan.tests.test_sprint3 `
+sprint3.chethan.tests.test_sprint3_random `
+sprint3.chethan.tests.test_sprint3_random_ur13 `
+sprint3.chethan.tests.test_sprint3_random_ur37 `
+sprint3.chethan.tests.test_white_box_ur32 `
+sprint3.chethan.tests.test_white_box_ur13 `
+sprint3.chethan.tests.test_white_box_ur37 -v
+
+============================================================
+TEST EXECUTION SUMMARY
+============================================================
+
+Specification-based black-box tests: 19
+Random-based black-box test methods: 7
+White-box test methods: 19
+
+Total test methods: 45
+Passed: 45
+Failed: 0
+Errors: 0
+
+============================================================
+ACTUAL COMBINED EXECUTION RESULT
+============================================================
+
+Ran 45 tests in 0.025s
+
+OK
+
+============================================================
+COVERAGE-INSTRUMENTED EXECUTION
+============================================================
+
+Command:
+
+python -m coverage run --branch --source=sprint3.chethan.implementation -m unittest `
+sprint3.chethan.tests.test_sprint3 `
+sprint3.chethan.tests.test_sprint3_random `
+sprint3.chethan.tests.test_sprint3_random_ur13 `
+sprint3.chethan.tests.test_sprint3_random_ur37 `
+sprint3.chethan.tests.test_white_box_ur32 `
+sprint3.chethan.tests.test_white_box_ur13 `
+sprint3.chethan.tests.test_white_box_ur37 -v
+
+Actual result:
+
+Ran 45 tests in 0.036s
+
+OK
+
+============================================================
+FINAL RESULT
+============================================================
+
+All 45 individual Sprint 3 test methods passed.
+
+No failures or errors were reported.
+
+The coverage report is recorded separately in:
+sprint3/chethan/results/COVERAGE_REPORT.md
+sprint3/chethan/results/COVERAGE_BY_TECHNIQUE.txt
+
+The test suite covers Chethan's individual implementations:
+UR13 – Remove Project Member
+UR32 – Filter Bugs by Status
+UR37 – Restrict Project Data to Members
+
+This log records the combined individual test execution.
+It does not represent the team's shared application test suite.
