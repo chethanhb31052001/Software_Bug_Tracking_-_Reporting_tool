@@ -37,7 +37,7 @@ All 60 Sprint 3 tests pass, with 45/45 statements and 24/24 branches covered (`s
 - The final ZIP has to be built and submitted (#67).
 - T-03 from #64 is still open: Shashank's priority values (`low/medium/high/critical`) differ from the shared app's (`low/normal/high/urgent`).
 
-**Completed after the first review (14 December):** I committed the shared application (`src/bug_tracker/main.py`) and its tests (`tests/`), and fixed defects INT-01 and DEF-01 in `main.py` and INT-02 and INT-03 in Vaishnavi's Sprint 3 test files. All 371 tests in the repository now pass (`sprint3/kalyan/integration/DEFECT_FIX_REGRESSION_RUN.txt`).
+**Completed after the first review (14 December):** I committed the shared application (`src/bug_tracker/main.py`) and its tests (`tests/`), and fixed defects INT-01 and DEF-01 in `main.py` and INT-02 and INT-03 in Vaishnavi's Sprint 3 test files. All 371 tests in the repository then passed (`sprint3/kalyan/integration/DEFECT_FIX_REGRESSION_RUN.txt`). After Chethan's Sprint 3 work was merged on 15 December, all 416 tests pass (`sprint3/kalyan/integration/FINAL_REGRESSION_RUN.txt`).
 
 ## 3. Planned versus Completed
 
