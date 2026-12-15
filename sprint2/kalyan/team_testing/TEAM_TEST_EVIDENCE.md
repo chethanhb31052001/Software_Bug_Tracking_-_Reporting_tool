@@ -109,6 +109,8 @@ The team acceptance tests reached 8 more statements and 9 more branches: the non
 | T-04 | Individual suites test each member's own module, not the shared app, so they do not prove the shared routes meet the stories. | Section 2.1 | Keep the team acceptance suite as the end-to-end check for the shared app | Team |
 | T-05 | Earlier documents report different shared-suite totals (48 tests in `SYMBOLIC_CONCOLIC_RESEARCH.md`, 49 in `TEST_EVIDENCE.md`). The re-run confirms **49**. | This run | Update the symbolic/concolic document to 49 | Team |
 
+**Status update (15 December 2026):** T-01 and T-02 are fixed. `main.py` and `test_main.py` were committed as `src/bug_tracker/main.py` and `tests/test_main.py`, and DEF-01 was fixed in `create_bug()` (PR #81, issue #64). The team acceptance suite now finds `main.py` itself and runs from the repository root: `python -m unittest sprint2.kalyan.team_testing.test_team_acceptance` (60 tests, all pass). T-03 is still open. Details: `sprint3/kalyan/integration/INTEGRATION_AND_REGRESSION_TESTING.md`, Sections 7 and 8.
+
 ## 6. Conclusion
 
 All 254 tests pass: 145 individual tests across the four members and 109 tests on the shared application. The new team acceptance suite tests every acceptance criterion of the 27 Sprint 1 and Sprint 2 requirements and raises the shared application's coverage to 96.5% of statements and 91.7% of branches. Items T-01 to T-03 need team action before the final submission.
