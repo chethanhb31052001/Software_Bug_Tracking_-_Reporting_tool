@@ -137,3 +137,15 @@ The 7 tests in `tests/test_defect_fixes.py` fail against the earlier `main.py` a
 | Vaishnavi – Sprint 3 (all three files together) | 30 | 30 |
 | **Total** | **371** | **371** |
 
+## 8. Final Re-run after Chethan's Sprint 3 Merge (15 December 2026)
+
+After the fixes were merged (PR #81), Chethan's Sprint 3 work (UR13, UR32, UR37) was merged in PR #82. Every suite was run again on `main` at `bb3add1` (`FINAL_REGRESSION_RUN.txt`).
+
+| Suite | Tests | Passed |
+|---|---:|---:|
+| All suites in Section 7 | 371 | 371 |
+| Chethan – Sprint 3 (specification-based, random, white-box) | 45 | 45 |
+| **Total** | **416** | **416** |
+
+Chethan's three concolic explorers also ran without errors. No new defects were found. Shashank's Sprint 3 work is not yet in the repository.
+
