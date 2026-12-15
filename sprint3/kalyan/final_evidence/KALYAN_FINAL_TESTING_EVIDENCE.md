@@ -58,7 +58,7 @@ In the run of 14 December recorded in `FINAL_TEST_AND_COVERAGE_RUN.txt`, one sha
 ### 3.5 Integration and regression
 
 - 7 workflow tests across my Sprint 1–3 modules, and 13 tests of UR27–UR30 through the shared Flask routes.
-- Regression of every suite in the repository: 344 run, 341 pass before the defect fixes (the 3 errors were INT-02); after the fixes, 371 run and 371 pass.
+- Regression of every suite in the repository: 344 run, 341 pass before the defect fixes (the 3 errors were INT-02); after the fixes, 371 run and 371 pass; after Chethan's Sprint 3 work was merged, 416 run and 416 pass (`sprint3/kalyan/integration/FINAL_REGRESSION_RUN.txt`).
 - Details: `sprint3/kalyan/integration/INTEGRATION_AND_REGRESSION_TESTING.md`.
 
 ## 4. Coverage
