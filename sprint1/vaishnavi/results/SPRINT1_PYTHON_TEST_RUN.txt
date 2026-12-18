@@ -1,0 +1,11 @@
+test_creator_can_add_and_list_project_member (test_main.BugTrackingApiTests.test_creator_can_add_and_list_project_member) ... ok
+test_duplicate_project_name_is_rejected (test_main.BugTrackingApiTests.test_duplicate_project_name_is_rejected) ... ok
+test_password_and_logout_error_cases (test_main.BugTrackingApiTests.test_password_and_logout_error_cases) ... ok
+test_project_creation_rejects_invalid_inputs (test_main.BugTrackingApiTests.test_project_creation_rejects_invalid_inputs) ... ok
+test_project_creation_requires_login (test_main.BugTrackingApiTests.test_project_creation_requires_login) ... ok
+test_user_can_log_out (test_main.BugTrackingApiTests.test_user_can_log_out) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in [actual execution time]s
+
+OK

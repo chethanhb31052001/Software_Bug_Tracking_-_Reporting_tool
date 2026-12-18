@@ -1,0 +1,93 @@
+Kalyan - Sprint 3 concolic path exploration (2026-12-14, Python 3.13.18)
+Command: python -m sprint3.kalyan.tests.concolic_sprint3
+
+========================================================================
+clear_bug_assignment (UR27): 6 paths explored, 5 decisions
+========================================================================
+Run 1: project_id=1, bug_id=1, user_id=1, data={'assignee_id': None}
+    line 15: not (not isinstance(data, dict))
+    line 18: not ('assignee_id' not in data)
+    line 21: not (data['assignee_id'] is not None)
+    line 26: not (not is_project_member(connection, project_id, user_id))
+    line 34: not (bug is None)
+    result: HTTP 200 {'id': 1, 'project_id': 1, 'assignee_id': None, 'previous_assignee_id': 2}
+Run 2: project_id=1, bug_id=1, user_id=1, data=[]
+    line 15: not isinstance(data, dict)
+    result: HTTP 400 {'error': 'Send a JSON object.'}
+Run 3: project_id=1, bug_id=1, user_id=1, data={}
+    line 15: not (not isinstance(data, dict))
+    line 18: 'assignee_id' not in data
+    result: HTTP 400 {'error': 'assignee_id is required.'}
+Run 4: project_id=1, bug_id=1, user_id=1, data={'assignee_id': 2}
+    line 15: not (not isinstance(data, dict))
+    line 18: not ('assignee_id' not in data)
+    line 21: data['assignee_id'] is not None
+    result: HTTP 400 {'error': 'To clear the assignment, send assignee_id as null.'}
+Run 5: project_id=1, bug_id=1, user_id=3, data={'assignee_id': None}
+    line 15: not (not isinstance(data, dict))
+    line 18: not ('assignee_id' not in data)
+    line 21: not (data['assignee_id'] is not None)
+    line 26: not is_project_member(connection, project_id, user_id)
+    result: HTTP 403 {'error': 'You are not a member of this project.'}
+Run 6: project_id=1, bug_id=999, user_id=1, data={'assignee_id': None}
+    line 15: not (not isinstance(data, dict))
+    line 18: not ('assignee_id' not in data)
+    line 21: not (data['assignee_id'] is not None)
+    line 26: not (not is_project_member(connection, project_id, user_id))
+    line 34: bug is None
+    result: HTTP 404 {'error': 'Bug not found in this project.'}
+
+========================================================================
+list_assigned_bugs (UR28): 2 paths explored, 1 decisions
+========================================================================
+Run 1: project_id=1, user_id=1
+    line 63: not (not is_project_member(connection, project_id, user_id))
+    result: HTTP 200 {'bugs (ids)': [2]}
+Run 2: project_id=1, user_id=3
+    line 63: not is_project_member(connection, project_id, user_id)
+    result: HTTP 403 {'error': 'You are not a member of this project.'}
+
+========================================================================
+add_bug_comment (UR29): 5 paths explored, 4 decisions
+========================================================================
+Run 1: project_id=1, bug_id=1, user_id=1, data={'comment_text': 'I can reproduce this.'}
+    line 24: not (not isinstance(data, dict))
+    line 29: not (not isinstance(comment_text, str) or not comment_text.strip())
+    line 34: not (not is_project_member(connection, project_id, user_id))
+    line 37: not (_find_bug(connection, project_id, bug_id) is None)
+    result: HTTP 201 {'id': 1, 'bug_id': 1, 'user_id': 1, 'comment_text': 'I can reproduce this.'}
+Run 2: project_id=1, bug_id=1, user_id=1, data=None
+    line 24: not isinstance(data, dict)
+    result: HTTP 400 {'error': 'Send a JSON object.'}
+Run 3: project_id=1, bug_id=1, user_id=1, data={'comment_text': '   '}
+    line 24: not (not isinstance(data, dict))
+    line 29: not isinstance(comment_text, str) or not comment_text.strip()
+    result: HTTP 400 {'error': 'Comment text is required.'}
+Run 4: project_id=1, bug_id=1, user_id=3, data={'comment_text': 'I can reproduce this.'}
+    line 24: not (not isinstance(data, dict))
+    line 29: not (not isinstance(comment_text, str) or not comment_text.strip())
+    line 34: not is_project_member(connection, project_id, user_id)
+    result: HTTP 403 {'error': 'You are not a member of this project.'}
+Run 5: project_id=1, bug_id=999, user_id=1, data={'comment_text': 'I can reproduce this.'}
+    line 24: not (not isinstance(data, dict))
+    line 29: not (not isinstance(comment_text, str) or not comment_text.strip())
+    line 34: not (not is_project_member(connection, project_id, user_id))
+    line 37: _find_bug(connection, project_id, bug_id) is None
+    result: HTTP 404 {'error': 'Bug not found in this project.'}
+
+========================================================================
+list_bug_comments (UR30): 3 paths explored, 2 decisions
+========================================================================
+Run 1: project_id=1, bug_id=1, user_id=1
+    line 65: not (not is_project_member(connection, project_id, user_id))
+    line 68: not (_find_bug(connection, project_id, bug_id) is None)
+    result: HTTP 200 {'comments': []}
+Run 2: project_id=1, bug_id=1, user_id=3
+    line 65: not is_project_member(connection, project_id, user_id)
+    result: HTTP 403 {'error': 'You are not a member of this project.'}
+Run 3: project_id=1, bug_id=999, user_id=1
+    line 65: not (not is_project_member(connection, project_id, user_id))
+    line 68: _find_bug(connection, project_id, bug_id) is None
+    result: HTTP 404 {'error': 'Bug not found in this project.'}
+
+TOTAL: 16 feasible paths explored across 4 functions.

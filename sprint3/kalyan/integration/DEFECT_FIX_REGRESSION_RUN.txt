@@ -1,0 +1,65 @@
+Regression run after committing the shared application and fixing defects INT-01, DEF-01, INT-02 and INT-03
+Date: 2026-12-14; Python 3.13.18; Flask 3.1.3; base: main at 9c61c5e plus this change
+All commands run from the repository root unless a cd is shown.
+
+$ python -m unittest discover -s tests -t .
+Ran 56 tests in 4.345s
+OK
+
+$ python -m unittest sprint2.kalyan.team_testing.test_team_acceptance
+Ran 60 tests in 6.022s
+OK
+
+$ python -m unittest sprint3.kalyan.integration.test_shared_app_ur27_ur30
+Ran 13 tests in 2.630s
+OK
+
+$ python -m unittest sprint3.kalyan.integration.test_integration_sprint1_to_3
+Ran 7 tests in 0.003s
+OK
+
+$ python -m unittest sprint1.chethan.tests.test_sprint1
+Ran 15 tests in 0.216s
+OK
+
+$ python -m unittest sprint2.chethan.tests.test_sprint2
+Ran 13 tests in 0.156s
+OK
+
+$ python -m unittest discover -s sprint1/shashank/tests -t .
+Ran 13 tests in 2.072s
+OK
+
+$ python -m unittest discover -s sprint2/shashank/tests -t .
+Ran 11 tests in 0.000s
+OK
+
+$ python -m unittest sprint1/vaishnavi/tests/test_sprint1.py
+Ran 19 tests in 0.133s
+OK
+
+$ python -m unittest sprint2/vaishnavi/tests/test_sprint2.py
+Ran 21 tests in 0.106s
+OK
+
+$ python -m unittest sprint1.kalyan.tests.test_sprint1
+Ran 30 tests in 0.005s
+OK
+
+$ python -m unittest sprint2.kalyan.tests.test_sprint2
+Ran 23 tests in 0.005s
+OK
+
+$ python -m unittest sprint3.kalyan.tests.test_sprint3 sprint3.kalyan.tests.test_random_sprint3 sprint3.kalyan.tests.test_white_box_sprint3 sprint3.kalyan.tests.test_concolic_sprint3
+Ran 60 tests in 0.105s
+OK
+
+$ cd sprint3/vaishnavi/tests && PYTHONPATH=.. python -m unittest test_sprint3 test_random_sprint3 test_additional_sprint3
+Ran 30 tests in 0.008s
+OK
+
+$ cd sprint3/vaishnavi/tests && PYTHONPATH=.. python -m unittest test_random_sprint3 test_sprint3
+Ran 27 tests in 0.006s
+OK
+
+Total: 371 tests run (each test counted once), 371 passed, 0 failed, 0 errors. No database file was left in the repository.

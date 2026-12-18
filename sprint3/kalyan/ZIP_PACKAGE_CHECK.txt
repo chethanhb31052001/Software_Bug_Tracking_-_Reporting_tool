@@ -1,0 +1,45 @@
+Kalyan - check of my files in a submission-style ZIP (2026-12-14, Python 3.13.18)
+ZIP built from repository main at 01868b7 with: git archive --format=zip
+ZIP size: 1091988 bytes (1.04 MB), 208 files; integrity test: No errors detected in compressed data of package.zip.
+Files under */kalyan/ in the ZIP: 82
+
+All commands below were run from the root of the extracted ZIP.
+
+$ python -m unittest sprint1.kalyan.tests.test_sprint1
+Ran 30 tests in 0.007s
+OK
+
+$ python -m unittest sprint2.kalyan.tests.test_sprint2
+Ran 23 tests in 0.008s
+OK
+
+$ python -m unittest sprint3.kalyan.tests.test_sprint3 sprint3.kalyan.tests.test_random_sprint3 sprint3.kalyan.tests.test_white_box_sprint3 sprint3.kalyan.tests.test_concolic_sprint3
+Ran 60 tests in 0.111s
+OK
+
+$ python -m unittest sprint3.kalyan.integration.test_integration_sprint1_to_3
+Ran 7 tests in 0.003s
+OK
+
+$ python -m unittest sprint3.kalyan.integration.test_shared_app_ur27_ur30   (main.py not in the ZIP)
+Ran 13 tests in 0.000s
+OK (skipped=13)
+
+$ BUG_TRACKER_APP_DIR=<folder containing main.py> python -m unittest sprint3.kalyan.integration.test_shared_app_ur27_ur30
+Ran 13 tests in 2.554s
+OK (expected failures=1)
+
+$ python -m sprint3.kalyan.tests.concolic_sprint3
+TOTAL: 16 feasible paths explored across 4 functions.
+
+$ python sprint3/kalyan/cocomo/measure_size.py <path to main.py>
+Total SLOC                                    2933
+Size (KSLOC)                                 2.933
+
+$ python -m coverage run --branch --source=sprint1/kalyan/implementation,sprint2/kalyan/implementation,sprint3/kalyan/implementation -m unittest <all seven test modules above>
+Ran 120 tests in 0.147s
+OK
+$ python -m coverage report
+TOTAL                                                    184      0     96      0   100%
+
+Files created in the extracted folder by these runs (other than __pycache__): none.
