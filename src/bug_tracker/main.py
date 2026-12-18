@@ -113,6 +113,21 @@ def initialize_database():
         )
         """
     )
+    # Backwards-compatible migration for account administration (UR40).
+    user_columns = {row[1] for row in connection.execute("PRAGMA table_info(users)")}
+    if "is_active" not in user_columns:
+        connection.execute("ALTER TABLE users ADD COLUMN is_active INTEGER NOT NULL DEFAULT 1")
+
+    # An administrator can be bootstrapped by setting BOOTSTRAP_ADMIN_EMAIL
+    # before starting the app. The account must already exist; public signup
+    # never accepts a role field and cannot grant administrator privileges.
+    bootstrap_email = os.environ.get("BOOTSTRAP_ADMIN_EMAIL", "").strip().lower()
+    if bootstrap_email:
+        connection.execute(
+            "UPDATE users SET role = 'administrator' WHERE email = ? AND is_active = 1",
+            (bootstrap_email,)
+        )
+
     connection.commit()
     connection.close()
 
@@ -194,7 +209,7 @@ def login():
             "SELECT * FROM users WHERE email = ?",
             (email.strip().lower(),)
         ).fetchone()
-        if user is None or not verify_password(
+        if user is None or not user["is_active"] or not verify_password(
             password,
             user["password_hash"]
         ):
@@ -966,8 +981,13 @@ def search_project_bugs(project_id):
         conditions = ["project_id = ?"]
         values = [project_id]
         if search_text:
-            conditions.append("(title LIKE ? OR description LIKE ?)")
-            values.extend(["%" + search_text + "%", "%" + search_text + "%"])
+            # instr() treats user input literally (unlike LIKE wildcards) and
+            # LOWER() makes matching case-insensitive for ordinary text.
+            conditions.append(
+                "(instr(lower(title), lower(?)) > 0 OR "
+                "instr(lower(description), lower(?)) > 0)"
+            )
+            values.extend([search_text, search_text])
         if status:
             conditions.append("status = ?")
             values.append(status)
@@ -1037,13 +1057,19 @@ def project_bug_summary(project_id):
             """,
             (project_id,)
         ).fetchall()
+        by_status = {
+            value: 0 for value in ("new", "in_progress", "resolved", "closed")
+        }
+        by_status.update({row["status"]: row["count"] for row in status_rows})
+        by_severity = {
+            value: 0 for value in ("low", "medium", "high", "critical")
+        }
+        by_severity.update({row["severity"]: row["count"] for row in severity_rows})
         return jsonify({
             "project_id": project_id,
             "total_bugs": total,
-            "by_status": {row["status"]: row["count"] for row in status_rows},
-            "by_severity": {
-                row["severity"]: row["count"] for row in severity_rows
-            }
+            "by_status": by_status,
+            "by_severity": by_severity
         }), 200
     finally:
         connection.close()
@@ -1411,3 +1437,139 @@ def export_project_bugs(project_id):
 if __name__ == "__main__":
     initialize_database()
     app.run(debug=True, port=5001)
+
+# ---------------------------------------------------------------------------
+# UR40 — Administrator account and role management
+# ---------------------------------------------------------------------------
+
+SUPPORTED_USER_ROLES = {"reporter", "developer", "project_manager", "administrator"}
+
+
+def _require_administrator(connection):
+    """Return the authenticated administrator row, or a Flask error response."""
+    authorization = request.headers.get("Authorization", "")
+    if not authorization.startswith("Bearer "):
+        return None, (jsonify({"error": "Administrator authentication is required."}), 401)
+    token = authorization[len("Bearer "):].strip()
+    token_hash = hashlib.sha256(token.encode("utf-8")).hexdigest()
+    session = connection.execute(
+        "SELECT user_id, expires_at FROM auth_tokens WHERE token_hash = ?",
+        (token_hash,)
+    ).fetchone()
+    if session is None:
+        return None, (jsonify({"error": "Invalid login token."}), 401)
+    if datetime.fromisoformat(session["expires_at"]) <= datetime.now(timezone.utc):
+        return None, (jsonify({"error": "Login token has expired."}), 401)
+    administrator = connection.execute(
+        "SELECT id, role, is_active FROM users WHERE id = ?",
+        (session["user_id"],)
+    ).fetchone()
+    if administrator is None or not administrator["is_active"] or administrator["role"] != "administrator":
+        return None, (jsonify({"error": "Administrator privileges are required."}), 403)
+    return administrator, None
+
+
+@app.get("/admin/users")
+def admin_list_users():
+    connection = sqlite3.connect(DATABASE_PATH)
+    connection.row_factory = sqlite3.Row
+    try:
+        _, error = _require_administrator(connection)
+        if error:
+            return error
+        users = connection.execute(
+            "SELECT id, name, email, role, is_active FROM users ORDER BY id"
+        ).fetchall()
+        return jsonify({"users": [dict(user) for user in users]}), 200
+    finally:
+        connection.close()
+
+
+@app.post("/admin/users")
+def admin_create_user():
+    data = request.get_json(silent=True)
+    if not isinstance(data, dict):
+        return jsonify({"error": "Send a JSON object."}), 400
+    name, email, password = data.get("name"), data.get("email"), data.get("password")
+    role = data.get("role", "reporter")
+    if not all(isinstance(value, str) for value in (name, email, password, role)):
+        return jsonify({"error": "Name, email, password, and role must be text."}), 400
+    name, email, role = name.strip(), email.strip().lower(), role.strip().lower()
+    if not name or "@" not in email or len(password) < 8:
+        return jsonify({"error": "Enter a name, valid email, and password of at least 8 characters."}), 400
+    if role not in SUPPORTED_USER_ROLES:
+        return jsonify({"error": "Unsupported user role."}), 400
+    connection = sqlite3.connect(DATABASE_PATH)
+    connection.row_factory = sqlite3.Row
+    try:
+        _, error = _require_administrator(connection)
+        if error:
+            return error
+        cursor = connection.execute(
+            "INSERT INTO users (name, email, password_hash, role) VALUES (?, ?, ?, ?)",
+            (name, email, hash_password(password), role)
+        )
+        connection.commit()
+        return jsonify({"id": cursor.lastrowid, "name": name, "email": email, "role": role, "is_active": True}), 201
+    except sqlite3.IntegrityError:
+        return jsonify({"error": "That email is already registered."}), 409
+    finally:
+        connection.close()
+
+
+@app.patch("/admin/users/<int:user_id>")
+def admin_update_user(user_id):
+    data = request.get_json(silent=True)
+    if not isinstance(data, dict) or not data:
+        return jsonify({"error": "Send a non-empty JSON object."}), 400
+    allowed = {"name", "email", "role", "is_active"}
+    if set(data) - allowed:
+        return jsonify({"error": "Only name, email, role, and is_active can be updated."}), 400
+    updates, values = [], []
+    if "name" in data:
+        if not isinstance(data["name"], str) or not data["name"].strip():
+            return jsonify({"error": "Name must be non-empty text."}), 400
+        updates.append("name = ?"); values.append(data["name"].strip())
+    if "email" in data:
+        if not isinstance(data["email"], str) or "@" not in data["email"].strip():
+            return jsonify({"error": "A valid email is required."}), 400
+        updates.append("email = ?"); values.append(data["email"].strip().lower())
+    if "role" in data:
+        if not isinstance(data["role"], str) or data["role"].strip().lower() not in SUPPORTED_USER_ROLES:
+            return jsonify({"error": "Unsupported user role."}), 400
+        updates.append("role = ?"); values.append(data["role"].strip().lower())
+    if "is_active" in data:
+        if not isinstance(data["is_active"], bool):
+            return jsonify({"error": "is_active must be a boolean."}), 400
+        updates.append("is_active = ?"); values.append(1 if data["is_active"] else 0)
+    connection = sqlite3.connect(DATABASE_PATH)
+    connection.row_factory = sqlite3.Row
+    try:
+        administrator, error = _require_administrator(connection)
+        if error:
+            return error
+        target = connection.execute("SELECT id, role, is_active FROM users WHERE id = ?", (user_id,)).fetchone()
+        if target is None:
+            return jsonify({"error": "User not found."}), 404
+        if user_id == administrator["id"] and (data.get("is_active") is False or data.get("role", "administrator") != "administrator"):
+            return jsonify({"error": "You cannot deactivate or demote your own administrator account."}), 400
+        if target["role"] == "administrator" and target["is_active"] and (data.get("is_active") is False or data.get("role", "administrator") != "administrator"):
+            remaining = connection.execute(
+                "SELECT COUNT(*) FROM users WHERE role = 'administrator' AND is_active = 1 AND id != ?",
+                (user_id,)
+            ).fetchone()[0]
+            if remaining == 0:
+                return jsonify({"error": "At least one active administrator must remain."}), 400
+        values.append(user_id)
+        connection.execute("UPDATE users SET " + ", ".join(updates) + " WHERE id = ?", values)
+        if data.get("is_active") is False:
+            connection.execute("DELETE FROM auth_tokens WHERE user_id = ?", (user_id,))
+        connection.commit()
+        updated = connection.execute(
+            "SELECT id, name, email, role, is_active FROM users WHERE id = ?", (user_id,)
+        ).fetchone()
+        return jsonify(dict(updated)), 200
+    except sqlite3.IntegrityError:
+        return jsonify({"error": "That email is already registered."}), 409
+    finally:
+        connection.close()
