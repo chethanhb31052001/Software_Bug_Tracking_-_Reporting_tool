@@ -2,8 +2,15 @@ import sqlite3
 import tempfile
 import unittest
 from pathlib import Path
-import main
+import sys
 import hashlib
+
+sys.path.insert(
+    0,
+    str(Path(__file__).resolve().parents[1] / "src" / "bug_tracker")
+)
+
+import main
 
 class BugTrackingApiTests(unittest.TestCase):
     def setUp(self):
@@ -62,6 +69,28 @@ class BugTrackingApiTests(unittest.TestCase):
             }
         )
         self.assertEqual(response.status_code, 401)
+    def test_password_is_stored_as_hash_not_plain_text(self):
+        connection = sqlite3.connect(main.DATABASE_PATH)
+        try:
+            row = connection.execute(
+                "SELECT password_hash FROM users WHERE email = ?",
+                ("reporter@test.example",)
+            ).fetchone()
+        finally:
+            connection.close()
+
+        self.assertIsNotNone(row)
+        stored_password = row[0]
+        self.assertNotEqual(stored_password, "TestPass123")
+        self.assertIn("$", stored_password)
+
+        self.assertTrue(
+            main.verify_password("TestPass123", stored_password)
+        )
+        self.assertFalse(
+            main.verify_password("WrongPass123", stored_password)
+        )
+
     def test_duplicate_email_is_rejected(self):
         response = self.client.post(
             "/users",
