@@ -1,0 +1,64 @@
+Regression run on repository main at bb3add1 (after PR #81 and Chethan's Sprint 3 work, PR #82)
+Date: 2026-12-15; Python 3.13.18. All commands run from the repository root unless a cd is shown.
+
+$ python -m unittest discover -s tests -t .
+Ran 56 tests in 5.853s
+OK
+
+$ python -m unittest sprint2.kalyan.team_testing.test_team_acceptance
+Ran 60 tests in 7.612s
+OK
+
+$ python -m unittest sprint3.kalyan.integration.test_shared_app_ur27_ur30
+Ran 13 tests in 3.250s
+OK
+
+$ python -m unittest sprint3.kalyan.integration.test_integration_sprint1_to_3
+Ran 7 tests in 0.004s
+OK
+
+$ python -m unittest sprint1.chethan.tests.test_sprint1
+Ran 15 tests in 0.308s
+OK
+
+$ python -m unittest sprint2.chethan.tests.test_sprint2
+Ran 13 tests in 0.246s
+OK
+
+$ python -m unittest sprint3.chethan.tests.test_sprint3 sprint3.chethan.tests.test_sprint3_random sprint3.chethan.tests.test_sprint3_random_ur13 sprint3.chethan.tests.test_sprint3_random_ur37 sprint3.chethan.tests.test_white_box_ur13 sprint3.chethan.tests.test_white_box_ur32 sprint3.chethan.tests.test_white_box_ur37
+Ran 45 tests in 0.012s
+OK
+
+$ python -m unittest discover -s sprint1/shashank/tests -t .
+Ran 13 tests in 2.960s
+OK
+
+$ python -m unittest discover -s sprint2/shashank/tests -t .
+Ran 11 tests in 0.001s
+OK
+
+$ python -m unittest sprint1/vaishnavi/tests/test_sprint1.py
+Ran 19 tests in 0.116s
+OK
+
+$ python -m unittest sprint2/vaishnavi/tests/test_sprint2.py
+Ran 21 tests in 0.129s
+OK
+
+$ python -m unittest sprint1.kalyan.tests.test_sprint1
+Ran 30 tests in 0.007s
+OK
+
+$ python -m unittest sprint2.kalyan.tests.test_sprint2
+Ran 23 tests in 0.007s
+OK
+
+$ python -m unittest sprint3.kalyan.tests.test_sprint3 sprint3.kalyan.tests.test_random_sprint3 sprint3.kalyan.tests.test_white_box_sprint3 sprint3.kalyan.tests.test_concolic_sprint3
+Ran 60 tests in 0.191s
+OK
+
+$ cd sprint3/vaishnavi/tests && PYTHONPATH=.. python -m unittest test_sprint3 test_random_sprint3 test_additional_sprint3
+Ran 30 tests in 0.010s
+OK
+
+Total: 416 tests run (each test counted once), 416 passed, 0 failed, 0 errors. Chethan's three concolic explorers (sprint3/chethan/tests/concolic_ur13.py, concolic_ur32.py, concolic_ur37.py) also ran without errors.

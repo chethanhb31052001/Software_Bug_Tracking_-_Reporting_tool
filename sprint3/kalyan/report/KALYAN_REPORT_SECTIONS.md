@@ -3,7 +3,7 @@
 **Related issue:** S3-16 Consolidate and Finalise Group Report (#66) – group issue
 **Contributor:** Kalyan
 **Purpose:** report-ready text for my part of the group report: my implementation, testing, EVM and COCOMO II work. Every figure below is taken from files on `main` (listed under each section and in Appendix A), so the consolidated report stays consistent with the repository.
-**Length:** about 970 words of report text (Sections 1–6), leaving room within the group's 5,000-word limit. Tables can be moved to the appendices if the word count needs reducing.
+**Length:** about 980 words of report text (Sections 1–6), leaving room within the group's 5,000-word limit. Tables can be moved to the appendices if the word count needs reducing.
 
 ---
 
@@ -65,14 +65,14 @@ All work was delivered on schedule (SPI 1.00) and about 5% under budget (CPI 1.0
 
 ## 5. COCOMO II Estimate
 
-I applied the COCOMO II Post-Architecture model (A = 2.94, B = 0.91, C = 3.67, D = 0.28) to the final measured size of the whole product. That size is 2.948 KSLOC: the shared `main.py` (1,407 SLOC) plus all members' individual modules (1,541 SLOC). All scale factors and effort multipliers were rated Nominal (ΣSF = 18.97, ΠEM = 1.00), because the team, process and architecture did not change.
+I applied the COCOMO II Post-Architecture model (A = 2.94, B = 0.91, C = 3.67, D = 0.28) to the final measured size of the whole product. That size is 3.083 KSLOC: the shared `main.py` (1,407 SLOC) plus all members' individual modules (1,676 SLOC). All scale factors and effort multipliers were rated Nominal (ΣSF = 18.97, ΠEM = 1.00), because the team, process and architecture did not change.
 
-| Measure | Sprint 2 estimate (1.392 KSLOC) | Final estimate (2.948 KSLOC) |
+| Measure | Sprint 2 estimate (1.392 KSLOC) | Final estimate (3.083 KSLOC) |
 |---|---:|---:|
 | Exponent E | 1.0997 | 1.0997 |
-| Effort | 4.23 PM (643 h) | **9.65 PM (≈1,467 h)** |
-| Schedule | 5.80 months | **7.55 months** |
-| Average staffing | 0.73 | **1.28** |
+| Effort | 4.23 PM (643 h) | **10.14 PM (≈1,541 h)** |
+| Schedule | 5.80 months | **7.67 months** |
+| Average staffing | 0.73 | **1.32** |
 
 For my own 0.471 KSLOC, the model gives 1.28 PM (≈195 h), about twice my estimated 94 hours. This is expected: COCOMO II is calibrated on commercial projects, which include requirements, design, deployment and management effort that is much smaller here. The ratings were also not calibrated for this team (`sprint3/kalyan/cocomo/COCOMO_II_FINAL_ESTIMATION.md`).
 
@@ -80,7 +80,7 @@ For my own 0.471 KSLOC, the model gives 1.28 PM (≈195 h), about twice my estim
 
 - Sprint 2 team testing: I ran every member's test suites, recorded the commands needed to run them, and wrote a team acceptance suite that tests all 27 Sprint 1–2 requirements against the shared application (`sprint2/kalyan/team_testing/`).
 - Team EVM for Sprints 1–2 from the members' reported hours (`sprint2/kalyan/evm/TEAM_EVM_SPRINT1_SPRINT2.md`).
-- Sprint 3 integration and regression testing across all members' suites (`sprint3/kalyan/integration/`): 344 tests run and 341 passed at first; after I committed the shared application and fixed the four defects found, 371 run and 371 pass.
+- Sprint 3 integration and regression testing across all members' suites (`sprint3/kalyan/integration/`): 344 tests run and 341 passed at first; after I committed the shared application and fixed the four defects found, 371 run and 371 pass; after Chethan's Sprint 3 work was merged, 416 run and 416 pass.
 
 ---
 
