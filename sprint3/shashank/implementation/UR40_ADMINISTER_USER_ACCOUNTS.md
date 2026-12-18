@@ -1,4 +1,4 @@
-# UR40 — Administer User Accounts
+﻿# UR40 — Administer User Accounts
 
 ## Requirement
 As an Administrator, manage user accounts and roles. Only an authorised administrator may perform account or role-management actions, and changes must be persisted.
@@ -18,4 +18,4 @@ Supported roles are `reporter`, `developer`, `project_manager`, and `administrat
 - The first administrator is bootstrapped out-of-band: create the account through normal registration, set `BOOTSTRAP_ADMIN_EMAIL` to that account's email, then start the application (or run database initialisation). Never expose administrator role assignment through public registration.
 
 ## Acceptance evidence
-Automated tests cover unauthorised access, admin account creation, role updates, account deactivation, blocked login after deactivation, invalid roles, and protection of the last active administrator. See `tests/test_sprint3_shashank.py`.
+Automated tests cover unauthorised access, admin account creation, role updates, account deactivation, blocked login after deactivation, invalid roles, and protection of the last active administrator. See `sprint3/shashank/tests/test_sprint3_shashank.py`.

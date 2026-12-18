@@ -1,0 +1,26 @@
+﻿
+**2. Replace `SPRINT3_PYTHON_TEST_RUN.txt`:**
+
+```powershell
+@'
+Sprint 3 assigned-story verification — UR31, UR34 and UR40
+
+Test module:
+  sprint3/shashank/tests/test_sprint3_shashank.py
+
+Runtime test command:
+  python -m unittest sprint3.shashank.tests.test_sprint3_shashank -v
+
+Runtime result:
+  Ran 11 tests
+  Passed: 11
+  Failures: 0
+  Errors: 0
+
+Final result: OK
+
+The test module was relocated under sprint3/shashank/tests/.
+Its application import path was updated to load src/bug_tracker/main.py correctly.
+
+All 11 Sprint 3 acceptance tests passed.
+'@ | Set-Content sprint3\shashank\results\SPRINT3_PYTHON_TEST_RUN.txt -Encoding UTF8

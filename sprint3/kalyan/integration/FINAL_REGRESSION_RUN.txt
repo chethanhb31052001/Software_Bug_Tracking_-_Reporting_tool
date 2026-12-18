@@ -1,6 +1,25 @@
-Regression run on repository main at bb3add1 (after PR #81 and Chethan's Sprint 3 work, PR #82)
-Date: 2026-12-15; Python 3.13.18. All commands run from the repository root unless a cd is shown.
+# Final Team Regression and Integration Testing Evidence
 
+**Project:** Software Bug Tracking and Reporting Tool  
+**Module:** CO7095 Software Measurement and QA  
+**Repository:** `chethanhb31052001/Software_Bug_Tracking_-_Reporting_tool`  
+**Sprints covered:** Sprint 1, Sprint 2 and Sprint 3
+
+## 1. Purpose
+
+This document records the team's automated testing, integration testing and regression testing evidence across all three development sprints.
+
+The evidence includes shared application tests, team acceptance tests, integration tests and the individual sprint test suites completed by Chethan, Shashank, Vaishnavi and Kalyan.
+
+## 2. Shared application and integration testing
+
+**Main regression run repository state:** `main` at commit `bb3add1`  
+**Execution date:** 15 December 2026  
+**Python version:** 3.13.18
+
+All commands were executed from the repository root unless a directory change is shown.
+
+```text
 $ python -m unittest discover -s tests -t .
 Ran 56 tests in 5.853s
 OK
@@ -16,49 +35,167 @@ OK
 $ python -m unittest sprint3.kalyan.integration.test_integration_sprint1_to_3
 Ran 7 tests in 0.004s
 OK
+```
 
+## 3. Team member regression testing
+
+### 3.1 Chethan — Sprint 1, Sprint 2 and Sprint 3
+
+**Sprint 1**
+
+```text
 $ python -m unittest sprint1.chethan.tests.test_sprint1
 Ran 15 tests in 0.308s
 OK
+```
 
+**Sprint 2**
+
+```text
 $ python -m unittest sprint2.chethan.tests.test_sprint2
 Ran 13 tests in 0.246s
 OK
+```
 
+**Sprint 3**
+
+```text
 $ python -m unittest sprint3.chethan.tests.test_sprint3 sprint3.chethan.tests.test_sprint3_random sprint3.chethan.tests.test_sprint3_random_ur13 sprint3.chethan.tests.test_sprint3_random_ur37 sprint3.chethan.tests.test_white_box_ur13 sprint3.chethan.tests.test_white_box_ur32 sprint3.chethan.tests.test_white_box_ur37
 Ran 45 tests in 0.012s
 OK
+```
 
+The following Sprint 3 concolic explorers were also executed without errors:
+
+- `sprint3/chethan/tests/concolic_ur13.py`
+- `sprint3/chethan/tests/concolic_ur32.py`
+- `sprint3/chethan/tests/concolic_ur37.py`
+
+### 3.2 Shashank — Sprint 1, Sprint 2 and Sprint 3
+
+**Sprint 1**
+
+```text
 $ python -m unittest discover -s sprint1/shashank/tests -t .
 Ran 13 tests in 2.960s
 OK
+```
 
+**Sprint 2**
+
+```text
 $ python -m unittest discover -s sprint2/shashank/tests -t .
 Ran 11 tests in 0.001s
 OK
+```
 
+**Sprint 3**
+
+**Test module:** `sprint3/shashank/tests/test_sprint3_shashank.py`
+
+```text
+$ python -m unittest sprint3.shashank.tests.test_sprint3_shashank -v
+Ran 11 tests in 2.693s
+OK
+```
+
+Sprint 3 implementation and test coverage:
+
+- **UR31:** Search Bugs by Text — title and description search, case-insensitive matching, literal wildcard handling and project membership authentication.
+- **UR34:** Project Bug Summary — empty-project summary counts and populated status and severity counts.
+- **UR40:** Administer User Accounts — administrator authentication and authorisation, account creation, role updates, deactivation, invalid-role handling and last-active-administrator protection.
+
+**Sprint 3 result:** 11 passed, 0 failed, 0 errors.
+
+This test execution took place after the original 15 December regression run, following the merge of Shashank's Sprint 3 implementation through PR #85. It is included here as part of the team's Sprint 3 testing evidence, while retaining its actual execution history.
+
+### 3.3 Vaishnavi — Sprint 1, Sprint 2 and Sprint 3
+
+**Sprint 1**
+
+```text
 $ python -m unittest sprint1/vaishnavi/tests/test_sprint1.py
 Ran 19 tests in 0.116s
 OK
+```
 
+**Sprint 2**
+
+```text
 $ python -m unittest sprint2/vaishnavi/tests/test_sprint2.py
 Ran 21 tests in 0.129s
 OK
+```
 
+**Sprint 3**
+
+```text
+$ cd sprint3/vaishnavi/tests
+$ PYTHONPATH=.. python -m unittest test_sprint3 test_random_sprint3 test_additional_sprint3
+Ran 30 tests in 0.010s
+OK
+```
+
+### 3.4 Kalyan — Sprint 1, Sprint 2 and Sprint 3
+
+**Sprint 1**
+
+```text
 $ python -m unittest sprint1.kalyan.tests.test_sprint1
 Ran 30 tests in 0.007s
 OK
+```
 
+**Sprint 2**
+
+```text
 $ python -m unittest sprint2.kalyan.tests.test_sprint2
 Ran 23 tests in 0.007s
 OK
+```
 
+**Sprint 3**
+
+```text
 $ python -m unittest sprint3.kalyan.tests.test_sprint3 sprint3.kalyan.tests.test_random_sprint3 sprint3.kalyan.tests.test_white_box_sprint3 sprint3.kalyan.tests.test_concolic_sprint3
 Ran 60 tests in 0.191s
 OK
+```
 
-$ cd sprint3/vaishnavi/tests && PYTHONPATH=.. python -m unittest test_sprint3 test_random_sprint3 test_additional_sprint3
-Ran 30 tests in 0.010s
-OK
+## 4. Main regression run summary
 
-Total: 416 tests run (each test counted once), 416 passed, 0 failed, 0 errors. Chethan's three concolic explorers (sprint3/chethan/tests/concolic_ur13.py, concolic_ur32.py, concolic_ur37.py) also ran without errors.
+The original main regression run at commit `bb3add1` recorded the following results:
+
+| Result | Count |
+|---|---:|
+| Total tests | 416 |
+| Passed | 416 |
+| Failed | 0 |
+| Errors | 0 |
+
+Each test was counted once in the original total.
+
+**Main regression status: PASSED**
+
+## 5. Subsequent Sprint 3 verification
+
+After the original main regression run, Shashank's Sprint 3 test module was executed successfully:
+
+| Team member | Sprint | Tests passed |
+|---|---|---:|
+| Shashank | Sprint 3 | 11 |
+
+These 11 tests are recorded as subsequent verification and are not included in the original 416-test total.
+
+## 6. Team testing conclusion
+
+The available evidence records testing activities for all four team members across Sprint 1, Sprint 2 and Sprint 3, together with shared application, acceptance and integration testing.
+
+The original team regression run passed 416 out of 416 tests, with no failures or errors. Shashank's subsequent Sprint 3 verification passed all 11 tests, with no failures or errors.
+
+**Overall recorded outcome:**
+- Main team regression run: 416/416 passed.
+- Subsequent Shashank Sprint 3 verification: 11/11 passed.
+- No failures or errors were recorded in these executions.
+
+This document preserves the actual execution history and does not represent the subsequent 11 tests as part of the earlier 416-test run.

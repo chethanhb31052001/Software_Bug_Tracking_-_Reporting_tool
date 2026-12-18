@@ -1,4 +1,4 @@
-# UR31 — Search Bugs by Text
+﻿# UR31 — Search Bugs by Text
 
 ## Requirement
 As a project member, search bug titles and descriptions to find relevant reports. The acceptance criterion is that the search returns bugs matching the supplied text.
@@ -13,4 +13,4 @@ The Flask API exposes `GET /projects/<project_id>/bugs/search?q=<text>`. The han
 - Unsupported status, severity or priority filters return HTTP 400.
 
 ## Acceptance evidence
-Automated tests cover title matching, description matching, case-insensitive matching, literal wildcard handling, and unauthenticated access rejection. See `tests/test_sprint3_shashank.py`.
+Automated tests cover title matching, description matching, case-insensitive matching, literal wildcard handling, and unauthenticated access rejection. See `sprint3/shashank/tests/test_sprint3_shashank.py`.

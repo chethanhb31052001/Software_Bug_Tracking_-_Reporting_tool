@@ -1,4 +1,4 @@
-"""Regression and acceptance tests for Shashank's Sprint 3 stories UR31/34/40."""
+﻿"""Regression and acceptance tests for Shashank's Sprint 3 stories UR31/34/40."""
 import sqlite3
 import tempfile
 import unittest
@@ -7,7 +7,7 @@ from pathlib import Path
 import sys
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src" / "bug_tracker"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "src" / "bug_tracker"))
 
 import main
 
