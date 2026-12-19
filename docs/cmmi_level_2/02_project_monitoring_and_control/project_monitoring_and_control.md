@@ -1,275 +1,336 @@
+﻿# CMMI Level 2 – Project Monitoring and Control (PMC)
 
-# Project Monitoring and Control (PMC)
+**Project:** Software Bug Tracking and Reporting Tool  
+**Module:** CO7095 – Software Measurement and Quality Assurance  
+**Framework:** CMMI-DEV v1.3 – Maturity Level 2  
+**Process Area:** Project Monitoring and Control (PMC)  
+**Review date:** 18 December 2026
 
 ## 1. Purpose
 
-This document describes how the Software Bug Tracking and Reporting Tool project is monitored and controlled throughout its development lifecycle.
+This document describes how the team monitored project progress against its established plan, identified deviations, managed risks and issues, and recorded corrective actions.
 
-The purpose of Project Monitoring and Control is to track project progress against the established plan, identify deviations, monitor risks and issues, and take corrective action when necessary.
+Project Monitoring and Control (PMC) ensured that project performance was reviewed against the approved scope, sprint plans, estimates, milestones and responsibilities.
 
-The team uses GitHub Projects, GitHub Issues, milestones, pull requests, commits, sprint reviews and testing records to monitor project activities.
+The team used GitHub Projects, GitHub Issues, milestones, branches, commits, pull requests, testing records, burndown charts, velocity calculations and sprint reviews as monitoring mechanisms.
 
-## 2. Project Monitoring Approach
+This document is an internal academic project record and does not claim formal CMMI certification or appraisal.
 
-The project is organised into three development sprints.
+## 2. Monitoring Objectives
 
-Progress is monitored using the following activities:
+The project monitoring objectives were to:
 
-- Tracking assigned user stories through GitHub Issues.
-- Monitoring sprint milestones and their completion dates.
-- Reviewing the status of tasks on the GitHub Scrum Board.
-- Monitoring implementation progress through branches, commits and pull requests.
-- Tracking testing activities and test results.
-- Recording remaining story points for sprint burndown charts.
-- Calculating team velocity based on completed story points.
-- Identifying delays and taking corrective action.
+- Track progress against the 40-user-story project baseline.
+- Monitor sprint completion against planned story points.
+- Review implementation, testing and integration progress.
+- Identify schedule, effort, quality and resource deviations.
+- Monitor risks, blockers and unresolved issues.
+- Record corrective actions and follow up their completion.
+- Maintain traceable evidence of monitoring decisions.
+- Use review findings to improve project activities.
 
-The team reviews progress regularly to ensure that planned activities remain aligned with the assignment requirements.
+Monitoring information reflects available project records. Planned work, completed implementation, successful testing and formal acceptance are treated as distinct statuses.
 
-## 3. Sprint Progress Monitoring
+## 3. Project Baseline and Sprint Status
 
-Each sprint has a defined set of activities, assigned responsibilities and planned user stories.
+The confirmed project allocation was 40 user stories and 109 story points.
 
-The confirmed sprint allocation and story point totals are:
+| Sprint | Planned Stories | Planned Points | Completed Stories | Completed Points | Status |
+|---|---:|---:|---:|---:|---|
+| Sprint 1 | 14 | 34 | 14 | 34 | Completed |
+| Sprint 2 | 13 | 35 | 13 | 35 | Completed |
+| Sprint 3 | 13 | 40 | 13 | 40 | Implementation and testing completed |
+| **Total** | **40** | **109** | **40** | **109** | **Completed** |
 
-| Sprint | Period | Planned User Stories | Planned Story Points |
-|---|---|---:|---:|
-| Sprint 1 | 2–23 November 2026 | 14 | 34 |
-| Sprint 2 | 24 November–14 December 2026 | 13 | 35 |
-| Sprint 3 | As scheduled by the team | 13 | 40 |
-| **Total** | **Three sprints** | **40** | **109** |
+Sprint 1 ran from 2 November to 23 November 2026.
 
-Sprint progress is monitored through GitHub milestones and the Scrum Board.
+Sprint 2 ran from 24 November to 14 December 2026. The recorded team evidence indicates that assigned implementation and testing work was completed by 10 December.
 
-Tasks are moved through the relevant workflow stages as work progresses. A task is marked complete only after its implementation or documentation work has been completed and the required evidence is available.
+Sprint 3 officially ran from 15 December 2026 to 3 January 2027. All assigned Sprint 3 implementation and testing work was completed by 18 December 2026. The official sprint end date remains 3 January 2027.
 
-Sprint 1 was completed with all 14 milestone issues closed. These milestone issues represent Sprint 1 project-management activities and should not, by themselves, be treated as proof that all 14 planned software user stories were implemented and tested.
+The team distinguished between:
 
-Sprint 2 is currently in progress. Its implementation, testing and documentation activities are monitored through their assigned GitHub issues.
+- Completion of implementation work.
+- Completion of individual testing.
+- Completion of shared integration and regression testing.
+- Pull request review and merge.
+- GitHub issue closure.
+- Verification against relevant acceptance criteria.
 
-Sprint 3 will be monitored using the same approach.
+A closed milestone or merged pull request alone does not prove that every requirement has been independently verified.
 
-## 4. GitHub Issue and Scrum Board Monitoring
+## 4. Team Responsibilities and Monitoring Contributions
 
-GitHub Issues are used to record project activities, user stories, responsibilities and completion evidence.
+All four team members contributed to project delivery and monitoring activities according to their assigned responsibilities.
 
-Each issue contains relevant information such as:
+| Team member | Responsibilities and contributions |
+|---|---|
+| Chethan | CMMI Level 2 documentation and audit coordination, sprint burndown charts, team velocity monitoring, and assigned user-story implementation and testing. |
+| Shashank | PERT time calculations, COCOMO I estimation, assigned user-story implementation and testing, and related estimation evidence. |
+| Vaishnavi | PERT network diagram, critical path analysis, and assigned user-story implementation and testing. |
+| Kalyan | Earned Value Management (EVM), COCOMO II estimation, and assigned user-story implementation and testing. |
 
-- Issue title and description.
-- Assigned team member.
-- Associated sprint milestone.
-- Acceptance criteria or completion requirements.
-- Related branches and pull requests where applicable.
-- Supporting implementation, testing or documentation evidence.
+These responsibilities identify the recorded contributions of each member. Individual evidence remains in the respective member and sprint folders. Team-level monitoring and testing evidence remains in the shared project documentation.
 
-The GitHub Scrum Board provides an overview of task progress.
+## 5. GitHub Issue and Sprint Board Monitoring
 
-The team uses the board to identify:
+GitHub Issues recorded project tasks, requirements, responsibilities, progress and supporting evidence.
 
-- Tasks that have not yet started.
-- Tasks currently in progress.
-- Tasks awaiting review.
-- Completed tasks.
-- Activities that require further attention.
+The GitHub Projects Scrum Board provided an overview of work that was not started, in progress, awaiting review or completed.
 
-Issue status is updated according to actual progress rather than assumed completion.
+The team used issue and board information to:
 
-## 5. Schedule and Progress Monitoring
+- Review assigned responsibilities.
+- Identify overdue or blocked tasks.
+- Check whether implementation and testing evidence existed.
+- Track work awaiting review or integration.
+- Identify issues requiring status correction.
+- Compare recorded progress with the sprint baseline.
 
-The team compares actual task progress against the planned sprint schedule.
+Issue status was considered alongside implementation, testing and review evidence.
 
-The following information is considered:
+## 6. Schedule and Progress Monitoring
 
-- Planned sprint start and end dates.
-- Issue creation and assignment.
-- Development progress.
-- Pull request submission and review.
-- Testing completion.
-- Issue closure dates.
+The team monitored progress using:
 
-GitHub issue activity, pull request history and commit records provide supporting evidence of project progress.
+- Sprint start and end dates.
+- GitHub milestones and issue activity.
+- Commit history and branch activity.
+- Pull request submission, review and merge history.
+- Individual and shared test execution records.
+- Burndown and velocity evidence.
+- Team review and retrospective records.
 
-If a task is delayed, the team reviews its cause and considers whether additional time, clarification, reassignment or technical support is required.
+Progress was compared with planned sprint activities and expected completion dates.
 
-## 6. Burndown Chart Monitoring
+A commit or merge date may be later than the date on which the underlying work was completed. Monitoring records distinguish work completion from subsequent evidence upload, review or integration where the available records support that distinction.
 
-Burndown charts are used to monitor the remaining work during each sprint.
+The team reviewed schedule deviations and considered their effects on remaining work, dependencies, testing, documentation and submission activities.
 
-The chart tracks remaining story points against the sprint timeline.
+## 7. Burndown Monitoring
 
-The team records the remaining work regularly and compares actual progress with the planned progress.
+Burndown charts monitor remaining sprint work against the planned sprint timeline.
 
-The following information is used:
+The confirmed initial sprint baselines and completion checkpoints are:
 
-- Total planned sprint story points.
-- Remaining story points.
-- Completed user stories.
-- Sprint timeline.
-- Changes to the sprint backlog, where applicable.
+| Sprint | Initial Story Points | Remaining at Completion |
+|---|---:|---:|
+| Sprint 1 | 34 | 0 |
+| Sprint 2 | 35 | 0 |
+| Sprint 3 | 40 | 0 |
 
-The confirmed initial story point totals are:
+The burndown charts and supporting evidence are maintained at:
 
-| Sprint | Initial Story Points |
+**Sprint 1**
+- `sprint1/burndown/Sprint1_Burndown_Chart.png`
+- `sprint1/burndown/Sprint1_Burndown_Evidence.md`
+
+**Sprint 2**
+- `sprint2/burndown/Sprint2_Burndown_Chart.png`
+- `sprint2/burndown/Sprint2_Burndown_Evidence.md`
+
+**Sprint 3**
+- `sprint3/burndown/Sprint3_Burndown_Chart.png`
+- `sprint3/burndown/Sprint3_Burndown_Evidence.md`
+
+Sprint 3 started with 40 planned story points and reached zero remaining points when completion was confirmed on 18 December 2026.
+
+Historical daily actual remaining-work values were not retained for every sprint. The available evidence records confirmed starting and completion checkpoints rather than a complete contemporaneous daily progress history.
+
+No missing daily values have been invented or interpolated as actual measurements.
+
+The team uses the following relationship when calculating remaining work:
+
+**Remaining Work = Initial Sprint Scope − Completed Sprint Work**
+
+Approved scope changes must be recorded separately and reflected transparently in the measurement.
+
+## 8. Team Velocity Monitoring
+
+Team velocity is the number of story points completed during a sprint, based on completed user stories.
+
+The final three-sprint team velocity evidence records:
+
+| Sprint | Planned Points | Completed Points | Recorded Velocity |
+|---|---:|---:|---:|
+| Sprint 1 | 34 | 34 | 34 |
+| Sprint 2 | 35 | 35 | 35 |
+| Sprint 3 | 40 | 40 | 40 |
+| **Total** | **109** | **109** | **109** |
+
+Average velocity across the three sprints:
+
+**(34 + 35 + 40) / 3 = 36.33 story points**
+
+The existing evidence is maintained in:
+
+- `docs/measurement/velocity/Team_Velocity_Chart.png`
+- `docs/measurement/velocity/Team_Velocity_Evidence.md`
+
+The velocity figures represent historical completed work. They are not a guarantee of future delivery capacity.
+
+## 9. Estimation and Performance Monitoring
+
+The team monitored estimation and performance through assigned measurement activities.
+
+| Team member | Monitoring or estimation activity | Evidence location |
+|---|---|---|
+| Chethan | Sprint burndown and team velocity | `sprint3/burndown/` and `docs/measurement/velocity/` |
+| Shashank | PERT calculations and COCOMO I | `sprint2/shashank/pert/` and `sprint2/shashank/cocomo/` |
+| Vaishnavi | PERT network diagram and critical path | `sprint2/vaishnavi/pert/` |
+| Kalyan | EVM and COCOMO II | `sprint2/kalyan/` and relevant Sprint 3 measurement evidence |
+
+Detailed calculations, assumptions and limitations are maintained in the respective evidence files. This PMC document summarises the monitoring responsibilities rather than replacing those calculations.
+
+## 10. Implementation and Integration Monitoring
+
+Implementation was monitored using allocated user stories, acceptance criteria, implementation files, commits, branches and pull requests.
+
+The integrated application is maintained at:
+
+`src/main.py`
+
+The repository integration history includes:
+
+- PR #80 – Sprint 3 review and retrospective.
+- PR #81 – shared application and defect fixes.
+- PR #82 – Chethan's Sprint 3 implementation and testing evidence.
+- PR #85 – Shashank's Sprint 3 implementation.
+- PR #86 – updated PERT and COCOMO I evidence.
+
+The team maintained separate individual implementation and testing evidence for all four members.
+
+The assigned user-story implementation and testing work was completed across all three sprints. Individual implementation details and test records are retained in the corresponding member folders under `sprint1/`, `sprint2/` and `sprint3/`.
+
+Implementation is not considered fully verified solely because code has been committed. Relevant acceptance criteria, tests and integration evidence must also be considered.
+
+## 11. Testing Monitoring
+
+Testing progress was monitored using test cases, execution results, defect regression tests, integration tests and available coverage evidence.
+
+The integrated application regression record reports:
+
+| Measure | Result |
 |---|---:|
-| Sprint 1 | 34 |
-| Sprint 2 | 35 |
-| Sprint 3 | 40 |
+| Tests passed | 416 |
+| Failures | 0 |
+| Errors | 0 |
+| Repository commit | `bb3add1` |
+| Execution date | 15 December 2026 |
 
-Sprint 1 burndown evidence was not recorded daily. Any retrospective reconstruction must therefore be clearly identified and based on available GitHub activity records. Missing historical daily values must not be presented as actual recorded measurements.
+This is a recorded integrated regression execution.
 
-For Sprint 2 and Sprint 3, the team aims to maintain regular burndown records to provide more reliable progress information.
+Shashank's later Sprint 3 testing record separately reports 11 tests passed. This execution is not included in the earlier 416-test regression total.
 
-## 7. Team Velocity Monitoring
-
-Team velocity measures the number of story points completed during a sprint.
-
-Velocity is calculated using:
-
-**Team Velocity = Total Story Points of Completed User Stories**
-
-Only completed user stories are included in the final velocity calculation.
-
-Planned story points are not treated as completed story points.
-
-The team records the final completed story points at the end of each sprint and compares them with the original estimates.
-
-| Sprint | Planned Story Points | Completed Story Points | Actual Velocity |
-|---|---:|---|---|
-| Sprint 1 | 34 | To be verified | To be calculated |
-| Sprint 2 | 35 | Pending | Pending |
-| Sprint 3 | 40 | Pending | Pending |
-
-Sprint 1 velocity will be calculated using verified completion evidence. Sprint 2 and Sprint 3 velocity will be updated after their respective reviews.
-
-## 8. Implementation Monitoring
-
-Implementation progress is monitored through GitHub branches, commits and pull requests.
-
-Each team member is responsible for implementing their allocated user stories.
-
-The team monitors:
-
-- Whether assigned user stories have been implemented.
-- Whether implementation changes are committed to GitHub.
-- Whether changes are associated with the relevant issue.
-- Whether pull requests are submitted and reviewed.
-- Whether the implementation satisfies the acceptance criteria.
-- Whether integration issues have been identified and addressed.
-
-A user story is not considered fully verified merely because code has been committed. Its implementation must be checked against the corresponding acceptance criteria.
-
-## 9. Testing Monitoring
-
-Testing activities are monitored separately from implementation activities.
-
-Each team member is responsible for preparing and executing tests for their allocated user stories.
-
-The team monitors:
+The team's shared testing monitoring also considered:
 
 - Black-box specification-based testing.
 - Black-box random-based testing.
 - White-box testing.
-- Test execution results.
-- Failed test cases and defects.
-- Statement and branch coverage where available.
+- Integration and regression testing.
+- Symbolic execution and concolic testing.
 - Requirement-to-test traceability.
+- Test pass rates and code coverage.
 
-Test results and coverage measurements are recorded as evidence.
+The team-level testing evidence is maintained in:
 
-The team aims to achieve at least 85% test pass rate and 85% average code coverage in accordance with the assignment assessment requirements.
+- `team_testing/FINAL_TESTING_EVIDENCE.md`
+- `team_testing/results/`
+- `team_testing/white_box/`
+- `team_testing/symbolic_execution/`
+- `team_testing/concolic_testing/`
 
-These targets are evaluated using actual test execution and coverage reports rather than estimates.
+Individual testing evidence remains in each member's own sprint folders. Individual test totals are not combined with shared team test results as one test execution.
 
-## 10. Risk and Issue Monitoring
+The assignment's stated 85% test pass-rate and 85% average code-coverage targets must be evaluated using the relevant actual reports. Passing test runs alone do not establish that every coverage target has been achieved.
 
-The team monitors risks and issues that could affect project completion.
+## 12. Risk and Issue Monitoring
 
-| Risk or Issue | Potential Impact | Monitoring and Corrective Action |
+The team monitored risks and issues that could affect scope, schedule, effort, quality and completion.
+
+| Risk or issue | Monitoring approach | Corrective response |
 |---|---|---|
-| Delayed implementation | Sprint tasks may remain incomplete | Review issue progress and redistribute work where appropriate |
-| Unclear requirements | Incorrect or incomplete functionality | Review user stories and acceptance criteria |
-| Integration problems | Features may not work together | Review pull requests and perform integration testing |
-| Insufficient test coverage | Defects may remain undetected | Review test reports and add missing test cases |
-| Uneven workload | Some members may experience excessive workload | Review assignments and discuss reallocation |
-| Missing project evidence | Assessment requirements may not be demonstrated | Maintain evidence in the repository throughout development |
-| Delayed documentation | Final report may be incomplete | Monitor documentation tasks through GitHub Issues |
+| Delayed implementation | Issue status and sprint progress review | Resolve blockers and review workload |
+| Unclear requirements | Requirements and acceptance-criteria review | Clarify and update requirement records |
+| Integration defects | Pull requests and integration tests | Fix defects and rerun affected tests |
+| Insufficient test evidence | Test records and coverage reports | Add tests and retain execution evidence |
+| Incomplete documentation | Documentation review and audit | Update affected records and verify them |
+| Uneven workload | Story allocation and progress review | Discuss and agree workload changes |
+| Inconsistent estimates | Planning and measurement reconciliation | Confirm the authoritative estimate |
+| Missing historical measurements | Evidence review | Record the limitation and avoid fabricated values |
+| Incomplete GitHub issue updates | Issue and milestone review | Reconcile status with actual evidence |
 
-Risks are reviewed during project discussions and sprint reviews.
+Risks and issues were considered during project monitoring and documentation review. Historical limitations remain recorded where they cannot be corrected retrospectively.
 
-Corrective actions are recorded through relevant GitHub issues or project documentation where appropriate.
+## 13. Corrective Action and Change Control
 
-## 11. Corrective Action and Change Monitoring
+When monitoring identified a deviation, the team used the following corrective-action approach:
 
-When actual progress differs from the planned schedule or scope, the team reviews the deviation and identifies an appropriate corrective action.
+1. Record the deviation and its supporting evidence.
+2. Identify its cause and assess its impact.
+3. Determine whether scope, schedule, effort, quality or resources are affected.
+4. Discuss the issue with the relevant team members.
+5. Agree an appropriate corrective action and responsibility.
+6. Update affected GitHub issues and project records.
+7. Review whether the corrective action was effective.
+8. Retain the decision and supporting evidence.
 
-Corrective actions may include:
+Corrective actions included clarifying documentation, correcting defects, adding tests, updating measurements and reconciling project records.
 
-- Clarifying user-story acceptance criteria.
-- Reassigning tasks after team discussion.
-- Resolving implementation or integration issues.
-- Adding missing test cases.
-- Updating documentation.
-- Reviewing the remaining sprint workload.
-- Escalating significant issues during team meetings.
+Changes affecting requirements or the project baseline were also considered under the Requirements Management and Configuration Management processes.
 
-Changes to requirements, responsibilities or sprint activities are recorded using the relevant GitHub issues and project documentation.
+## 14. Sprint Reviews and Retrospectives
 
-Changes are reviewed to ensure that they do not compromise the assignment requirements.
+Sprint reviews assessed progress against planned work and considered:
 
-## 12. Sprint Review and Retrospective
-
-At the end of each sprint, the team reviews completed work against the sprint plan.
-
-The review considers:
-
-- Completed and incomplete user stories.
-- Implementation and testing evidence.
-- Sprint burndown information.
-- Actual team velocity.
-- Issues and risks encountered.
+- Completed user stories.
+- Implementation and integration evidence.
+- Individual and shared testing results.
+- Burndown and velocity measurements.
+- Risks, blockers and defects.
 - Workload distribution.
-- Improvements required for the next sprint.
+- Corrective actions and lessons learned.
 
-Retrospective findings are used to improve planning, communication, implementation and testing activities in subsequent sprints.
+Review outcomes were recorded in the relevant sprint and project documentation.
 
-Sprint review outcomes should be supported by meeting records, GitHub activity and relevant project evidence.
+Historical sprint results were retained. Later evidence uploads or corrections do not replace or misrepresent original completion dates and measurements.
 
-## 13. Supporting Evidence
+## 15. Supporting Evidence
 
-The following project records support Project Monitoring and Control:
+The following records support Project Monitoring and Control:
 
-- GitHub Projects Scrum Board.
-- Sprint 1, Sprint 2 and Sprint 3 milestones.
-- GitHub Issues and issue activity.
-- Assigned user stories and acceptance criteria.
-- Git branches, commits and pull requests.
-- Sprint burndown charts.
-- Team velocity calculations.
-- Test execution reports.
-- Code coverage reports.
+- `docs/cmmi_level_2/02_project_monitoring_and_control/monitoring_evidence.md`
+- `docs/cmmi_level_2/03_project_planning/project_planning.md`
+- `docs/cmmi_level_2/03_project_planning/planning_evidence.md`
+- `USER_REQUIREMENTS.md`
+- GitHub milestones, issues and Scrum Board.
+- Git branches, commits and pull request history.
+- Sprint 1, Sprint 2 and Sprint 3 burndown evidence.
+- Team velocity chart and evidence.
+- Individual sprint implementation and test records.
+- Shared application and integration test results.
 - Sprint review and retrospective records.
-- Risk and corrective-action records.
+- Risk, issue and corrective-action records.
 
-Evidence is maintained in the project repository and updated as the project progresses.
+The supporting evidence and its limitations are described in `monitoring_evidence.md`.
 
-## 14. Evidence Limitations and Status
+## 16. Evidence Limitations and Monitoring Actions
 
-Project Monitoring and Control is an ongoing activity throughout the three sprints.
+| ID | Evidence limitation or monitoring consideration | Recorded position |
+|---|---|---|
+| PMC-A01 | Historical daily actual burndown values were not retained for every sprint | Limitation documented; confirmed checkpoints retained |
+| PMC-A02 | Sprint 3 completion occurred before its official end date | Completion recorded as 18 December 2026; official end date retained |
+| PMC-A03 | Integrated regression and later individual testing occurred separately | Execution records kept separate |
+| PMC-A04 | GitHub issue closure and requirement acceptance are distinct | Completion claims based on available implementation and testing evidence |
 
-Sprint 1 has been completed, with all 14 milestone issues closed. However, daily Sprint 1 burndown records were not maintained, and its historical progress must be reconstructed only where reliable evidence is available.
+No missing historical measurements have been reconstructed as actual data. The available project monitoring evidence has been reconciled with the final three-sprint results.
 
-Sprint 1 actual velocity remains subject to verification against completed user-story implementation and acceptance evidence.
+## 17. Conclusion
 
-Sprint 2 is currently in progress. Burndown, velocity, implementation and testing evidence will be updated as work is completed.
+The team used GitHub tracking, commits, pull requests, testing records, burndown charts, velocity calculations and team reviews to monitor performance against its project plan.
 
-Sprint 3 monitoring records will be added during the final development sprint.
+All 40 planned user stories and 109 story points were completed across three sprints.
 
-Planned activities and targets are not treated as completed evidence.
+The monitoring record recognises the contributions of all four team members and preserves the distinction between team-level evidence and individual implementation, testing and estimation records.
 
-## 15. Conclusion
-
-The team monitors project progress using GitHub Issues, milestones, the Scrum Board, branches, commits, pull requests, burndown charts, velocity calculations and testing records.
-
-Regular monitoring helps the team identify deviations, manage risks, review implementation and testing progress, and take corrective action when required.
-
-This process supports the CMMI Level 2 Project Monitoring and Control process area by providing a structured approach to monitoring project performance against the established project plan.
+The Project Monitoring and Control documentation has been updated to reflect the completed project and the available supporting evidence.

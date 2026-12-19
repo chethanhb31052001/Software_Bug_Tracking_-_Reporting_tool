@@ -1,263 +1,164 @@
+﻿# Project Monitoring and Control – Evidence
 
-# Project Monitoring and Control – Supporting Evidence
+**Module:** CO7095 – Software Measurement and Quality Assurance  
+**Project:** Software Bug Tracking and Reporting Tool  
+**Review date:** 18 December 2026  
+**Repository:** `chethanhb31052001/Software_Bug_Tracking_-_Reporting_tool`  
+**Latest repository commit reviewed:** `c4b8536`
 
 ## 1. Purpose
 
-This document records the available evidence demonstrating how the Software Bug Tracking and Reporting Tool project is monitored and controlled.
+This document records the team's monitoring and control evidence across the three project sprints. It summarises planned and completed work, sprint progress, team responsibilities, monitoring artefacts, implementation and testing status, and identified evidence limitations.
 
-Evidence is collected from GitHub Issues, milestones, the Scrum Board, commits, pull requests, sprint records, burndown charts, velocity calculations and testing activities.
+Individual implementation, testing and estimation records remain in the relevant team members' sprint folders. This document provides a team-level overview and references those records without combining individual test results into team testing totals.
 
-Only verified activities are recorded as completed. Planned and ongoing activities are identified separately.
+## 2. Project Baseline and Sprint Progress
 
-## 2. Sprint Monitoring Summary
+The project baseline consisted of 40 user stories and 109 story points across three sprints.
 
-The project is organised into three sprints.
+| Sprint | Planned user stories | Planned story points | Completion status |
+|---|---:|---:|---|
+| Sprint 1 | 14 | 34 | Completed |
+| Sprint 2 | 13 | 35 | Completed |
+| Sprint 3 | 13 | 40 | Implementation and testing completed |
+| **Total** | **40** | **109** | **Completed** |
 
-| Sprint | Period | Planned User Stories | Planned Story Points | Monitoring Status |
-|---|---|---:|---:|---|
-| Sprint 1 | 2–23 November 2026 | 14 | 34 | Completed |
-| Sprint 2 | 24 November–14 December 2026 | 13 | 35 | In progress |
-| Sprint 3 | As scheduled by the team | 13 | 40 | Pending |
-| **Total** | | **40** | **109** | |
+Sprint 3 officially runs from 15 December 2026 to 3 January 2027. The assigned implementation and testing work was completed by 18 December 2026; this does not change the official sprint end date.
 
-The planned totals are based on the team's confirmed user-story allocations and Planning Poker estimates.
+## 3. Team Responsibilities and Monitoring Contributions
 
-## 3. Sprint 1 Monitoring Evidence
+The four team members contributed to project execution and monitoring as follows.
 
-### 3.1 Sprint Completion
-
-Sprint 1 was completed with all 14 milestone issues closed.
-
-Available GitHub milestone information:
-
-- Sprint: Sprint 1
-- Planned period: 2–23 November 2026
-- Total milestone issues: 14
-- Closed issues: 14
-- Open issues: 0
-- Milestone issue completion: 100%
-
-The 14 closed issues represent Sprint 1 project-management activities (S1-01 to S1-14). Their closure demonstrates completion of the recorded milestone activities but does not independently prove that all 14 planned software user stories were implemented and accepted.
-
-### 3.2 GitHub Monitoring Records
-
-Sprint 1 progress was tracked through GitHub Issues, the Scrum Board, commits and pull requests.
-
-Examples of completed documentation and setup activities include:
-
-| Activity | GitHub Evidence | Result |
-|---|---|---|
-| Repository skeleton and test package setup | Issue #10 and PR #15 | Completed |
-| CMMI evidence folder setup | Issue #12 and PR #16 | Completed |
-| Requirements Management documentation | Issue #17 and PR #18 | Completed |
-| Sprint 1 review and retrospective activity | Issue #13 | Closed |
-
-PR #18 added the Requirements Management documentation and supporting requirements information.
-
-### 3.3 Sprint 1 Burndown Limitation
-
-A daily Sprint 1 burndown record was not maintained.
-
-The team therefore cannot present a complete historical daily burndown chart as contemporaneously recorded evidence.
-
-If a retrospective chart is prepared, it must be based on available dated GitHub activity and clearly labelled as a reconstruction. Missing daily values must not be invented.
-
-### 3.4 Sprint 1 Velocity
-
-The planned Sprint 1 workload was 34 story points.
-
-Actual velocity must be calculated from the story points of completed software user stories, using verified implementation and completion records.
-
-The closure of 14 project-management milestone issues does not by itself prove that 34 software user-story points were completed.
-
-| Measure | Value |
+| Team member | Responsibilities and contributions |
 |---|---|
-| Planned story points | 34 |
-| Verified completed user-story points | Pending verification |
-| Actual velocity | Pending calculation |
+| Chethan | CMMI Level 2 documentation and audit coordination, sprint burndown charts, team velocity monitoring, and assigned user-story implementation and testing. |
+| Shashank | PERT time calculations, COCOMO I estimation, assigned user-story implementation and testing, and maintenance of related estimation evidence. |
+| Vaishnavi | PERT network diagram, critical path analysis, and assigned user-story implementation and testing. |
+| Kalyan | Earned Value Management (EVM), COCOMO II estimation, and assigned user-story implementation and testing. |
 
-## 4. Sprint 2 Monitoring Evidence
+The responsibilities above distinguish each member's contribution. They do not imply that every member performed every monitoring or estimation activity.
 
-### 4.1 Sprint Information
+## 4. Sprint Monitoring and Completion
 
-- Sprint: Sprint 2
-- Period: 24 November–14 December 2026
-- Planned user stories: 13
-- Planned story points: 35
-- Status: In progress
+### Sprint 1
 
-The Sprint 2 plan contains 13 user stories with a total estimated effort of 35 story points.
+- Planned scope: 14 user stories and 34 story points.
+- Status: Completed.
+- Individual implementation and testing evidence is retained in the respective Sprint 1 member folders.
+- Sprint 1 burndown evidence is retained in the sprint burndown records.
+- Historical daily actual burndown values were not retained; the available evidence records the documented checkpoints.
 
-### 4.2 GitHub Issue Monitoring
+### Sprint 2
 
-Sprint 2 activities are tracked through GitHub Issues #19–#38.
+- Planned scope: 13 user stories and 35 story points.
+- Status: Completed.
+- Completion was confirmed during the sprint, with the official sprint period ending on 14 December 2026.
+- Individual implementation and testing evidence is retained in the respective Sprint 2 member folders.
+- Sprint 2 burndown evidence is retained in the sprint burndown records.
+- Historical daily actual burndown values were not retained; the available evidence records the documented checkpoints.
 
-The issues cover:
+### Sprint 3
 
-- CMMI Project Planning, Project Monitoring and Control, and Configuration Management documentation.
-- Burndown chart preparation.
-- Team velocity calculation.
-- User-story implementation and testing.
-- COCOMO I and COCOMO II estimation.
-- PERT calculations and critical path.
-- Earned Value Management.
-- Test coverage consolidation.
-- Implementation and testing evidence review.
+- Planned scope: 13 user stories and 40 story points.
+- Official sprint period: 15 December 2026 – 3 January 2027.
+- Assigned implementation and testing work was completed by 18 December 2026.
+- Individual implementation and testing evidence is retained in the respective Sprint 3 member folders.
+- The Sprint 3 burndown evidence records the initial 40 story points and final completion of 0 remaining points on 18 December 2026.
+- Daily actual burndown values were not retained, so no intermediate daily values have been reconstructed or invented.
 
-The team monitors assigned issues through the GitHub Scrum Board and associated milestones.
+Sprint 3 implementation and testing completion is therefore recorded separately from the official sprint end date.
 
-### 4.3 Current CMMI Documentation Work
+## 5. Team Velocity Monitoring
 
-The following CMMI Level 2 documentation has been prepared and included in Pull Request #39 for review.
+Team velocity was recorded using the completed story points for each sprint.
 
-| Document | CMMI Area | Status |
+| Sprint | Completed story points |
+|---|---:|
+| Sprint 1 | 34 |
+| Sprint 2 | 35 |
+| Sprint 3 | 40 |
+| **Total** | **109** |
+| **Average velocity** | **36.33 story points per sprint** |
+
+**Evidence locations:**
+
+- `docs/measurement/velocity/Team_Velocity_Evidence.md`
+- `docs/measurement/velocity/Team_Velocity_Chart.png`
+
+The three-sprint comparison provides a record of completed story points. It does not imply that historical daily progress data was available for every sprint.
+
+## 6. Estimation and Performance Monitoring
+
+The team maintained estimation and performance evidence through the following assigned activities:
+
+| Team member | Monitoring or estimation evidence | Evidence location |
 |---|---|---|
-| project_planning.md | Project Planning (PP) | Prepared – in PR review |
-| planning_evidence.md | Project Planning (PP) | Prepared – in PR review |
-| project_monitoring_and_control.md | Project Monitoring and Control (PMC) | Prepared – in PR review |
-| monitoring_evidence.md | Project Monitoring and Control (PMC) | Prepared – in PR review |
-| configuration_management.md | Configuration Management (CM) | Prepared – in PR review |
-| configuration_evidence.md | Configuration Management (CM) | Prepared – in PR review |
+| Shashank | PERT calculations and COCOMO I | `sprint2/shashank/pert/` and `sprint2/shashank/cocomo/` |
+| Vaishnavi | PERT network diagram and critical path | `sprint2/vaishnavi/pert/` |
+| Kalyan | EVM and COCOMO II | `sprint2/kalyan/` and relevant Sprint 3 measurement evidence |
+| Chethan | Sprint burndown and team velocity | `sprint3/burndown/` and `docs/measurement/velocity/` |
 
-The six documents have been added to PR #39, titled **Add CMMI Level 2 PP, PMC and CM Documentation**.
+The detailed calculations and assumptions are maintained in the corresponding evidence files and are not replaced by this summary.
 
-PR #39 is open and awaiting review. The documents must not be described as merged into the main branch until the pull request has been approved and merged.
+## 7. Implementation and Testing Progress
 
-### 4.4 Sprint 2 Burndown Monitoring
+All three sprints' assigned implementation and testing work was completed. Individual test evidence remains separate from shared team testing evidence.
 
-The initial planned Sprint 2 workload is 35 story points.
+The team-level testing record is maintained in:
 
-Remaining story points should be recorded regularly during the sprint using actual completed and accepted user-story progress.
+- `team_testing/FINAL_TESTING_EVIDENCE.md`
+- `team_testing/results/`
+- `team_testing/white_box/`
+- `team_testing/symbolic_execution/`
+- `team_testing/concolic_testing/`
 
-The following table is intended for actual daily records. Values must be updated from verified sprint activity.
+The integrated application is maintained at `src/main.py`.
 
-| Date | Initial Story Points | Completed Story Points | Remaining Story Points | Notes |
-|---|---:|---:|---:|---|
-| 24 November 2026 | 35 | To be recorded | To be recorded | Sprint start |
-| Subsequent dates | | | | Update using actual progress |
-| 14 December 2026 | | | | Sprint review |
+The integrated application regression record reports 416 tests passed with no failures or errors at repository commit `bb3add1` on 15 December 2026. This is a historical regression run and must not be described as a test run at the later commit `c4b8536`.
 
-The remaining story points are calculated as:
+Shashank's subsequent Sprint 3 test execution is recorded separately as 11/11 passed in his individual Sprint 3 evidence. It is not added to the earlier 416-test execution as though both were one test run.
 
-**Remaining Story Points = Initial Sprint Story Points − Completed Story Points**
+Individual implementation and testing records are retained in the respective member folders:
 
-Any approved scope changes must be recorded separately and reflected in the burndown calculations.
+- `sprint1/`
+- `sprint2/`
+- `sprint3/`
 
-### 4.5 Sprint 2 Velocity
+The team testing summary does not combine individual test totals with shared team test results.
 
-Sprint 2 planned workload is 35 story points.
+## 8. Repository and Change Monitoring
 
-Actual velocity will be calculated at the end of the sprint using the estimates of completed and accepted user stories.
+Project changes and integration progress were monitored through repository commits, branches and pull requests.
 
-| Measure | Value |
-|---|---|
-| Planned story points | 35 |
-| Completed story points | Pending |
-| Actual velocity | Pending |
+Relevant integration and completion records include:
 
-## 5. Implementation Monitoring
+- PR #80 – Sprint 3 review and retrospective.
+- PR #81 – shared application and defect fixes.
+- PR #82 – Chethan's Sprint 3 implementation.
+- PR #85 – Shashank's Sprint 3 implementation.
+- PR #86 – updates to PERT and COCOMO I evidence.
 
-Implementation progress is monitored through:
+The latest recorded repository update relevant to this review is commit `c4b8536`, which organised Shashank's Sprint 3 evidence and updated the team regression record.
 
-- Assigned GitHub Issues.
-- User-story acceptance criteria.
-- Feature branches.
-- Git commits.
-- Pull requests.
-- Code reviews.
-- Integration checks.
+The integrated application path is `src/main.py`.
 
-Each member is responsible for implementing their allocated user stories and providing relevant implementation evidence.
+## 9. Monitoring Limitations and Evidence Qualifications
 
-A story is treated as complete only when its implementation has been checked against the acceptance criteria and the required evidence is available.
+The following limitations are recorded to maintain accuracy and traceability:
 
-## 6. Testing Monitoring
+1. Historical daily actual burndown values were not retained for Sprint 1 and Sprint 2.
+2. Sprint 3 burndown evidence records the initial and final checkpoints; intermediate daily actual values were not retained.
+3. The integrated 416-test regression execution relates to commit `bb3add1` on 15 December 2026. It is not evidence of a new 416-test run at commit `c4b8536`.
+4. Shashank's 11/11 Sprint 3 test execution is a separate individual test record.
+5. Individual test results and shared team test results are maintained separately and must not be added together as one test execution.
+6. Estimation and measurement results should be interpreted using the assumptions and limitations recorded in their respective evidence files.
 
-Testing progress is monitored through test cases, test execution results and code coverage reports.
+No missing historical daily burndown values have been fabricated or reconstructed.
 
-The team is required to demonstrate:
+## 10. Review Outcome
 
-- Black-box specification-based testing.
-- Black-box random-based testing.
-- White-box testing.
-- Symbolic execution.
-- Concolic testing.
-- Requirement-to-test traceability.
-- Test pass rates and code coverage.
+The available evidence records the team's planned scope, completion of all 40 user stories and 109 story points, sprint-level progress, three-sprint velocity, assigned monitoring and estimation contributions, implementation and testing status, and repository integration history.
 
-The assignment targets at least 85% test pass rate and 85% average code coverage for the relevant assessment criteria.
+The monitoring evidence includes contributions from all four team members while preserving the distinction between team-level records and individual evidence.
 
-Actual results must be taken from test execution and coverage reports. Planned tests must not be reported as completed tests.
-
-## 7. Risk and Corrective Action Records
-
-The team monitors project risks and takes corrective action where necessary.
-
-| Risk | Monitoring Method | Corrective Action |
-|---|---|---|
-| Implementation delays | GitHub issue status and sprint reviews | Review workload and resolve blockers |
-| Unclear acceptance criteria | Requirements and issue review | Clarify requirements with the team |
-| Integration problems | Pull requests and integration tests | Review and fix integration defects |
-| Missing testing evidence | Test reports and coverage records | Add missing tests and evidence |
-| Incomplete project documentation | Documentation issue tracking | Update and review the required documents |
-| Uneven workload | Story allocation and point totals | Discuss workload balancing |
-
-Corrective actions should be recorded with dates and supporting evidence when they occur.
-
-## 8. Sprint Review and Retrospective Records
-
-Sprint reviews are used to assess completed work, remaining activities and issues affecting project progress.
-
-The review should record:
-
-- Completed user stories.
-- Incomplete user stories.
-- Actual story points completed.
-- Testing results.
-- Identified risks and blockers.
-- Corrective actions.
-- Improvements for the next sprint.
-
-Meeting minutes, GitHub activity and review records provide supporting evidence.
-
-## 9. Supporting GitHub References
-
-The following repository records support project monitoring:
-
-| Evidence | Reference |
-|---|---|
-| Project repository | Software Bug Tracking and Reporting Tool GitHub repository |
-| Sprint 1 milestone | Sprint 1 milestone |
-| Sprint 2 milestone | Sprint 2 milestone |
-| Scrum Board | CO7095 Scrum Board |
-| Sprint 1 Requirements Management PR | PR #18 |
-| Sprint 1 repository setup PR | PR #15 |
-| Sprint 1 CMMI folder setup PR | PR #16 |
-| Sprint 2 activity tracking | GitHub Issues #19–#38 |
-| Sprint 2 CMMI documentation PR | PR #39 (open, awaiting review) |
-
-Relevant links and screenshots should be added to the final evidence package.
-
-## 10. Evidence Limitations
-
-The following limitations are acknowledged:
-
-1. Daily Sprint 1 burndown records were not maintained.
-2. Sprint 1 actual velocity requires verification against completed and accepted software user stories.
-3. Sprint 2 is ongoing, so its final velocity and completion figures are not yet available.
-4. Sprint 2 daily burndown values must be based on actual recorded progress.
-5. Sprint 3 monitoring evidence will be added during the final sprint.
-6. Implementation and testing completion must be supported by actual commits, pull requests, test results and coverage reports.
-7. PR #39 is still open, so its documentation has not yet been merged into the main branch.
-
-These limitations are recorded to ensure that project monitoring evidence accurately represents the work performed.
-
-## 11. Conclusion
-
-The project uses GitHub Issues, milestones, the Scrum Board, commits, pull requests, burndown tracking, velocity calculations and testing records to monitor progress.
-
-Sprint 1 milestone completion is supported by its closed milestone and associated GitHub records. However, the milestone closure does not independently establish the completion of all planned software user stories or the actual Sprint 1 velocity.
-
-Sprint 2 monitoring is ongoing. Its planned workload is 35 story points, and its burndown and velocity records will be updated using verified progress. Sprint 3 evidence will be added as development progresses.
-
-This evidence supports the CMMI Level 2 Project Monitoring and Control process area by documenting the team's approach to monitoring project progress, identifying issues and managing corrective actions.
+**Review status:** Team monitoring evidence updated and reviewed on 18 December 2026.

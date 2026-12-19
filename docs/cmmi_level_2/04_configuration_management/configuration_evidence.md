@@ -1,152 +1,176 @@
-
 # Configuration Management – Supporting Evidence
+
+**Project:** Software Bug Tracking and Reporting Tool  
+**Module:** CO7095 – Software Measurement and Quality Assurance  
+**Framework:** CMMI-DEV v1.3 – Maturity Level 2  
+**Process Area:** Configuration Management (CM)  
+**Last updated:** 19 December 2026
 
 ## 1. Purpose
 
-This document records the evidence supporting Configuration Management practices followed during the development of the Software Bug Tracking and Reporting Tool.
+This document records the evidence supporting Configuration Management (CM) practices followed during development of the Software Bug Tracking and Reporting Tool.
 
-The evidence is based on the GitHub repository, branches, commits, pull requests, issues and project documentation.
+Configuration Management establishes and maintains the integrity of project work products through configuration identification, version control, change control, status accounting and configuration verification.
 
-Only verified activities are recorded as completed. Proposed, ongoing and pending activities are identified separately.
+Evidence is drawn from Git repository history, branches, commits, pull requests, issues and project documentation. Verified activities are distinguished from limitations and items requiring final verification.
 
 ## 2. Repository Information
 
 | Item | Details |
 |---|---|
 | Project | Software Bug Tracking and Reporting Tool |
-| Version Control System | Git |
-| Repository Hosting | GitHub |
-| Repository | [Software Bug Tracking and Reporting Tool](https://github.com/chethanhb31052001/Software_Bug_Tracking_-_Reporting_tool) |
-| Main Development Branch | `main` |
-| Local Development Environment | PyCharm |
-| Programming Language | Python |
+| Version control | Git |
+| Repository hosting | GitHub |
+| Repository | https://github.com/chethanhb31052001/Software_Bug_Tracking_-_Reporting_tool |
+| Main branch | `main` |
+| Latest recorded commit | `c4b8536` |
+| Earlier reviewed application baseline | `bb3add1` |
+| Remote tracking branch | `origin/main` |
+| Development environment | Windows, PowerShell and PyCharm |
+| Programming language | Python |
 
-The GitHub repository acts as the central location for project source code, tests and documentation.
+The earlier reviewed application baseline was `bb3add1`. Subsequent repository work was pushed to `main` in commit `c4b8536`, which records the organisation of Shashank's Sprint 3 evidence and the update to the team regression record.
+
+The earlier equality of local `main` and `origin/main` at `bb3add1` must not be treated as the current branch position after subsequent commits.
 
 ## 3. Configuration Item Identification
 
-The project repository contains the following configuration items:
+The project treats the following artefacts as configuration items:
 
-| Configuration Item | Repository Location | Purpose |
+| Configuration item | Repository location or record | Purpose |
 |---|---|---|
-| Application source code | `src/` | Backend application implementation |
-| Test packages | `tests/` | Test cases and testing evidence |
-| Project documentation | `docs/` | Project documentation and assessment evidence |
-| Requirements | `USER_REQUIREMENTS.md` | User stories and acceptance criteria |
-| Project instructions | `README.md` | Setup and execution information |
-| CMMI documentation | `docs/cmmi_level_2/` | CMMI process-area documentation |
-| Dependency configuration | Project configuration files | Python environment and dependencies |
+| Application source code | `src/` and sprint implementation directories | Application functionality |
+| Test packages | `tests/` and sprint-specific test directories | Unit, integration and acceptance testing |
+| Requirements | `USER_REQUIREMENTS.md` and related records | User stories and acceptance criteria |
+| Project documentation | `README.md` and `docs/` | Project instructions and records |
+| CMMI documentation | `docs/cmmi_level_2/` | Process-area documentation and evidence |
+| Measurement evidence | `docs/measurement/` and sprint evidence directories | Quality and project measurement records |
+| Dependencies and settings | Project configuration files | Environment and dependency management |
+| Repository history | Git commits and branches | Version and change traceability |
+| Change records | GitHub Issues and pull requests | Work assignment, review and integration history |
 
-These items are maintained under Git version control.
+Configuration items are maintained in the repository where tracked by Git. Local untracked files are not automatically part of the committed configuration baseline.
 
-## 4. Branch Management Evidence
+## 4. Repository and Branch Management
 
-The team uses branches to separate development and documentation activities.
+GitHub is used as the central repository for shared project work. Branches separate development and documentation changes before integration into the main branch.
 
-Examples of project branches include:
+### 4.1 Branch management evidence
 
-| Branch | Purpose |
-|---|---|
-| `main` | Main project branch |
-| `S1-10` | Sprint 1 repository setup activity |
-| `cmmi-level-2-process-area-documentation` | CMMI documentation work |
-
-The existence and current status of branches can be verified through the GitHub repository's Branches page or by using Git commands.
-
-Additional branches are maintained for individual user-story implementation and testing activities where required.
-
-The branch list should be reviewed to confirm that the required user-story branches exist and are associated with their relevant GitHub Issues.
-
-All required user-story branches should remain available after merging, in accordance with the assignment instructions.
-
-## 5. Commit Management Evidence
-
-Git commit history records changes made to project files.
-
-Commit records provide:
-
-- Contributor information.
-- Commit date and time.
-- Commit message.
-- Files changed.
-- Change history.
-
-Example local verification commands:
+Branch information has previously been inspected using:
 
 ```powershell
-git log --oneline --all
-git status
 git branch -a
+git branch -vv
 ```
 
-These commands help verify repository history, working-tree status and available local and remote branches.
+The recorded branch information included:
 
-Commit history provides traceability for modifications made by individual contributors.
+- `main`
+- `cmmi-level-2-process-area-documentation`
+- `10-s1-10-repo-skeleton-and-test-package-folders`
+- `12-s1-12-cmmi-evidence-folder`
+- `sprint3-chethan-implementation`
+- `backup-before-sync-1283732`
+- `backup/sprint1-pr-before-conflict-resolution`
 
-## 6. Pull Request Evidence
+The remote branch listing also included `KalyanKolapalli-patch-1`, `shashank-sprint1-sprint2`, `sprint2-kalyan-evidence` and `sprint2-chethan-ur06-09-10`.
 
-Pull requests are used to review and integrate proposed changes.
+These names are historical inspection evidence, not confirmation that every branch remains available in the latest repository state.
 
-The following pull requests provide evidence of repository and documentation activities:
+### 4.2 Branch management limitations
 
-| Pull Request | Activity | Status |
+Branch commands establish branch names and configured upstream relationships at the time of inspection. They do not establish that every historical user-story branch required by the assignment remains available.
+
+The current branch list should be checked against assignment requirements before submission. GitHub branch protection, mandatory approvals and status checks also require verification in the GitHub repository settings; local Git branch output does not establish whether these controls were enabled.
+
+## 5. Commit and Version Control Evidence
+
+Git records the history of changes to tracked repository files.
+
+The following commands were used during configuration reviews:
+
+```powershell
+git log --oneline --decorate -15
+git branch -a
+git branch -vv
+git status --short
+```
+
+The repository history provides:
+
+- Contributor and commit identification.
+- Commit messages describing changes.
+- Change history for tracked files.
+- Links between implementation work and pull-request integration.
+- A means of comparing versions of project artefacts.
+
+The latest recorded commit is `c4b8536`. The earlier application integration baseline `bb3add1` remains relevant to the historical regression evidence recorded against that baseline.
+
+Commit history supports change traceability. A commit alone does not demonstrate that a requirement has passed acceptance testing.
+
+## 6. Pull Request and Integration Evidence
+
+Pull requests are used to propose, review and integrate changes into the shared repository.
+
+| Pull request | Activity | Recorded status |
 |---|---|---|
 | PR #15 | Repository skeleton and test package structure | Merged |
 | PR #16 | CMMI evidence folder setup | Merged |
 | PR #18 | Requirements Management documentation | Merged |
-| PR #39 | CMMI Project Planning, Project Monitoring and Control, and Configuration Management documentation | Open – awaiting review |
+| PR #39 | CMMI process-area documentation changes | Merged |
+| PR #42 | Chethan Sprint 1 implementation and evidence | Merged |
+| PR #43 | Chethan Sprint 2 implementation and evidence | Merged |
+| PR #80 | Sprint 3 review and retrospective | Merged |
+| PR #81 | Shared application and defect fixes | Merged |
+| PR #82 | Chethan Sprint 3 implementation and evidence | Merged |
+| PR #85 | Shashank Sprint 3 implementation and evidence | Merged |
+| PR #86 | PERT and COCOMO I evidence updates | Merged |
 
-PR #39 contains six CMMI documentation files covering Project Planning (PP), Project Monitoring and Control (PMC), and Configuration Management (CM).
+PR #39 was previously recorded as open in an earlier evidence document. Its status was subsequently updated to merged, with merge commit `eca8d25`.
 
-The pull request is intended for review before integration into the main branch.
+PRs #42, #43 and #82 provide integration evidence for Chethan's individual Sprint 1, Sprint 2 and Sprint 3 implementation and testing contributions.
 
-The pull request history provides evidence of proposed changes, file modifications and, where applicable, integration into the main branch.
+PR #81 records shared application and defect-fix integration. PR #80 records Sprint 3 review and retrospective work. PR #85 and PR #86 provide further evidence of Shashank's Sprint 3 and estimation-documentation work.
 
-An open pull request demonstrates that changes have been submitted for review. It does not demonstrate that those changes have already been merged.
+The latest recorded commit `c4b8536` follows the earlier `bb3add1` application baseline.
+
+A merged pull request demonstrates that its proposed changes were integrated into the target branch. It does not, by itself, prove that every associated requirement was accepted or that all tests passed.
 
 ## 7. Change Control Evidence
 
 Changes to project files are managed using GitHub Issues, branches, commits and pull requests.
 
-Examples of change-control records include:
+The change-control process uses:
 
-- GitHub Issue descriptions and assignments.
-- Branches associated with development activities.
-- Commit messages describing modifications.
-- Pull request descriptions and review comments.
-- Merge records showing integration into the target branch.
+- GitHub Issue descriptions and assignments to record planned work.
+- Branches to separate development activities.
+- Commits to record changes to tracked files.
+- Pull requests to propose changes for integration.
+- Review comments and change requests where applicable.
+- Merge records to identify integration into the target branch.
 
-For example, Requirements Management documentation was submitted through PR #18 and merged into the main branch.
+Examples include PR #18 for Requirements Management documentation, PR #39 for CMMI process-area documentation, PRs #42 and #43 for Chethan's earlier sprint contributions, and PRs #80, #81, #82, #85 and #86 for Sprint 3 and supporting evidence activities.
 
-The pull request included changes to requirements documentation and CMMI evidence.
-
-PR #39 provides a current example of the team's documentation change-control process. It remains open while the proposed changes are reviewed.
+These records support change traceability across the three sprints. Significant changes should remain linked to relevant issues, implementation records, tests and review outcomes where those records are available.
 
 ## 8. Repository Structure Verification
 
-The repository structure is reviewed to ensure that project artefacts are organised correctly.
-
-The CMMI documentation structure is:
+The CMMI documentation is organised under:
 
 ```text
 docs/
 └── cmmi_level_2/
     ├── README.md
     ├── 01_requirements_management/
-    │   └── requirements_management.md
     ├── 02_project_monitoring_and_control/
-    │   ├── project_monitoring_and_control.md
-    │   └── monitoring_evidence.md
     ├── 03_project_planning/
-    │   ├── project_planning.md
-    │   └── planning_evidence.md
     ├── 04_configuration_management/
-    │   ├── configuration_management.md
-    │   └── configuration_evidence.md
     ├── 05_measurement_and_analysis/
-    ├── 06_process_and_product_quality_assurance/
-    └── 07_final_audit/
+    └── 06_process_and_product_quality_assurance/
 ```
+
+The final audit document is maintained separately at the `docs/cmmi_level_2/` level rather than assuming that a `07_final_audit/` directory exists.
 
 The structure can be checked using:
 
@@ -154,66 +178,81 @@ The structure can be checked using:
 tree docs\cmmi_level_2 /F
 ```
 
-This helps verify that the CMMI documents are stored in their intended locations.
+This helps identify missing, duplicated or misplaced documentation and supports verification of the final submission structure.
 
-The repository structure should be checked against the actual files before the final evidence package is submitted.
+## 9. Configuration Verification and Working-Tree Status
 
-## 9. Configuration Verification Activities
+Configuration verification includes reviewing:
 
-The team checks configuration integrity by reviewing:
-
-- Repository contents.
-- Branch names and branch history.
-- Commit records.
-- Pull request changes.
-- Merge status.
+- Repository contents and directory structure.
+- Branch names and upstream relationships.
+- Commit history and merge records.
+- Pull-request changes and integration status.
 - GitHub Issue associations.
 - Documentation consistency.
 - Test files and project configuration.
+- Local modifications and untracked files.
 
-A clean Git working tree can be checked using:
+The working-tree state can be inspected using:
 
 ```powershell
-git status
+git status --short
 ```
 
-The team also reviews changes before committing and pushing them to the remote repository.
+An earlier inspection identified modified documentation and untracked files, including `main.py`, `test_main.py` and `markdown_backup_before_encoding_fix/`.
 
-Configuration verification should confirm that approved changes are present in the correct target branch and that the relevant branches and records are retained.
+That earlier output is historical evidence and does not establish the current working-tree state. The current status must be inspected before submission.
 
-## 10. Sprint-wise Configuration Management Evidence
+Modified and untracked files should be reviewed individually. Intended project evidence should be preserved, while unrelated local files should not be included automatically in the committed submission. A clean working tree is not claimed by this document.
 
-| Sprint | Configuration Activities | Evidence |
+GitHub branch protection, mandatory approvals and status checks also remain unverified unless confirmed directly through the repository settings.
+
+## 10. Sprint-wise Team Configuration Management Evidence
+
+Configuration Management activities were performed throughout all three project sprints.
+
+| Sprint | Team activities | Supporting evidence |
 |---|---|---|
-| Sprint 1 | Initial repository structure and test package setup | PR #15 |
-| Sprint 1 | CMMI evidence folder setup | PR #16 |
-| Sprint 1 | Requirements Management documentation | PR #18 |
-| Sprint 2 | CMMI PP, PMC and CM documentation | Branch `cmmi-level-2-process-area-documentation`; PR #39 (open, awaiting review) |
-| Sprint 2 | Implementation and testing changes | To be updated with actual commits and pull requests |
-| Sprint 3 | Final integration and repository verification | To be updated during Sprint 3 |
+| Sprint 1 | Initial repository structure, test package organisation, requirements documentation, implementation, testing and integration | PRs #15, #16, #18 and #42, together with other members' implementation and testing records |
+| Sprint 2 | Continued implementation and testing, CMMI process documentation, change integration and individual contribution evidence | PR #39, PR #43 and relevant team implementation, testing and repository records |
+| Sprint 3 | Continued implementation, shared application integration, defect correction, testing, review, retrospective and individual contribution evidence | PRs #80, #81, #82, #85 and #86, together with other team members' implementation and testing records |
 
-The table records completed repository activities and identifies further evidence that must be added as development continues.
+This is team-level Configuration Management evidence. Individual pull requests identify particular contributions and should not be interpreted as the complete record of the team's work.
 
-## 11. Evidence Limitations and Status
+## 11. Team Roles and Individual Contributions
 
-The repository and its history provide evidence of configuration management activities completed during Sprint 1.
+Configuration Management and the CMMI documentation apply to the whole project team. Each member contributed according to their assigned project responsibilities.
 
-During Sprint 2, the team prepared CMMI Project Planning, Project Monitoring and Control, and Configuration Management documentation in the branch:
+| Team member | Responsibilities and supporting contributions |
+|---|---|
+| Chethan | Assigned Sprint 1, Sprint 2 and Sprint 3 implementation and testing; CMMI Level 2 documentation audit; sprint burndown charts; team velocity evidence. Individual implementation evidence includes PRs #42, #43 and #82. |
+| Shashank | Assigned implementation and testing; PERT time calculations; COCOMO I estimation evidence. Supporting updates include PRs #85 and #86. |
+| Vaishnavi | Assigned implementation and testing; PERT network diagram and critical-path evidence. |
+| Kalyan | Assigned backend implementation and testing; Earned Value Management evidence; COCOMO II estimation evidence. |
 
-`cmmi-level-2-process-area-documentation`
+Individual responsibilities are distinct from shared team activities. The team's CMMI process documentation, project monitoring, configuration control and quality assurance cover the combined work of all four members.
 
-These six documentation files have been submitted through PR #39 for review before merging into the main branch.
+Individual implementation and testing evidence should be traced to the relevant user stories, code paths, commits, pull requests and test records. Team-level evidence should not be attributed exclusively to one member.
 
-At the time of this evidence record, PR #39 is open and awaiting review. Its changes must not be treated as merged until the pull request is approved and merged.
+## 12. Configuration Management Review Limitations
 
-Further implementation, testing, review and integration records will be added as the project progresses.
+The available Git and GitHub records provide evidence of version control, repository organisation, change integration and project history.
 
-A branch existing locally or remotely does not by itself prove that its changes have been reviewed or merged.
+The following points must be treated as verification limitations rather than assumed completed controls:
 
-## 12. Conclusion
+| Area | Evidence limitation |
+|---|---|
+| Historical branches | Earlier branch listings do not establish the current availability of every required branch. |
+| Repository protection | Local Git commands do not establish whether GitHub branch protection or mandatory reviews were enabled. |
+| Pull-request review | A merged status does not independently establish the content or completeness of review activity. |
+| Issue traceability | Commit and pull-request records do not automatically establish complete Issue-to-requirement traceability. |
+| Working-tree status | Earlier modified and untracked files do not establish the current working-tree state. |
+| Final configuration baseline | The final submitted repository state must be identified and checked before submission. |
 
-Git and GitHub provide the mechanisms used by the team to manage project configuration items and control changes.
+These limitations should be reported accurately. They should not be described as completed verification unless supporting evidence is available.
 
-Repository structure, branches, commit history, pull requests and issue records provide supporting evidence for configuration identification, version control, change management and verification.
+## 13. Conclusion
 
-These practices support the CMMI Level 2 Configuration Management process area.
+Git and GitHub provide the mechanisms used by the team to identify configuration items, manage versions, control changes and maintain repository history.
+
+The repository structure, branches, commits, pull requests and issue records provide supporting evidence of Configuration Management activities across all three sprints and contributions from all four team members.

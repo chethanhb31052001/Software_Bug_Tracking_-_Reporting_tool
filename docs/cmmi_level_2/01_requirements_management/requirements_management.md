@@ -1,238 +1,223 @@
+﻿# Requirements Management (REQM)
 
-# Requirements Management (REQM)
+**Project:** Software Bug Tracking and Reporting Tool  
+**Module:** CO7095 – Software Measurement and Quality Assurance  
+**Framework:** CMMI-DEV v1.3 – Maturity Level 2  
+**Process Area:** Requirements Management (REQM)  
+**Review date:** 18 December 2026
 
 ## 1. Purpose
 
-This document records how requirements are identified, documented, assigned, tracked, reviewed and controlled throughout the Software Bug Tracking and Reporting Tool project.
+This document describes the requirements management practices followed by the four-member team during development of the Software Bug Tracking and Reporting Tool.
 
-The purpose is to maintain clear traceability between user requirements, development activities and testing evidence.
+The purpose is to establish and maintain an agreed understanding of project requirements, allocate ownership, manage changes and maintain traceability between requirements, implementation and testing evidence.
+
+The process supports the CMMI-DEV v1.3 Requirements Management process area. This documentation is an internal academic project record and does not claim formal CMMI certification or appraisal.
 
 ## 2. Requirements Identification
 
-The project requirements are based on:
+The project requirements are documented in the repository's `USER_REQUIREMENTS.md` file.
 
-- The CO7095 coursework assignment brief.
-- Team discussions and agreed project scope.
-- The project's 40 user stories, identified as UR01–UR40.
+The requirements baseline contains:
 
-The user stories cover the expected functionality of the Software Bug Tracking and Reporting Tool and its intended user roles.
+- 40 identified user requirements.
+- Requirement identifiers UR01–UR40.
+- Three development sprints.
+- Four team members.
+- Defined story ownership and sprint allocations.
+- Associated descriptions and acceptance criteria.
 
-The detailed user story descriptions and acceptance criteria are maintained in the project's `USER_REQUIREMENTS.md` document.
+The requirements are used as the basis for sprint planning, implementation, testing and project monitoring.
 
-## 3. Requirements Documentation
+## 3. Requirements Baseline
 
-Each user story is identified using a unique requirement ID (UR01–UR40).
+The approved project baseline is:
 
-The requirements record includes:
+| Sprint | Requirements / User Stories | Planned Story Points | Completion |
+|---|---:|---:|---|
+| Sprint 1 | 14 | 34 | Completed |
+| Sprint 2 | 13 | 35 | Completed |
+| Sprint 3 | 13 | 40 | Completed |
+| **Total** | **40** | **109** | **Completed** |
 
-- Requirement ID.
-- User story description.
-- Acceptance criteria.
-- Assigned team member.
-- Planned sprint.
-- Story point estimate.
-- Current implementation status.
-- Related development and testing evidence.
+The baseline is maintained in `USER_REQUIREMENTS.md` and supported by sprint planning and project monitoring records.
 
-Story point estimates are subject to team Planning Poker. Suggested estimates must not be treated as final agreed estimates until the team completes and records its votes.
+Changes to requirements or scope must be recorded rather than silently changing the agreed baseline.
 
 ## 4. Requirements Ownership and Sprint Allocation
 
-The team has agreed the following allocation of all 40 user stories across three sprints.
+Requirements were allocated across the four team members.
 
-### Sprint 1
+### 4.1 Sprint 1
 
-| Owner | User Story IDs |
+| Team member | Assigned requirements |
 |---|---|
 | Chethan | UR01, UR04, UR05 |
 | Shashank | UR02, UR08, UR11 |
 | Vaishnavi | UR03, UR07, UR12 |
 | Kalyan | UR14, UR18, UR20, UR21, UR22 |
 
-### Sprint 2
+### 4.2 Sprint 2
 
-| Owner | User Story IDs |
+| Team member | Assigned requirements |
 |---|---|
 | Chethan | UR06, UR09, UR10 |
 | Shashank | UR15, UR16, UR19 |
 | Vaishnavi | UR17, UR33, UR35 |
 | Kalyan | UR23, UR24, UR25, UR26 |
 
-### Sprint 3
+### 4.3 Sprint 3
 
-| Owner | User Story IDs |
+| Team member | Assigned requirements |
 |---|---|
 | Chethan | UR13, UR32, UR37 |
 | Shashank | UR31, UR34, UR40 |
 | Vaishnavi | UR36, UR38, UR39 |
 | Kalyan | UR27, UR28, UR29, UR30 |
 
-This allocation covers all 40 user stories without duplicate or unassigned requirement IDs.
+Each member is responsible for providing implementation and testing evidence for their assigned requirements.
 
-The allocation identifies responsibility for the user stories. It does not, by itself, establish that every allocated story has been implemented or verified.
+Individual contributions are maintained in the respective member's sprint evidence. Shared application and team-level evidence are maintained separately.
 
 ## 5. Requirements Tracking
 
-Requirements are planned and monitored through the project's GitHub repository, issues and Scrum board.
+Requirements progress was monitored using the team's project tracking records, sprint allocations, GitHub Issues, implementation branches, pull requests and testing evidence.
 
-The team uses the following records to monitor requirements:
+The team used the following practices:
 
-- GitHub issues for individual tasks and responsibilities.
-- Sprint milestones to identify planned sprint work.
-- Project board status to monitor progress.
-- Pull requests and commits to record development changes.
-- Test records to provide evidence of verification.
+- Allocate requirements to a responsible team member.
+- Associate requirements with the planned sprint.
+- Track implementation through assigned work and repository changes.
+- Review changes through pull requests.
+- Check functionality against the relevant acceptance criteria.
+- Maintain associated testing and execution evidence.
+- Record defects and corrective changes where identified.
 
-Requirement status should reflect actual project progress and must be updated when implementation or testing changes.
+All 40 planned user stories were completed across the three sprints, representing 109 completed story points.
+
+Completion of a user story does not automatically imply that every possible behaviour has been independently verified. Testing claims must be supported by the corresponding test records.
 
 ## 6. Requirements Change Management
 
-Any proposed change to an existing requirement should follow this process:
+Requirements and related implementation changes are controlled through the project's Git and GitHub workflow.
 
-1. Record the proposed change and the affected requirement ID.
-2. Discuss the change with the team.
-3. Review its impact on scope, implementation, sprint allocation and testing.
-4. Record the team's decision.
-5. Update the relevant user story, acceptance criteria and project documentation if approved.
-6. Update related GitHub issues and traceability records.
+The team uses:
 
-Changes should be documented so that the team can identify what changed and why.
+- GitHub Issues to record and track assigned work.
+- Development branches to isolate changes.
+- Git commits to maintain change history.
+- Pull requests to propose and review changes.
+- Integration and regression testing to check changes against existing functionality.
+
+Changes affecting requirements, acceptance criteria or implementation must be reflected in the relevant project records.
+
+The repository history and pull requests provide supporting evidence of changes made during development.
 
 ## 7. Requirements Traceability
 
-Each requirement should be traceable through the following stages:
+Requirements traceability connects each requirement to its assigned owner, implementation evidence and relevant testing evidence.
 
-| Traceability Stage | Evidence |
+The main traceability sources are:
+
+| Traceability item | Evidence location |
 |---|---|
-| Requirement identification | User story ID (UR01–UR40) |
-| Planning | Assigned owner and sprint allocation |
-| Development | Related implementation files, commits and pull requests |
-| Testing | Related test cases and test results |
-| Verification | Evidence that acceptance criteria have been checked |
+| Requirement identifier and description | `USER_REQUIREMENTS.md` |
+| Sprint and member allocation | `USER_REQUIREMENTS.md` and sprint planning records |
+| Shared application implementation | `src/main.py` |
+| Individual implementation | Relevant member and sprint implementation folders |
+| Individual testing | Relevant member and sprint testing evidence |
+| Shared team testing | `team_testing/` |
+| Integration and regression testing | Sprint integration and regression evidence |
+| Change history | Git commits and GitHub pull requests |
 
-The mapping between individual requirements, implemented functions and test cases must be completed and verified against the actual code and testing records.
+The implementation and test evidence must be interpreted according to its actual scope. Shared application tests and individual member tests are separate evidence sources.
 
-No requirement should be marked as fully implemented or verified without supporting evidence.
+The implementation and testing traceability records identify the relevant team member, implementation code path, test file and corresponding test functions for the features covered by the available evidence. Traceability claims are limited to identifiable implementation and test records.
 
-## 8. Supporting Evidence
+## 8. Implementation and Testing Evidence Review
 
-The following project records are used as REQM evidence:
+The project implementation is maintained in the GitHub repository.
 
-- Coursework assignment brief.
-- `USER_REQUIREMENTS.md`.
-- Sprint planning and allocation records.
-- GitHub issues and milestones.
-- GitHub Scrum board.
-- Team discussions and requirement change records.
-- Source code, commits and pull requests.
-- Test cases and test results.
+The integrated application is located at:
 
-Evidence should be linked to the relevant requirement wherever possible.
+`src/main.py`
 
-## 9. Implementation Evidence Review
+Individual implementation work is also retained in the respective sprint and member evidence folders.
 
-The implementation source code supplied by the back-end developer was inspected to identify the relationship between requirements and application functionality.
+The review distinguishes shared application functionality from individual implementation modules and does not attribute one member's work to another.
 
-The inspected implementation is currently maintained separately from the team's main GitHub repository. Therefore, the findings in this section represent preliminary source-code inspection evidence and do not confirm integration into the project repository or completion of the corresponding sprint deliverables.
+### 8.1 Integrated application evidence
 
-### 9.1 Bug Report Requirements
+The integrated application regression record reports:
 
-The `create_bug()` function was inspected.
+| Measure | Result |
+|---|---:|
+| Tests passed | 416 |
+| Failures | 0 |
+| Errors | 0 |
+| Repository commit | `bb3add1` |
+| Execution date | 15 December 2026 |
 
-| Requirement | Implementation Function | Evidence Identified | Status |
-|---|---|---|---|
-| UR14 | `create_bug()` | Validates and stores bug title and description. | Source code inspected; testing pending |
-| UR15 | `create_bug()` | Stores reproduction steps. | Source code inspected; testing pending |
-| UR16 | `create_bug()` | Stores expected and actual results. | Source code inspected; testing pending |
-| UR17 | `create_bug()` | Stores environment information. | Source code inspected; testing pending |
-| UR18 | `create_bug()` | Validates supported severity values. | Source code inspected; testing pending |
-| UR19 | `create_bug()` | Validates supported priority values. | Source code inspected; testing pending |
-| UR23 | `create_bug()` | Prevents duplicate open bug titles within a project. | Source code inspected; testing pending |
+This result represents the recorded integrated regression execution. It does not include later individual test executions.
 
-### 9.2 Access Control Evidence
+### 8.2 Individual implementation and testing evidence
 
-The `create_bug()` function checks the authentication token, token expiry and project membership before accepting a bug report.
+Each team member's implementation and testing records remain in their own sprint folders.
 
-This provides initial implementation evidence relevant to:
+The review considers the evidence according to the assigned requirements and the corresponding implementation and test records.
 
-- UR36 – Require authentication.
-- UR37 – Restrict project data to project members.
+Shashank's Sprint 3 testing record separately reports 11 tests passed. This execution occurred after the integrated 416-test regression run and is not added to that run's total.
 
-These requirements require further verification across all protected application routes and project-related operations.
+### 8.3 Testing evidence principles
 
-### 9.3 Evidence Limitations
+The following distinctions are maintained:
 
-The following limitations were identified during the review:
+- Individual testing results are not presented as shared team test totals.
+- Shared team testing results are not attributed to one individual.
+- Test execution totals are reported with their execution date and repository state.
+- Coverage figures are associated with the relevant test run.
+- Symbolic and concolic testing results are reported according to their documented scope.
+- Requirements without directly identifiable acceptance or test evidence must not be described as independently verified.
 
-- The inspected implementation is currently maintained in a separate folder and has not yet been integrated into the team's GitHub repository.
-- The team's initial `src` and `tests` Python files were found to be empty during inspection.
-- The supplied `TEST_EVIDENCE.md` reports 49 passing tests and 95% statement coverage. These results have not yet been independently reproduced, and the test suite has not yet been verified against the team's GitHub repository.
-- The implementation of each requirement must be checked against its complete acceptance criteria.
-- Requirements without identifiable implementation or test evidence must remain recorded as evidence gaps.
+## 9. Requirements Review and Evidence Limitations
 
-### 9.4 Bug Editing and Status Management Evidence
+The requirements review identified and corrected outdated statements in the earlier documentation.
 
-The inspected implementation provides initial source-code evidence for selected bug editing and status management requirements. These findings are preliminary and do not represent confirmation that the corresponding sprint deliverables have been completed or accepted.
+The following principles apply to the final requirements record:
 
-#### Bug Editing Evidence
+1. The integrated application is maintained in the project repository at `src/main.py`.
+2. The project has completed all 40 planned user stories and 109 planned story points.
+3. Implementation evidence includes both the shared application and individual member contributions.
+4. Individual and shared team testing records remain separate.
+5. The integrated 416-test regression result is retained as its own historical execution record.
+6. Shashank's later Sprint 3 test execution is recorded separately.
+7. A completed story is not automatically described as having every acceptance criterion independently verified.
+8. Requirement-to-code and requirement-to-test traceability is supported by identifiable implementation and test records.
 
-The `edit_bug()` function is associated with the following requirements:
+Historical test results are not replaced by later executions. Each result remains associated with its original execution context.
 
-| Requirement ID | Requirement | Implementation Evidence | Review Status |
-|---|---|---|---|
-| UR15 | Store reproduction steps | `edit_bug()` supports updating reproduction steps. | Source code inspected; testing pending |
-| UR16 | Store expected and actual results | `edit_bug()` supports updating expected and actual results. | Source code inspected; testing pending |
-| UR17 | Store environment details | `edit_bug()` supports updating environment information. | Source code inspected; testing pending |
-| UR18 | Validate severity | `edit_bug()` validates severity against supported values. | Source code inspected; testing pending |
-| UR19 | Validate priority | `edit_bug()` validates priority against supported values. | Source code inspected; testing pending |
-| UR22 | Edit bug details | `edit_bug()` supports updating permitted bug fields and rejects unsupported fields. | Source code inspected; testing pending |
-| UR36 | Require authentication | The function checks the bearer token and its expiry. | Source code inspected; testing pending |
-| UR37 | Restrict project access | The function checks project membership before allowing updates. | Source code inspected; testing pending |
-| UR38 | Validate input | The function checks field types, required title and description values, and supported severity and priority values. | Partial source-code evidence; testing pending |
-| UR39 | Prevent cross-project data access | The function retrieves the bug using both the bug ID and project ID. | Source code inspected; testing pending |
+## 10. Supporting Evidence
 
-The inspected function allows updates to title, description, reproduction steps, expected results, actual results, environment, severity and priority. It also checks that the bug belongs to the specified project.
+The following project records support Requirements Management:
 
-#### Bug Status Management Evidence
+- `USER_REQUIREMENTS.md`
+- `docs/cmmi_level_2/01_requirements_management/requirements_management.md`
+- `docs/cmmi_level_2/03_project_planning/project_planning.md`
+- `docs/cmmi_level_2/03_project_planning/planning_evidence.md`
+- `src/main.py`
+- Individual sprint implementation and testing evidence.
+- `team_testing/`
+- Sprint integration and regression evidence.
+- GitHub Issues, branches, commits and pull requests.
 
-The inspected `update_bug_status()` function provides initial implementation evidence for UR24 and UR25.
+These records provide evidence of requirements identification, ownership, allocation, implementation, testing and change tracking.
 
-| Requirement ID | Requirement | Implementation Evidence | Review Status |
-|---|---|---|---|
-| UR24 | Update bug status | The function accepts the supported statuses `new`, `in_progress`, `resolved` and `closed`, and rejects unsupported status values. | Source code inspected; testing pending |
-| UR25 | Maintain status history | When a bug's status changes, the previous status, new status and user ID are recorded in the `bug_status_history` table. No additional history entry is created when the status remains unchanged. | Source code inspected; testing pending |
+## 11. REQM Conclusion
 
-The status update function also checks authentication, token expiry, project membership and whether the bug belongs to the specified project.
+The project established a requirements baseline of 40 user stories and 109 story points, allocated across four team members and three development sprints.
 
-#### Evidence Limitations
+All planned user stories and story points were completed. Requirements were tracked through sprint allocation, GitHub work records, implementation changes, pull requests and testing evidence.
 
-The above findings are based on source-code inspection of the implementation supplied for review. They do not independently confirm successful test execution or complete satisfaction of the requirements' acceptance criteria.
+The updated documentation distinguishes individual contributions from shared team evidence and records the actual integrated regression result separately from later individual testing executions.
 
-Integration with the team's GitHub repository and further test verification remain pending.
-
-### 9.5 Requirements Requiring Further Verification
-
-The following requirements have not yet been fully mapped to verified implementation and test evidence:
-
-| Requirement Group | Requirements | Further Evidence Required |
-|---|---|---|
-| User registration and authentication | UR01, UR02, UR03, UR06 | Verify registration, login, logout and password protection. |
-| User profiles | UR04, UR05 | Verify profile retrieval and profile updates. |
-| Project management | UR07, UR08, UR09, UR10, UR11, UR12, UR13 | Inspect project creation, retrieval, listing, updates and membership functions. |
-| Bug reporting and workflow | UR20, UR21, UR26, UR27, UR28, UR29, UR30 | Inspect remaining bug retrieval, listing, assignment and comment functions; verify all related acceptance criteria and tests. |
-| Search and reporting | UR31, UR32, UR33, UR34, UR35 | Inspect search filters, summary reports and CSV export. |
-| Access control and validation | UR36, UR37, UR38, UR39, UR40 | Verify protected routes, project isolation, input validation and administrative functionality. |
-
-This table identifies outstanding verification work. It does not mean that all listed requirements are unimplemented. Some requirements have preliminary source-code evidence, but complete acceptance-criteria and test verification are still required.
-
-## 10. REQM Conclusion
-
-Requirements Management provides a structured way to maintain clear ownership, traceability and control of the project's requirements.
-
-The project has established 40 identified user stories, allocated responsibilities across three sprints and created a requirements documentation structure.
-
-Initial implementation source-code inspection has identified evidence for selected bug reporting, editing, validation and access-control requirements.
-
-Further source-code inspection, test verification and integration into the team's GitHub repository are required before all requirements can be considered fully implemented and verified.
-
-All completion claims will be supported by actual project evidence.
+Requirements Management documentation has been updated to reflect the completed project and the available evidence.

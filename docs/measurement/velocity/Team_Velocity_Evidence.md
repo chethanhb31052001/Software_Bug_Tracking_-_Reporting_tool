@@ -1,8 +1,8 @@
-# Team Velocity Chart
+﻿# Team Velocity Chart
 
 **Project:** Software Bug Tracking and Reporting Tool  
 **Module:** CO7095  
-**Sprints covered:** Sprint 1 and Sprint 2
+**Sprints covered:** Sprint 1, Sprint 2 and Sprint 3
 
 ## Sprint information
 
@@ -10,64 +10,45 @@
 |---|---|
 | Sprint 1 | 2 November 2026 – 23 November 2026 |
 | Sprint 2 | 24 November 2026 – 14 December 2026 |
+| Sprint 3 | 15 December 2026 – 3 January 2027 |
 
 ## Sprint Planning Baseline and Actual Completion
 
-| Metric | Sprint 1 | Sprint 2 |
-|---|---:|---:|
-| Planned user stories | 14 | 13 |
-| Completed user stories | 14 | 13 |
-| Planned story points (agreed baseline) | 34 | 35 |
-| Completed story points | 34 | 35 |
-| Percentage of planned story points achieved | 100% | 100% |
+| Metric | Sprint 1 | Sprint 2 | Sprint 3 |
+|---|---:|---:|---:|
+| Planned user stories | 14 | 13 | 13 |
+| Completed user stories | 14 | 13 | 13 |
+| Planned story points | 34 | 35 | 40 |
+| Completed story points | 34 | 35 | 40 |
+| Percentage of planned story points achieved | 100% | 100% | 100% |
 
 ## Definition of team velocity
 
-Team velocity is the number of story points completed by the team during a
-sprint. In this document, velocity is taken from the story points completed in
-each sprint, measured against the agreed Planning Poker baseline.
+Team velocity is the number of story points completed by the team during a sprint, measured against the agreed Planning Poker baseline.
 
 ## Calculations
 
 - Sprint 1 velocity = **34 story points**
 - Sprint 2 velocity = **35 story points**
-- Average velocity across the two sprints = (34 + 35) / 2 = **34.5 story points per sprint**
-- Change from Sprint 1 to Sprint 2 = 35 − 34 = **+1 story point**
-- Percentage change = 1 / 34 × 100 ≈ **2.94%**
-- Baseline achievement, Sprint 1 = 34 / 34 × 100 = **100%**
-- Baseline achievement, Sprint 2 = 35 / 35 × 100 = **100%**
+- Sprint 3 velocity = **40 story points**
+- Average velocity across three sprints = (34 + 35 + 40) / 3 = **36.33 story points per sprint**
+- Change from Sprint 1 to Sprint 2 = **+1 story point** (approximately 2.94%)
+- Change from Sprint 2 to Sprint 3 = **+5 story points** (approximately 14.29%)
+- Total completed = **109 story points across 40 user stories**
+- Baseline achievement across all three sprints = **100%**
 
 ## Chart interpretation
 
-The chart (`Team_Velocity_Chart.png`) shows completed story points for each
-sprint as bars (34 for Sprint 1 and 35 for Sprint 2), with a dashed line at the
-average velocity of 34.5 story points per sprint.
+The chart (`Team_Velocity_Chart.png`) shows completed story points for all three sprints: 34, 35 and 40. The average velocity is 36.33 story points per sprint.
 
-Sprint 2 velocity increased by 1 story point compared with Sprint 1, an
-increase of approximately 2.94%. Both sprints achieved 100% of their agreed
-story-point baselines, and all planned user stories were completed in each
-sprint (14 of 14 in Sprint 1 and 13 of 13 in Sprint 2).
+All planned user stories and story points were completed in each sprint. Sprint 3 work was completed on 18 December 2026, before its official sprint end on 3 January 2027.
 
 ## Evidence note
 
-The planned baselines (34 and 35 story points) are based on the team's agreed
-Planning Poker results. The completed figures are based on the team's
-confirmation that all planned user stories were completed in each sprint. No
-daily progress data, additional story points or other unverified results are
-included. Retain the underlying issue/project records and team evidence
-alongside this chart and the Sprint 1 and Sprint 2 burndown evidence.
+The planned baselines are based on the team's agreed Planning Poker results. Completed figures are based on the team's confirmation that all planned user stories were completed in each sprint. No unverified story points or progress values are included.
 
-**Work completion versus evidence dates.** The velocity figures reflect when
-the work was actually completed: all planned Sprint 1 user stories were
-completed by 23 November 2026, and the team confirmed that all assigned Sprint 2
-implementation and testing work was completed by 10 December 2026 (the Sprint 2
-sprint period officially ends on 14 December 2026). The later upload or merge of
-implementation and testing evidence to the repository (for example PR #42 for
-Sprint 1), and any later update of GitHub issue statuses (one Sprint 2 issue
-still needs its status updated), are evidence-documentation and record-keeping
-activities. Their dates are not the implementation completion dates and must not
-be read as such.
+Sprint 1 and Sprint 2 burndown records retain their original confirmed checkpoints. Daily actual remaining-work values were not retained for those sprints and must not be fabricated or interpolated.
 
-Velocity is a historical measure of work completed in past sprints. It is
-useful context for planning, but it is not a guarantee of future performance,
-because team capacity, story complexity and sprint circumstances can change.
+Sprint 3 had 40 planned story points and all 40 were completed on 18 December 2026, leaving zero remaining. Its official sprint period ends on 3 January 2027. The completion date and official sprint end are recorded separately.
+
+Velocity is a historical measure of completed work. It provides context for future planning but does not guarantee future performance.
