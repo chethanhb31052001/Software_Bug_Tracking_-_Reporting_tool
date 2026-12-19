@@ -43,11 +43,7 @@ Where:
 
 ## 4. PERT Network Diagram
 
-![Final Project PERT Network Diagram](PERT_NETWORK_DIAGRAM.png)
-
-Red represents critical activities, while blue represents the non-critical activity.
-
-Activities C and D can proceed in parallel after activity B. Activity E can begin only after both activities are completed.
+[View Final Project PERT Network Diagram](PERT_NETWORK_DIAGRAM.docx)
 
 ## 5. Forward and Backward Pass Analysis
 
