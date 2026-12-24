@@ -3,9 +3,9 @@ import unittest
 import random
 import string
 
-from implementation import UR36_Implementation as ur36
-from implementation import UR38_Implementation as ur38
-from implementation import UR39_Implementation as ur39
+from sprint3.vaishnavi.implementation import UR36_Implementation as ur36
+from sprint3.vaishnavi.implementation import UR38_Implementation as ur38
+from sprint3.vaishnavi.implementation import UR39_Implementation as ur39
 
 
 class RandomSprint3Tests(unittest.TestCase):

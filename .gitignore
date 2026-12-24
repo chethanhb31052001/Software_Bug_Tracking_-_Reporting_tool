@@ -5,3 +5,7 @@ venv/
 .coverage
 htmlcov/
 .venv/
+# SQLite databases
+*.db
+*.sqlite
+*.sqlite3
