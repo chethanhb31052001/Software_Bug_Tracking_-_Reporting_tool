@@ -125,28 +125,45 @@ These directories contain the relevant implementation files, test modules and su
 
 ## 5. Installation and Setup
 
-The following instructions can be used to set up the project on a Windows machine.
+The project can be set up on a Windows machine using either the submitted ZIP archive or the GitHub repository.
 
-### 5.1 Clone the Repository
+### 5.1 Setting Up the Project from the Submission ZIP
+
+1. Locate the submitted `CO7095_Submission.zip` file.
+2. Right-click the ZIP file in Windows File Explorer.
+3. Select **Extract All**.
+4. Choose a destination folder and extract the project.
+5. Open PyCharm.
+6. Select **File → Open**.
+7. Browse to the extracted `Software_Bug_Tracking_-_Reporting_tool` project folder and open it.
+8. Open the PyCharm terminal. Confirm that the terminal is positioned at the project root before running the commands in the following sections.
+
+### 5.2 Cloning the Repository
+
+Alternatively, the project can be obtained from GitHub:
 
 ```powershell
-git clone <repository-url>
+git clone https://github.com/chethanhb31052001/Software_Bug_Tracking_-_Reporting_tool.git
 cd Software_Bug_Tracking_-_Reporting_tool
 ```
 
-### 5.2 Create a Virtual Environment
+### 5.3 Create a Virtual Environment
+
+Run the following command from the project root:
 
 ```powershell
 python -m venv .venv
 ```
 
-### 5.3 Activate the Environment
+### 5.4 Activate the Environment
 
 ```powershell
 .venv\Scripts\Activate.ps1
 ```
 
-### 5.4 Install the Dependencies
+If PowerShell prevents script execution, use an appropriate execution policy permitted on the machine or activate the environment using the PyCharm terminal configuration.
+
+### 5.5 Install the Dependencies
 
 ```powershell
 python -m pip install -r requirements.txt
@@ -221,11 +238,8 @@ tests/
 The test files include:
 
 ```text
-test_bug.py
-test_bug_manager.py
 test_defect_fixes.py
 test_main.py
-test_report_manager.py
 ```
 
 Run the complete shared test suite using:
@@ -269,7 +283,7 @@ Command:
 python -m unittest sprint1.chethan.tests.test_sprint1
 ```
 
-Verified result:
+Previously recorded result:
 
 - Tests executed: 15
 - Failures: 0
@@ -289,7 +303,7 @@ Command:
 python -m unittest sprint2.chethan.tests.test_sprint2
 ```
 
-Verified result:
+Previously recorded result:
 
 - Tests executed: 13
 - Failures: 0
@@ -321,7 +335,7 @@ Run all seven modules using:
 python -m unittest sprint3.chethan.tests.test_sprint3 sprint3.chethan.tests.test_sprint3_random sprint3.chethan.tests.test_sprint3_random_ur13 sprint3.chethan.tests.test_sprint3_random_ur37 sprint3.chethan.tests.test_white_box_ur13 sprint3.chethan.tests.test_white_box_ur32 sprint3.chethan.tests.test_white_box_ur37
 ```
 
-Verified result:
+Previously recorded result:
 
 - Tests executed: 45
 - Failures: 0
@@ -352,7 +366,7 @@ They provide supporting concolic testing evidence and are executed separately fr
 | Sprint 3 | 45 |
 | **Total** | **73** |
 
-All 73 reported test executions completed successfully, with no failures or errors.
+These figures represent the reported test executions across the three sprints. The results should be read alongside the corresponding test evidence in each sprint directory.
 
 Chethan also contributed to the team's CMMI Level 2 documentation, burndown and velocity evidence, and symbolic and concolic testing activities. The related shared evidence is maintained in `docs/` and `team_testing/`.
 
@@ -374,7 +388,7 @@ sprint3/kalyan/
 python -m unittest sprint1.kalyan.tests.test_sprint1
 ```
 
-Verified result:
+Previously recorded result:
 
 - Tests executed: 30
 - Failures: 0
@@ -386,7 +400,7 @@ Verified result:
 python -m unittest sprint2.kalyan.tests.test_sprint2
 ```
 
-Verified result:
+Previously recorded result:
 
 - Tests executed: 23
 - Failures: 0
@@ -398,7 +412,7 @@ Verified result:
 python -m unittest sprint3.kalyan.tests.test_sprint3 sprint3.kalyan.tests.test_random_sprint3 sprint3.kalyan.tests.test_white_box_sprint3 sprint3.kalyan.tests.test_concolic_sprint3
 ```
 
-Verified result:
+Previously recorded result:
 
 - Tests executed: 60
 - Failures: 0
@@ -410,7 +424,7 @@ Verified result:
 python -m unittest sprint3.kalyan.integration.test_integration_sprint1_to_3
 ```
 
-Verified result:
+Previously recorded result:
 
 - Tests executed: 7
 - Failures: 0
@@ -422,7 +436,7 @@ Verified result:
 python -m unittest sprint3.kalyan.integration.test_shared_app_ur27_ur30
 ```
 
-Verified result:
+Previously recorded result:
 
 - Tests executed: 13
 - Failures: 0
@@ -442,7 +456,7 @@ Run it using:
 python -m unittest sprint2.kalyan.team_testing.test_team_acceptance
 ```
 
-Verified result:
+Previously recorded result:
 
 - Tests executed: 60
 - Failures: 0
@@ -501,7 +515,7 @@ sprint3/shashank/
 python -m unittest sprint1.shashank.tests.test_sprint1
 ```
 
-Verified result:
+Previously recorded result:
 
 - Tests executed: 13
 - Failures: 0
@@ -513,7 +527,7 @@ Verified result:
 python -m unittest sprint2.shashank.tests.test_sprint2
 ```
 
-Verified result:
+Previously recorded result:
 
 - Tests executed: 11
 - Failures: 0
@@ -539,7 +553,7 @@ The tests cover:
 - UR34 – Project statistics and summaries.
 - UR40 – User account administration and role-based access.
 
-Verified result:
+**Verified result – 24 December 2026**
 
 - Tests executed: 11
 - Failures: 0
@@ -554,7 +568,7 @@ Verified result:
 | Sprint 3 | 11 |
 | **Total** | **35** |
 
-All 35 reported test executions completed successfully, with no failures or errors.
+These figures represent the reported test executions across the three sprints. The Sprint 3 result was rerun on 24 December 2026; the earlier sprint results are previously recorded results.
 
 **Additional measurement evidence**
 
@@ -593,7 +607,7 @@ sprint3/vaishnavi/
 python -m unittest sprint1.vaishnavi.tests.test_sprint1
 ```
 
-Verified result:
+Previously recorded result:
 
 - Tests executed: 19
 - Failures: 0
@@ -605,7 +619,7 @@ Verified result:
 python -m unittest sprint2.vaishnavi.tests.test_sprint2
 ```
 
-Verified result:
+Previously recorded result:
 
 - Tests executed: 21
 - Failures: 0
@@ -641,7 +655,7 @@ The tests cover:
 
 The random testing module also checks different valid and invalid inputs and project access scenarios.
 
-Verified result:
+Previously recorded result:
 
 - Tests executed: 30
 - Failures: 0
@@ -656,7 +670,7 @@ Verified result:
 | Sprint 3 | 30 |
 | **Total** | **70** |
 
-All 70 reported test executions completed successfully, with no failures or errors.
+These figures represent the reported test executions across the three sprints.
 
 **Additional planning and estimation evidence**
 
@@ -696,6 +710,8 @@ python -m coverage report -m
 ```
 
 The reported coverage applies to the implementation directories specified in the command. It should not be interpreted as whole-project coverage.
+
+Before relying on this command, confirm that the three implementation directories named in `--source` exist in the submitted project.
 
 ## 9. Sprint Development Evidence
 
@@ -966,9 +982,10 @@ After creating the archive, check the following:
 
 1. The ZIP is below the 50 MB assignment limit.
 2. The archive can be extracted successfully.
-3. The application starts from the extracted project.
-4. The required dependencies can be installed.
-5. The relevant test commands can be executed.
+3. The extracted project can be opened in PyCharm.
+4. The application starts from the extracted project.
+5. The required dependencies can be installed.
+6. The relevant test commands can be executed.
 
 Virtual environments, Python cache directories, generated local databases and temporary backup files should not be included unless specifically required by the assignment.
 
@@ -980,4 +997,3 @@ Virtual environments, Python cache directories, generated local databases and te
 - The SQLite database is generated locally by the application.
 - Individual implementation and testing evidence is organised by sprint and team member.
 - Shared testing and measurement evidence can be found under `team_testing/` and `docs/`.
-
