@@ -1434,9 +1434,6 @@ def export_project_bugs(project_id):
         )
     finally:
         connection.close()
-if __name__ == "__main__":
-    initialize_database()
-    app.run(debug=True, port=5001)
 
 # ---------------------------------------------------------------------------
 # UR40 — Administrator account and role management
@@ -1573,3 +1570,6 @@ def admin_update_user(user_id):
         return jsonify({"error": "That email is already registered."}), 409
     finally:
         connection.close()
+if __name__ == "__main__":
+    initialize_database()
+    app.run(debug=True, port=5001)
