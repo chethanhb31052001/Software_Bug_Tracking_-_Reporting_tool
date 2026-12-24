@@ -1,81 +1,96 @@
-﻿# Software Bug Tracking and Reporting Tool
+# Software Bug Tracking and Reporting Tool
 
-**CO7095 Group Project 2026â€“27**
+**CO7095 – Software Measurement and Quality Assurance**  
+**Group Project | Academic Year 2026–2027**
 
-**Module:** CO7095 â€“ Software Measurement and Quality Assurance
-**Project:** Software Bug Tracking and Reporting Tool
-**Academic Year:** 2026â€“2027
-**Submission Date:** 4 January 2027
+| Project information | Details |
+|---|---|
+| Module | CO7095 – Software Measurement and Quality Assurance |
+| Project | Software Bug Tracking and Reporting Tool |
+| Academic Year | 2026–2027 |
+| Submission Date | 4 January 2027 |
 
 ---
 
 ## 1. Project Overview
 
-This repository contains the Software Bug Tracking and Reporting Tool developed as a group project for the CO7095 Software Measurement and Quality Assurance module.
+The Software Bug Tracking and Reporting Tool was developed as a group project for the CO7095 Software Measurement and Quality Assurance module.
 
-The project includes the application implementation, user requirements, sprint-based development evidence, individual contributions, testing activities, integration evidence and software measurement documentation.
+The aim of the project was to develop an application that supports the reporting, tracking and management of software bugs. The application was built using Python, Flask and SQLite.
 
-The application is implemented using Python, Flask and SQLite. It provides functionality for user registration and authentication, project management, bug reporting, assignment, status management, comments, searching and reporting.
+Its main functionality includes user registration and authentication, project management, bug reporting, assignment, status updates, comments, searching and reporting.
 
-The project was developed across three sprints, with implementation and supporting evidence organised by team member and sprint.
+Development was carried out over three sprints. Each team member was responsible for a set of allocated user stories, with implementation, tests and supporting evidence organised in the repository.
 
-## 2. Team Members and Responsibilities
+This repository contains the application source code, user requirements, sprint work, testing evidence, project measurements and supporting documentation.
 
-The project was developed collaboratively by the following four team members.
+## 2. Team Members and Contributions
 
-| Team Member | Sprint 1 User Stories | Sprint 2 User Stories | Sprint 3 User Stories |
+The project was completed collaboratively by four team members. User stories were allocated across the three development sprints.
+
+### 2.1 User Story Allocation
+
+| Team Member | Sprint 1 | Sprint 2 | Sprint 3 |
 |---|---|---|---|
 | Chethan H Bharatesh | UR01, UR04, UR05 | UR06, UR09, UR10 | UR13, UR32, UR37 |
 | Kalyan Kolapalli | UR14, UR18, UR20, UR21, UR22 | UR23, UR24, UR25, UR26 | UR27, UR28, UR29, UR30 |
 | Shashank Musturu Rammohan | UR02, UR08, UR11 | UR15, UR16, UR19 | UR31, UR34, UR40 |
 | Vaishnavi | UR03, UR07, UR12 | UR17, UR33, UR35 | UR36, UR38, UR39 |
 
-Additional project responsibilities included:
+### 2.2 Additional Project Responsibilities
 
-- **Chethan H Bharatesh:** Implementation, testing, CMMI Level 2 documentation, burndown charts, team velocity evidence, and symbolic and concolic testing.
-- **Kalyan Kolapalli:** Implementation, testing, Earned Value Management (EVM), COCOMO II estimation and supporting ZIP package evidence.
-- **Shashank Musturu Rammohan:** Implementation, testing, COCOMO I estimation and PERT time calculations.
-- **Vaishnavi:** Implementation, testing, Planning Poker, PERT network diagram and critical path analysis.
+Alongside implementation and testing, team members contributed to the project's planning, measurement and quality assurance activities.
 
-The repository contains the implementation, tests and supporting evidence associated with the individual contributions.
+- **Chethan H Bharatesh:** CMMI Level 2 documentation, sprint burndown charts, team velocity evidence, symbolic execution and concolic testing.
+- **Kalyan Kolapalli:** Earned Value Management (EVM), COCOMO II estimation and supporting project measurement evidence.
+- **Shashank Musturu Rammohan:** PERT time calculations and COCOMO I estimation.
+- **Vaishnavi:** Planning Poker, PERT network diagram and critical path analysis.
 
-## 3. Technology Stack and Requirements
+The supporting documentation is maintained alongside the relevant sprint work and in the shared project documentation directories.
 
-### 3.1 Technologies
+## 3. Technologies and Requirements
 
-| Technology | Purpose |
+### 3.1 Technology Stack
+
+| Technology | Use in the project |
 |---|---|
-| Python | Application implementation |
+| Python | Application development |
 | Flask | Web application framework |
 | SQLite | Database management |
 | unittest | Automated testing |
-| Coverage.py | Code coverage measurement |
-| Git and GitHub | Version control and collaboration |
+| Coverage.py | Code and branch coverage measurement |
+| Git and GitHub | Source control and team collaboration |
 
 ### 3.2 Software Requirements
 
-The project requires:
+The following are required to set up and run the project:
 
-- Python 3.
-- pip, the Python package installer.
-- A virtual environment.
-- Flask, installed through the project's requirements file.
-- Coverage.py when executing coverage measurement commands.
+- Python 3
+- pip
+- Python virtual environment
+- Flask
+- Coverage.py for coverage measurement activities
 
-The project was tested in a local environment using Python 3.12.10, Flask 3.1.3 and Coverage.py 7.18.0.
+The project was tested locally using Python 3.12.10, Flask 3.1.3 and Coverage.py 7.18.0.
+
+The application's declared dependency is:
+
+```text
+Flask>=3.0,<4.0
+```
+
+Coverage.py is installed separately when required for testing.
 
 ## 4. Repository Structure
 
-The repository is organised into shared application files, requirements documentation, sprint-specific contributions, individual tests, team testing evidence and measurement documentation.
+The repository is divided into the main application, shared tests, sprint-specific work, team testing evidence and project documentation.
 
-Important locations include:
-
-| Directory or File | Purpose |
+| Directory or file | Description |
 |---|---|
-| `src/bug_tracker/` | Main application implementation |
+| `src/bug_tracker/` | Main application source code |
 | `src/bug_tracker/main.py` | Flask application and route definitions |
-| `requirements.txt` | Application dependencies |
-| `USER_REQUIREMENTS.md` | User requirements UR01â€“UR40 |
+| `requirements.txt` | Python dependencies |
+| `USER_REQUIREMENTS.md` | User requirements UR01–UR40 |
 | `tests/` | Shared application tests |
 | `sprint1/` | Sprint 1 implementation and evidence |
 | `sprint2/` | Sprint 2 implementation and evidence |
@@ -84,19 +99,35 @@ Important locations include:
 | `docs/cmmi_level_2/` | CMMI Level 2 documentation |
 | `docs/measurement/` | Software measurement evidence |
 
-Individual sprint contributions are organised under the relevant member directories:
+Each sprint contains separate directories for the four team members:
 
-- `sprint1/chethan/`, `sprint1/kalyan/`, `sprint1/shashank/`, `sprint1/vaishnavi/`
-- `sprint2/chethan/`, `sprint2/kalyan/`, `sprint2/shashank/`, `sprint2/vaishnavi/`
-- `sprint3/chethan/`, `sprint3/kalyan/`, `sprint3/shashank/`, `sprint3/vaishnavi/`
+```text
+sprint1/
+    chethan/
+    kalyan/
+    shashank/
+    vaishnavi/
 
-These directories contain implementation files, tests, results and supporting evidence according to each member's contribution.
+sprint2/
+    chethan/
+    kalyan/
+    shashank/
+    vaishnavi/
 
-## 5. Installation and Environment Setup
+sprint3/
+    chethan/
+    kalyan/
+    shashank/
+    vaishnavi/
+```
+
+These directories contain the relevant implementation files, test modules and supporting evidence for each member's allocated work.
+
+## 5. Installation and Setup
+
+The following instructions can be used to set up the project on a Windows machine.
 
 ### 5.1 Clone the Repository
-
-Clone the project repository and navigate to its root directory.
 
 ```powershell
 git clone <repository-url>
@@ -109,57 +140,51 @@ cd Software_Bug_Tracking_-_Reporting_tool
 python -m venv .venv
 ```
 
-### 5.3 Activate the Virtual Environment
-
-For Windows PowerShell:
+### 5.3 Activate the Environment
 
 ```powershell
 .venv\Scripts\Activate.ps1
 ```
 
-### 5.4 Install Dependencies
+### 5.4 Install the Dependencies
 
 ```powershell
 python -m pip install -r requirements.txt
 ```
 
-The current `requirements.txt` declares:
-
-```text
-Flask>=3.0,<4.0
-```
-
-Coverage.py is an additional testing tool and can be installed separately when required:
+To install Coverage.py for coverage measurement:
 
 ```powershell
 python -m pip install coverage
 ```
 
-## 6. Database Initialisation
+Once the dependencies are installed, the application and test suites can be run from the repository root.
 
-The application uses SQLite.
+## 6. Database
 
-The database path is defined in:
+The application uses SQLite to store its data.
+
+The database configuration is defined in:
 
 ```text
 src/bug_tracker/main.py
 ```
 
-The database filename is:
+The database file is:
 
 ```text
 src/bug_tracker/bug_tracker.db
 ```
 
-The application includes an `initialize_database()` function that creates the required database tables using SQLite `CREATE TABLE IF NOT EXISTS` statements.
+The application uses the `initialize_database()` function to create the required tables through SQLite `CREATE TABLE IF NOT EXISTS` statements.
 
-When the application is started directly using the command in Section 7, database initialisation is performed before the Flask development server starts.
+Database initialisation is performed when the application is started using the command in Section 7.
 
-The SQLite database is generated locally and excluded from Git through the database entries in `.gitignore`.
+The database is generated locally and excluded from Git using the SQLite entries in `.gitignore`.
 
 ## 7. Running the Application
 
-From the repository root, with the virtual environment activated, run:
+Activate the virtual environment and run the following command from the repository root:
 
 ```powershell
 python -m src.bug_tracker.main
@@ -171,52 +196,58 @@ The Flask development server runs at:
 http://127.0.0.1:5001
 ```
 
-The application can then be accessed through a web browser or tested using the automated test suites.
+Open this address in a web browser to access the application.
 
-To stop the development server, press:
+To stop the server, press:
 
 ```text
 Ctrl + C
 ```
 
-## 8. Testing Instructions
+## 8. Running the Tests
 
-The repository contains shared application tests and individual testing suites organised by team member and sprint.
+Testing was carried out throughout the three development sprints. The repository contains shared application tests as well as individual test suites for each team member.
 
-Run test commands from the repository root with the virtual environment activated.
+All commands in this section should be executed from the repository root with the virtual environment activated.
 
 ### 8.1 Shared Application Tests
 
-The shared tests are located in:
+The shared application tests are located in:
 
 ```text
 tests/
 ```
 
-The directory contains:
+The test files include:
 
-- `test_bug.py`
-- `test_bug_manager.py`
-- `test_defect_fixes.py`
-- `test_main.py`
-- `test_report_manager.py`
+```text
+test_bug.py
+test_bug_manager.py
+test_defect_fixes.py
+test_main.py
+test_report_manager.py
+```
 
-Execute the shared test suite using:
+Run the complete shared test suite using:
 
 ```powershell
 python -m unittest discover -s tests -t . -v
 ```
 
-**Latest locally verified result on 24 December 2026:**
+**Verified result – 24 December 2026**
 
-- Tests executed: 57
-- Failures: 0
-- Errors: 0
-- Result: OK
+| Result | Count |
+|---|---:|
+| Tests executed | 57 |
+| Failures | 0 |
+| Errors | 0 |
+| Overall result | OK |
 
-### 8.2 Chethan's Individual Contributions and Testing
+### 8.2 Chethan's Implementation and Tests
 
-Chethan's implementation and testing evidence is organised by sprint under the following directories:
+Chethan's work covers UR01, UR04 and UR05 in Sprint 1, UR06, UR09 and UR10 in Sprint 2, and UR13, UR32 and UR37 in Sprint 3.
+
+The implementation and test files are organised under:
 
 ```text
 sprint1/chethan/
@@ -226,125 +257,110 @@ sprint3/chethan/
 
 **Sprint 1**
 
-Chethan's Sprint 1 implementation covers UR01, UR04 and UR05.
-
-The Sprint 1 test module is:
+Test module:
 
 ```text
 sprint1/chethan/tests/test_sprint1.py
 ```
 
-Run the Sprint 1 tests using:
+Command:
 
 ```powershell
 python -m unittest sprint1.chethan.tests.test_sprint1
 ```
 
-Verified result (24 December 2026):
+Verified result:
 
 - Tests executed: 15
 - Failures: 0
 - Errors: 0
-- Result: OK
 
 **Sprint 2**
 
-Chethan's Sprint 2 implementation covers UR06, UR09 and UR10.
-
-The Sprint 2 test module is:
+Test module:
 
 ```text
 sprint2/chethan/tests/test_sprint2.py
 ```
 
-Run the Sprint 2 tests using:
+Command:
 
 ```powershell
 python -m unittest sprint2.chethan.tests.test_sprint2
 ```
 
-Verified result (24 December 2026):
+Verified result:
 
 - Tests executed: 13
 - Failures: 0
 - Errors: 0
-- Result: OK
 
 **Sprint 3**
 
-Chethan's Sprint 3 implementation covers UR13, UR32 and UR37.
+The following test modules cover the Sprint 3 implementation:
 
-The Sprint 3 test directory contains the following test modules:
-
-- `test_sprint3.py`
-- `test_sprint3_random.py`
-- `test_sprint3_random_ur13.py`
-- `test_sprint3_random_ur37.py`
-- `test_white_box_ur13.py`
-- `test_white_box_ur32.py`
-- `test_white_box_ur37.py`
-
-Run all seven Sprint 3 test modules together using:
-
-```powershell
-python -m unittest sprint3.chethan.tests.test_sprint3 sprint3.chethan.tests.test_sprint3_random sprint3.chethan.tests.test_sprint3_random_ur13 sprint3.chethan.tests.test_sprint3_random_ur37 sprint3.chethan.tests.test_white_box_ur13 sprint3.chethan.tests.test_white_box_ur32 sprint3.chethan.tests.test_white_box_ur37
+```text
+test_sprint3.py
+test_sprint3_random.py
+test_sprint3_random_ur13.py
+test_sprint3_random_ur37.py
+test_white_box_ur13.py
+test_white_box_ur32.py
+test_white_box_ur37.py
 ```
 
-Verified result (24 December 2026):
-
-- Tests executed: 45
-- Failures: 0
-- Errors: 0
-- Result: OK
-
-**Additional Concolic Testing Evidence**
-
-The following supporting scripts provide concolic testing evidence for Chethan's Sprint 3 requirements:
-
-- `concolic_ur13.py`
-- `concolic_ur32.py`
-- `concolic_ur37.py`
-
-These scripts are located in:
+They are located in:
 
 ```text
 sprint3/chethan/tests/
 ```
 
-They are supporting testing scripts and are executed separately from the standard `unittest` command.
+Run all seven modules using:
 
-**Additional Responsibilities and Evidence**
-
-Chethan contributed to the team's project measurement and quality assurance activities, including:
-
-- CMMI Level 2 process documentation.
-- Sprint burndown and team velocity evidence.
-- Symbolic and concolic testing evidence.
-
-The relevant team-level documentation is maintained under:
-
-```text
-docs/cmmi_level_2/
-docs/measurement/
-team_testing/
+```powershell
+python -m unittest sprint3.chethan.tests.test_sprint3 sprint3.chethan.tests.test_sprint3_random sprint3.chethan.tests.test_sprint3_random_ur13 sprint3.chethan.tests.test_sprint3_random_ur37 sprint3.chethan.tests.test_white_box_ur13 sprint3.chethan.tests.test_white_box_ur32 sprint3.chethan.tests.test_white_box_ur37
 ```
 
-**Combined Verified Test Execution Summary**
+Verified result:
 
-The following results were obtained from the individual test commands executed locally on 24 December 2026:
+- Tests executed: 45
+- Failures: 0
+- Errors: 0
 
-| Test suite | Tests passed |
+Additional concolic testing scripts are available in:
+
+```text
+sprint3/chethan/tests/
+```
+
+These include:
+
+```text
+concolic_ur13.py
+concolic_ur32.py
+concolic_ur37.py
+```
+
+They provide supporting concolic testing evidence and are executed separately from the standard `unittest` command.
+
+**Combined test results**
+
+| Sprint | Tests passed |
 |---|---:|
 | Sprint 1 | 15 |
 | Sprint 2 | 13 |
 | Sprint 3 | 45 |
-| **Total test executions** | **73** |
+| **Total** | **73** |
 
-All 73 test executions completed successfully with zero reported failures and zero errors.
+All 73 reported test executions completed successfully, with no failures or errors.
 
-### 8.3 Kalyan's Individual Contributions and Testing
+Chethan also contributed to the team's CMMI Level 2 documentation, burndown and velocity evidence, and symbolic and concolic testing activities. The related shared evidence is maintained in `docs/` and `team_testing/`.
 
-Kalyan's individual implementation and testing evidence is organised by sprint under the following directories:
+### 8.3 Kalyan's Implementation and Tests
+
+Kalyan's allocated work covers UR14, UR18, UR20, UR21 and UR22 in Sprint 1; UR23, UR24, UR25 and UR26 in Sprint 2; and UR27–UR30 in Sprint 3.
+
+The implementation and testing evidence is organised under:
 
 ```text
 sprint1/kalyan/
@@ -353,8 +369,6 @@ sprint3/kalyan/
 ```
 
 **Sprint 1**
-
-Run Kalyan's Sprint 1 test module using:
 
 ```powershell
 python -m unittest sprint1.kalyan.tests.test_sprint1
@@ -365,11 +379,8 @@ Verified result:
 - Tests executed: 30
 - Failures: 0
 - Errors: 0
-- Result: OK
 
 **Sprint 2**
-
-Run Kalyan's Sprint 2 test module using:
 
 ```powershell
 python -m unittest sprint2.kalyan.tests.test_sprint2
@@ -380,11 +391,8 @@ Verified result:
 - Tests executed: 23
 - Failures: 0
 - Errors: 0
-- Result: OK
 
 **Sprint 3**
-
-Run all four Sprint 3 test modules together using:
 
 ```powershell
 python -m unittest sprint3.kalyan.tests.test_sprint3 sprint3.kalyan.tests.test_random_sprint3 sprint3.kalyan.tests.test_white_box_sprint3 sprint3.kalyan.tests.test_concolic_sprint3
@@ -395,13 +403,8 @@ Verified result:
 - Tests executed: 60
 - Failures: 0
 - Errors: 0
-- Result: OK
 
-**Sprint 3 Integration Tests**
-
-The Sprint 1â€“3 integration tests verify the integrated functionality across the sprint implementations.
-
-Run:
+**Sprint 1–3 integration tests**
 
 ```powershell
 python -m unittest sprint3.kalyan.integration.test_integration_sprint1_to_3
@@ -412,13 +415,8 @@ Verified result:
 - Tests executed: 7
 - Failures: 0
 - Errors: 0
-- Result: OK
 
-**Shared Application Integration Tests**
-
-The shared application integration tests cover Kalyan's UR27â€“UR30 functionality within the shared Flask application.
-
-Run:
+**Shared application integration tests**
 
 ```powershell
 python -m unittest sprint3.kalyan.integration.test_shared_app_ur27_ur30
@@ -429,17 +427,16 @@ Verified result:
 - Tests executed: 13
 - Failures: 0
 - Errors: 0
-- Result: OK
 
-**Team Acceptance Testing**
+**Team acceptance tests**
 
-The team acceptance testing evidence and test module are available under:
+The team acceptance test module is located under:
 
 ```text
 sprint2/kalyan/team_testing/
 ```
 
-Run the acceptance test module using:
+Run it using:
 
 ```powershell
 python -m unittest sprint2.kalyan.team_testing.test_team_acceptance
@@ -450,13 +447,26 @@ Verified result:
 - Tests executed: 60
 - Failures: 0
 - Errors: 0
-- Result: OK
 
-**Additional Measurement and Estimation Evidence**
+The acceptance test result is reported separately because it represents team-level testing rather than Kalyan's individual sprint implementation tests.
 
-Kalyan contributed to the team's Earned Value Management and COCOMO II estimation activities.
+**Combined test execution summary**
 
-Supporting evidence includes:
+| Test suite | Test executions |
+|---|---:|
+| Sprint 1 | 30 |
+| Sprint 2 | 23 |
+| Sprint 3 | 60 |
+| Sprint 1–3 integration | 7 |
+| Shared application integration | 13 |
+| Team acceptance | 60 |
+| **Total** | **193** |
+
+These figures represent the sum of the results from the listed commands, not the number of unique test cases. The 60 team acceptance executions are included in the overall total but remain separate from the individual and integration results.
+
+**Additional measurement evidence**
+
+Kalyan contributed to the team's Earned Value Management and COCOMO II estimation work. The supporting files include:
 
 ```text
 sprint2/kalyan/evm/TEAM_EVM_SPRINT1_SPRINT2.md
@@ -467,35 +477,17 @@ sprint3/kalyan/cocomo/measure_size.py
 sprint3/kalyan/cocomo/SIZE_MEASUREMENT.txt
 ```
 
-**Combined Verified Test Execution Summary**
-
-The following results were obtained from the individual test commands executed locally on 24 December 2026:
-
-| Test suite | Tests passed |
-|---|---:|
-| Sprint 1 | 30 |
-| Sprint 2 | 23 |
-| Sprint 3 | 60 |
-| Sprint 1â€“3 integration | 7 |
-| Shared application integration | 13 |
-| Team acceptance testing | 60 |
-| **Total test executions** | **193** |
-
-All 193 test executions completed successfully with zero reported failures and zero errors.
-
-These figures represent the sum of the results from the listed test commands and are not presented as a count of unique test cases. The team acceptance test result is reported separately from Kalyan's individual sprint and integration test results.
-
-**Additional Documentation**
-
-Kalyan's individual setup, implementation, testing and evidence documentation is available in:
+Additional setup and contribution documentation:
 
 ```text
 sprint3/kalyan/README_KALYAN.md
 ```
 
-### 8.4 Shashank's Individual Contributions and Testing
+### 8.4 Shashank's Implementation and Tests
 
-Shashank's implementation and testing evidence is organised by sprint under the following directories:
+Shashank's allocated work covers UR02, UR08 and UR11 in Sprint 1, UR15, UR16 and UR19 in Sprint 2, and UR31, UR34 and UR40 in Sprint 3.
+
+His work is organised under:
 
 ```text
 sprint1/shashank/
@@ -505,108 +497,77 @@ sprint3/shashank/
 
 **Sprint 1**
 
-Shashank's Sprint 1 implementation covers UR02, UR08 and UR11.
-
-The Sprint 1 test module is:
-
-```text
-sprint1/shashank/tests/test_sprint1.py
-```
-
-Run the Sprint 1 tests using:
-
 ```powershell
 python -m unittest sprint1.shashank.tests.test_sprint1
 ```
 
-Verified result (24 December 2026):
+Verified result:
 
 - Tests executed: 13
 - Failures: 0
 - Errors: 0
-- Result: OK
 
 **Sprint 2**
-
-Shashank's Sprint 2 implementation covers UR15, UR16 and UR19.
-
-The Sprint 2 test module is:
-
-```text
-sprint2/shashank/tests/test_sprint2.py
-```
-
-Run the Sprint 2 tests using:
 
 ```powershell
 python -m unittest sprint2.shashank.tests.test_sprint2
 ```
 
-Verified result (24 December 2026):
+Verified result:
 
 - Tests executed: 11
 - Failures: 0
 - Errors: 0
-- Result: OK
 
 **Sprint 3**
 
-Shashank's Sprint 3 implementation covers UR31, UR34 and UR40.
-
-The Sprint 3 test module is:
+Test module:
 
 ```text
 sprint3/shashank/tests/test_sprint3_shashank.py
 ```
 
-Run the Sprint 3 tests using:
+Run:
 
 ```powershell
 python -m unittest sprint3.shashank.tests.test_sprint3_shashank
 ```
 
-The Sprint 3 tests cover:
+The tests cover:
 
-- UR31 â€“ Bug search functionality.
-- UR34 â€“ Project statistics and summary.
-- UR40 â€“ User account administration and role-based access.
+- UR31 – Bug search functionality.
+- UR34 – Project statistics and summaries.
+- UR40 – User account administration and role-based access.
 
-Verified result (24 December 2026):
+Verified result:
 
 - Tests executed: 11
 - Failures: 0
 - Errors: 0
-- Result: OK
 
-**Additional Measurement and Estimation Evidence**
+**Combined test results**
 
-Shashank contributed to the team's software measurement activities, including PERT time calculations and COCOMO I estimation.
+| Sprint | Tests passed |
+|---|---:|
+| Sprint 1 | 13 |
+| Sprint 2 | 11 |
+| Sprint 3 | 11 |
+| **Total** | **35** |
 
-The supporting evidence is maintained in:
+All 35 reported test executions completed successfully, with no failures or errors.
+
+**Additional measurement evidence**
+
+Shashank contributed to the team's PERT time calculations and COCOMO I estimation.
+
+The supporting documents are:
 
 ```text
 sprint2/shashank/pert/PERT_TIME_CALCULATIONS.md
 sprint2/shashank/cocomo/COCOMO_I_ESTIMATION.md
 ```
 
-The PERT calculations provide the activity time estimates used in the team's project scheduling analysis. The COCOMO I document contains the project's estimation calculations.
-
-**Combined Verified Test Execution Summary**
-
-The following results were obtained from the individual test commands executed locally on 24 December 2026:
-
-| Test suite | Tests passed |
-|---|---:|
-| Sprint 1 | 13 |
-| Sprint 2 | 11 |
-| Sprint 3 | 11 |
-| **Total test executions** | **35** |
-
-All 35 test executions completed successfully with zero reported failures and zero errors.
-
-**Re-running Shashank's Tests**
-
-Run the following commands from the repository root:
+To rerun all three test suites:
 
 ```powershell
 python -m unittest sprint1.shashank.tests.test_sprint1
@@ -614,11 +575,11 @@ python -m unittest sprint2.shashank.tests.test_sprint2
 python -m unittest sprint3.shashank.tests.test_sprint3_shashank
 ```
 
-These commands execute Shashank's individual test suites for Sprints 1, 2 and 3.
+### 8.5 Vaishnavi's Implementation and Tests
 
-### 8.5 Vaishnavi's Individual Contributions and Testing
+Vaishnavi's allocated work covers UR03, UR07 and UR12 in Sprint 1, UR17, UR33 and UR35 in Sprint 2, and UR36, UR38 and UR39 in Sprint 3.
 
-Vaishnavi's implementation and testing evidence is organised by sprint under the following directories:
+Her work is organised under:
 
 ```text
 sprint1/vaishnavi/
@@ -628,92 +589,80 @@ sprint3/vaishnavi/
 
 **Sprint 1**
 
-Vaishnavi's Sprint 1 implementation covers UR03, UR07 and UR12.
-
-The Sprint 1 test module is:
-
-```text
-sprint1/vaishnavi/tests/test_sprint1.py
-```
-
-Run the Sprint 1 tests using:
-
 ```powershell
 python -m unittest sprint1.vaishnavi.tests.test_sprint1
 ```
 
-Verified result (24 December 2026):
+Verified result:
 
 - Tests executed: 19
 - Failures: 0
 - Errors: 0
-- Result: OK
 
 **Sprint 2**
-
-Vaishnavi's Sprint 2 implementation covers UR17, UR33 and UR35.
-
-The Sprint 2 test module is:
-
-```text
-sprint2/vaishnavi/tests/test_sprint2.py
-```
-
-Run the Sprint 2 tests using:
 
 ```powershell
 python -m unittest sprint2.vaishnavi.tests.test_sprint2
 ```
 
-Verified result (24 December 2026):
+Verified result:
 
 - Tests executed: 21
 - Failures: 0
 - Errors: 0
-- Result: OK
 
 **Sprint 3**
 
-Vaishnavi's Sprint 3 implementation covers UR36, UR38 and UR39.
+The Sprint 3 test modules are:
 
-The Sprint 3 test directory contains the following test modules:
+```text
+test_sprint3.py
+test_additional_sprint3.py
+test_random_sprint3.py
+```
 
-- `test_sprint3.py`
-- `test_additional_sprint3.py`
-- `test_random_sprint3.py`
-
-These files are located in:
+They are located in:
 
 ```text
 sprint3/vaishnavi/tests/
 ```
 
-Run all three Sprint 3 test modules together using:
+Run all three modules using:
 
 ```powershell
 python -m unittest sprint3.vaishnavi.tests.test_sprint3 sprint3.vaishnavi.tests.test_additional_sprint3 sprint3.vaishnavi.tests.test_random_sprint3
 ```
 
-The Sprint 3 tests cover:
+The tests cover:
 
-- UR36 â€“ Authentication and token validation.
-- UR38 â€“ Bug report API input validation.
-- UR39 â€“ Project data isolation and access control.
+- UR36 – Authentication and token validation.
+- UR38 – Bug report API input validation.
+- UR39 – Project data isolation and access control.
 
-The random testing module also checks multiple valid and invalid input variations and project access scenarios.
+The random testing module also checks different valid and invalid inputs and project access scenarios.
 
-Verified result (24 December 2026):
+Verified result:
 
 - Tests executed: 30
 - Failures: 0
 - Errors: 0
-- Result: OK
 
-**Additional Measurement and Estimation Evidence**
+**Combined test results**
 
-Vaishnavi contributed to the team's planning and estimation activities, including Planning Poker, PERT network diagram preparation and critical path analysis.
+| Sprint | Tests passed |
+|---|---:|
+| Sprint 1 | 19 |
+| Sprint 2 | 21 |
+| Sprint 3 | 30 |
+| **Total** | **70** |
 
-The supporting PERT evidence is maintained in:
+All 70 reported test executions completed successfully, with no failures or errors.
+
+**Additional planning and estimation evidence**
+
+Vaishnavi contributed to Planning Poker, PERT network diagram preparation and critical path analysis.
+
+The supporting documents include:
 
 ```text
 sprint2/vaishnavi/PERT DIAGRAM.docx
@@ -722,24 +671,7 @@ sprint3/vaishnavi/pert_analysis/PERT_CRITICAL_PATH_ANALYSIS.md
 sprint3/vaishnavi/pert_analysis/PERT_NETWORK_DIAGRAM.docx
 ```
 
-The Sprint 3 critical path analysis documents the activity estimates, network relationships, critical path and project duration calculations.
-
-**Combined Verified Test Execution Summary**
-
-The following results were obtained from the individual test commands executed locally on 24 December 2026:
-
-| Test suite | Tests passed |
-|---|---:|
-| Sprint 1 | 19 |
-| Sprint 2 | 21 |
-| Sprint 3 | 30 |
-| **Total test executions** | **70** |
-
-All 70 test executions completed successfully with zero reported failures and zero errors.
-
-**Re-running Vaishnavi's Tests**
-
-Run the following commands from the repository root:
+To rerun all three test suites:
 
 ```powershell
 python -m unittest sprint1.vaishnavi.tests.test_sprint1
@@ -747,71 +679,48 @@ python -m unittest sprint2.vaishnavi.tests.test_sprint2
 python -m unittest sprint3.vaishnavi.tests.test_sprint3 sprint3.vaishnavi.tests.test_additional_sprint3 sprint3.vaishnavi.tests.test_random_sprint3
 ```
 
-These commands execute Vaishnavi's individual test suites for Sprints 1, 2 and 3.
+### 8.6 Coverage Measurement
 
-### 8.6 Team Acceptance Testing
+Coverage.py can be used to measure statement and branch coverage.
 
-The team acceptance testing evidence is available under:
-
-```text
-sprint2/kalyan/team_testing/
-```
-
-The acceptance test module can be executed using:
-
-```powershell
-python -m unittest sprint2.kalyan.team_testing.test_team_acceptance
-```
-
-The verified acceptance test result is:
-
-- Tests executed: 60
-- Failures: 0
-- Errors: 0
-- Result: OK
-
-This is team-level acceptance testing evidence and is reported separately from the individual sprint testing results.
-
-### 8.7 Coverage Testing
-
-Coverage.py is used to measure statement and branch coverage.
-
-Kalyan's individual implementation coverage command is:
+The following command measures coverage for Kalyan's individual implementation directories and the listed test suites:
 
 ```powershell
 python -m coverage run --branch --source=sprint1/kalyan/implementation,sprint2/kalyan/implementation,sprint3/kalyan/implementation -m unittest sprint1.kalyan.tests.test_sprint1 sprint2.kalyan.tests.test_sprint2 sprint3.kalyan.tests.test_sprint3 sprint3.kalyan.tests.test_random_sprint3 sprint3.kalyan.tests.test_white_box_sprint3 sprint3.kalyan.tests.test_concolic_sprint3 sprint3.kalyan.integration.test_integration_sprint1_to_3
 ```
 
-Generate the coverage report using:
+Generate the report using:
 
 ```powershell
 python -m coverage report -m
 ```
 
-The coverage scope and results should be interpreted according to the implementation directories included in the command.
+The reported coverage applies to the implementation directories specified in the command. It should not be interpreted as whole-project coverage.
 
-## 9. Sprint-wise Implementation Evidence
+## 9. Sprint Development Evidence
+
+The three sprints contain the implementation and supporting evidence produced during development.
 
 ### 9.1 Sprint 1
 
-Sprint 1 implementation and supporting evidence are organised under:
+Sprint 1 work is maintained under:
 
 ```text
 sprint1/
 ```
 
-Each team member has an individual directory containing their implementation, tests, results, contributions and user-story evidence.
+The user-story allocation was:
 
-Sprint 1 user-story allocation:
-
-| Team Member | User Stories |
+| Team member | User stories |
 |---|---|
 | Chethan | UR01, UR04, UR05 |
 | Kalyan | UR14, UR18, UR20, UR21, UR22 |
 | Shashank | UR02, UR08, UR11 |
 | Vaishnavi | UR03, UR07, UR12 |
 
-Sprint 1 burndown evidence is maintained under:
+The sprint directories contain the relevant implementation files, tests and supporting evidence.
+
+Sprint 1 burndown evidence is referenced under:
 
 ```text
 sprint1/burndown/
@@ -819,24 +728,24 @@ sprint1/burndown/
 
 ### 9.2 Sprint 2
 
-Sprint 2 implementation and evidence are organised under:
+Sprint 2 work is maintained under:
 
 ```text
 sprint2/
 ```
 
-Sprint 2 user-story allocation:
+The user-story allocation was:
 
-| Team Member | User Stories |
+| Team member | User stories |
 |---|---|
 | Chethan | UR06, UR09, UR10 |
 | Kalyan | UR23, UR24, UR25, UR26 |
 | Shashank | UR15, UR16, UR19 |
 | Vaishnavi | UR17, UR33, UR35 |
 
-Sprint 2 contains additional measurement and estimation documentation, including PERT, COCOMO and EVM evidence.
+Sprint 2 also contains supporting PERT, COCOMO and EVM documentation.
 
-Sprint 2 burndown evidence is maintained under:
+Sprint 2 burndown evidence is referenced under:
 
 ```text
 sprint2/burndown/
@@ -844,51 +753,51 @@ sprint2/burndown/
 
 ### 9.3 Sprint 3
 
-Sprint 3 implementation and evidence are organised under:
+Sprint 3 work is maintained under:
 
 ```text
 sprint3/
 ```
 
-Sprint 3 user-story allocation:
+The user-story allocation was:
 
-| Team Member | User Stories |
+| Team member | User stories |
 |---|---|
 | Chethan | UR13, UR32, UR37 |
 | Kalyan | UR27, UR28, UR29, UR30 |
 | Shashank | UR31, UR34, UR40 |
 | Vaishnavi | UR36, UR38, UR39 |
 
-Sprint 3 includes additional implementation, integration, testing and final measurement evidence.
+Sprint 3 includes the final implementation, integration tests, additional testing activities and measurement evidence.
 
-Sprint 3 burndown evidence is maintained under:
+Sprint 3 burndown evidence is referenced under:
 
 ```text
 sprint3/burndown/
 ```
 
-## 10. Software Measurement Evidence
+## 10. Software Measurement and CMMI Evidence
 
-The repository contains supporting documentation for the software measurement and estimation activities carried out during the project.
+The repository contains documentation for the project's software measurement, estimation and quality assurance activities.
 
 ### 10.1 CMMI Level 2
 
-CMMI Level 2 documentation is available under:
+CMMI Level 2 documentation is maintained under:
 
 ```text
 docs/cmmi_level_2/
 ```
 
-The documentation covers the following process areas:
+The six process areas covered are:
 
-- Requirements Management (REQM)
-- Project Planning (PP)
-- Project Monitoring and Control (PMC)
-- Configuration Management (CM)
-- Measurement and Analysis (MA)
-- Process and Product Quality Assurance (PPQA)
+1. Requirements Management (REQM)
+2. Project Planning (PP)
+3. Project Monitoring and Control (PMC)
+4. Configuration Management (CM)
+5. Measurement and Analysis (MA)
+6. Process and Product Quality Assurance (PPQA)
 
-The consolidated audit documentation is:
+The consolidated audit document is:
 
 ```text
 docs/cmmi_level_2/FINAL_CMMI_LEVEL_2_AUDIT.md
@@ -896,13 +805,7 @@ docs/cmmi_level_2/FINAL_CMMI_LEVEL_2_AUDIT.md
 
 ### 10.2 Burndown and Team Velocity
 
-Sprint burndown evidence:
-
-```text
-sprint1/burndown/
-sprint2/burndown/
-sprint3/burndown/
-```
+The repository includes sprint burndown and team velocity evidence.
 
 Team velocity documentation:
 
@@ -914,7 +817,7 @@ docs/measurement/burndown/team_velocity_sprints_1_to_3.png
 
 ### 10.3 PERT Analysis
 
-PERT calculation evidence:
+PERT calculations:
 
 ```text
 sprint2/shashank/pert/PERT_TIME_CALCULATIONS.md
@@ -927,7 +830,7 @@ sprint2/vaishnavi/PERT DIAGRAM.docx
 sprint2/vaishnavi/PERT_EVIDENCE.md
 ```
 
-Final PERT critical path analysis:
+Final critical path analysis:
 
 ```text
 sprint3/vaishnavi/pert_analysis/PERT_CRITICAL_PATH_ANALYSIS.md
@@ -936,7 +839,7 @@ sprint3/vaishnavi/pert_analysis/PERT_NETWORK_DIAGRAM.docx
 
 ### 10.4 COCOMO I
 
-COCOMO I estimation evidence:
+The COCOMO I estimation is documented in:
 
 ```text
 sprint2/shashank/cocomo/COCOMO_I_ESTIMATION.md
@@ -944,7 +847,7 @@ sprint2/shashank/cocomo/COCOMO_I_ESTIMATION.md
 
 ### 10.5 COCOMO II
 
-COCOMO II estimation and size measurement evidence:
+The COCOMO II estimation and size measurement files are:
 
 ```text
 sprint3/kalyan/cocomo/COCOMO_II_FINAL_ESTIMATION.md
@@ -969,19 +872,19 @@ sprint3/kalyan/evm/EARNED_VALUE_MANAGEMENT_FINAL.md
 
 ## 11. Team Testing Evidence
 
-The team testing documentation is maintained under:
+In addition to the individual sprint tests, the team carried out further testing activities. The shared evidence is maintained under:
 
 ```text
 team_testing/
 ```
 
-The consolidated testing evidence is:
+The consolidated testing document is:
 
 ```text
 team_testing/FINAL_TESTING_EVIDENCE.md
 ```
 
-Additional testing documentation includes:
+The repository also contains evidence for the following testing activities.
 
 **Black-box testing**
 
@@ -1012,13 +915,11 @@ team_testing/white_box/TEAM_WHITE_BOX_TESTING.md
 team_testing/results/.coverage_whitebox
 ```
 
-These files provide supporting evidence for the testing activities carried out during development.
+These documents and result files provide supporting evidence for the team's testing activities.
 
-## 12. Individual Contribution Documentation
+## 12. Individual and Shared Documentation
 
-Individual contributions and supporting evidence are organised within the relevant sprint and team-member directories.
-
-The implementation and testing evidence for all four team members can be located within their respective directories under:
+Each team member's implementation and testing work can be found in their respective directories under:
 
 ```text
 sprint1/
@@ -1026,9 +927,9 @@ sprint2/
 sprint3/
 ```
 
-The directories contain the relevant implementation files, test modules, testing evidence and supporting documentation for each member's allocated user stories.
+These directories provide the implementation and test evidence for the user stories allocated to each member.
 
-Additional individual and measurement documentation includes:
+Additional documentation includes:
 
 ```text
 sprint3/kalyan/README_KALYAN.md
@@ -1038,40 +939,45 @@ sprint2/vaishnavi/PERT_EVIDENCE.md
 sprint3/vaishnavi/pert_analysis/PERT_CRITICAL_PATH_ANALYSIS.md
 ```
 
-Team-level documentation and shared evidence are maintained under:
+Shared project documentation is maintained under:
 
 ```text
 docs/
 team_testing/
 ```
 
-## 13. Final Submission and ZIP Package
+## 13. Preparing the Final Submission
 
-The final submission package should contain the application source code, requirements documentation, sprint implementation and testing evidence, team testing documentation and software measurement evidence required by the assignment.
+The final submission package should contain the application source code and the supporting documentation required by the assignment.
 
-Before creating the submission ZIP, verify:
+Before creating the ZIP archive, check that it includes:
 
-1. The root README is present.
-2. `requirements.txt` is included.
-3. `USER_REQUIREMENTS.md` is included.
-4. The shared application source under `src/bug_tracker/` is included.
-5. All required Sprint 1, Sprint 2 and Sprint 3 directories are included.
-6. Individual implementation and testing evidence is included.
-7. Team testing evidence is included.
-8. CMMI and measurement documentation is included.
-9. The ZIP can be extracted successfully.
-10. The application can be started from the extracted project.
-11. The required tests can be executed from the extracted project.
+- The root README.
+- `requirements.txt`.
+- `USER_REQUIREMENTS.md`.
+- The shared application source under `src/bug_tracker/`.
+- The required Sprint 1, Sprint 2 and Sprint 3 directories.
+- Individual implementation and testing evidence.
+- Team testing documentation and results.
+- CMMI Level 2 documentation.
+- Software measurement and estimation evidence.
 
-The submission archive should remain below the assignment's 50 MB size limit.
+After creating the archive, check the following:
 
-Generated local files, virtual environments, Python cache directories and temporary backup files should be excluded where they are not required for the submission.
+1. The ZIP is below the 50 MB assignment limit.
+2. The archive can be extracted successfully.
+3. The application starts from the extracted project.
+4. The required dependencies can be installed.
+5. The relevant test commands can be executed.
+
+Virtual environments, Python cache directories, generated local databases and temporary backup files should not be included unless specifically required by the assignment.
 
 ## 14. Additional Notes
 
-- Run Python commands from the repository root unless otherwise specified.
-- Activate the virtual environment before installing dependencies or executing tests.
+- Run commands from the repository root unless stated otherwise.
+- Activate the virtual environment before installing dependencies or running tests.
 - The Flask development server is intended for local project execution and demonstration.
 - The SQLite database is generated locally by the application.
-- Refer to the relevant sprint directories for individual implementation and testing evidence.
-- Refer to `team_testing/` and `docs/` for consolidated testing and measurement documentation.
+- Individual implementation and testing evidence is organised by sprint and team member.
+- Shared testing and measurement evidence can be found under `team_testing/` and `docs/`.
+
